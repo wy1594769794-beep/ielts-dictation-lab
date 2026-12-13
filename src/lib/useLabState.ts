@@ -24,13 +24,14 @@ import {
   type MasteryState,
   type PersonalWord,
 } from "./db";
-import { SupabaseSyncEngine, supabase, type SyncSnapshot } from "./sync";
+import type { SyncSnapshot } from "./sync";
+import { pairSync, pairedDevice } from "./pairSync";
 import type { PersonalWordImportRow } from "./backup";
 
 const vocabularyDocument = vocabularyJson as VocabularyDocument;
 export const coreVocabulary = vocabularyDocument.coreVocabulary;
 
-const syncEngine = new SupabaseSyncEngine();
+const syncEngine = pairSync;
 
 function browserTimeZone(): string {
   return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
@@ -109,8 +110,7 @@ export interface SubmitAnswerInput {
 }
 
 export function useLabState() {
-  const [userId, setUserId] = useState<string | null>(null);
-  const [email, setEmail] = useState<string | null>(null);
+  const [userId, setUserId] = useState<string | null>(() => pairedDevice()?.groupId ?? null);
   const [timeZone, setTimeZone] = useState(() => localStorage.getItem("ielts-timezone") || browserTimeZone());
   const [snapshot, setSnapshot] = useState<LabSnapshot>(EMPTY_SNAPSHOT);
   const [sync, setSync] = useState<SyncSnapshot>(() => syncEngine.getSnapshot());
@@ -121,18 +121,8 @@ export function useLabState() {
   useEffect(() => syncEngine.subscribe(setSync), []);
 
   useEffect(() => {
-    if (!supabase) return;
-    void supabase.auth.getSession().then(({ data }) => {
-      setUserId(data.session?.user.id ?? null);
-      setEmail(data.session?.user.email ?? null);
-      if (data.session?.user.id) void syncEngine.synchronize(data.session.user.id);
-    });
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUserId(session?.user.id ?? null);
-      setEmail(session?.user.email ?? null);
-      if (session?.user.id) void syncEngine.synchronize(session.user.id);
-    });
-    return () => data.subscription.unsubscribe();
+    const groupId = pairedDevice()?.groupId;
+    if (groupId) void syncEngine.synchronize(groupId);
   }, []);
 
   const ownerKey = ownerKeyFor(userId);
@@ -192,8 +182,10 @@ export function useLabState() {
     const online = () => {
       if (userIdRef.current) void syncEngine.synchronize(userIdRef.current);
     };
+    const timer = window.setInterval(online, 30_000);
+    window.addEventListener("focus", online);
     window.addEventListener("online", online);
-    return () => window.removeEventListener("online", online);
+    return () => { window.clearInterval(timer); window.removeEventListener("focus", online); window.removeEventListener("online", online); };
   }, []);
 
   const todayPlan = snapshot.plans.find((plan) => plan.trainingDate === trainingDate) ?? null;
@@ -314,11 +306,17 @@ export function useLabState() {
     coreVocabulary,
     ready,
     userId,
-    email,
-    cloudConfigured: Boolean(supabase),
+    generatePairCode: async () => {
+      const result = await syncEngine.generateCode();
+      setUserId(pairedDevice()?.groupId ?? null);
+      return result;
+    },
+    joinPairCode: async (code: string) => {
+      try { await syncEngine.joinCode(code); }
+      finally { setUserId(pairedDevice()?.groupId ?? null); }
+    },
     sync,
     synchronize: () => userId ? syncEngine.synchronize(userId) : Promise.resolve(null),
-    signOut: () => supabase?.auth.signOut(),
     timeZone,
     changeTimeZone,
     trainingDate,

@@ -19,18 +19,13 @@ pnpm dev
 
 将 `dist/` 上传至支持 HTTPS 的静态站点即可，例如 GitHub Pages、Cloudflare Pages 或 Netlify。Vite 使用相对资源路径，应用采用 hash 路由，可放在子目录。静态站点本身不需要服务器、OpenAI API 或 ChatGPT。
 
-仓库内有 `.github/workflows/deploy.yml`：连接 GitHub 后将项目推送到公开仓库的 `main` 分支，并在仓库 Settings → Pages 中将 Build and deployment 的 Source 设为 GitHub Actions。工作流会自动检查、构建并发布。公开仓库会公开项目源码与打包词库；如不希望公开，请选支持私有源码部署的托管服务。公网地址使用 HTTPS，可在 iPad Safari 打开并添加到主屏幕。未配置 Supabase 时，电脑和 iPad 的学习记录仍各自保存在浏览器。
+仓库内有 `.github/workflows/deploy.yml`，可将前端发布到 GitHub Pages。当前主网址由 ChatGPT Sites 托管，使用 HTTPS，可在 iPad Safari 打开并添加到主屏幕。公开仓库会公开项目源码与打包词库。跨设备同步另需部署 `sync-backend/worker/index.js` 为带 R2 `BUCKET` 绑定的 Sites Worker；前端可通过 `VITE_PAIR_API_URL` 指向其他兼容服务。
 
-## 可选的跨设备同步
+## 配对码跨设备同步
 
-在 Supabase 创建项目，运行 `supabase/migrations/001_initial.sql`，并在 Authentication 中配置允许的站点 URL 和邮件登录重定向地址。复制项目 URL 与 publishable/anon key 至 `.env.local`：
+在第一台设备的“设置 → 多设备同步”点击“生成配对码”。在另一台设备打开同一公网网址，进入设置页输入码。配对码 10 分钟有效、只能使用一次；新增设备可在已配对设备上生成新码。答题、掌握状态、个人词和设置会自动同步，也可点击“立即同步”。离线操作先保存在本机，联网后继续同步。
 
-```text
-VITE_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-VITE_SUPABASE_ANON_KEY=YOUR_PUBLIC_KEY
-```
-
-重新构建并部署。用户在设置页通过邮件链接登录后，可同步听写事件、掌握状态、个人词和设置。不要把 service role key 放进前端。离线操作会排队，恢复网络后可手动同步；多设备同一词的掌握状态按事件版本合并。首次使用云同步前，建议导出 JSON 备份。云端服务有其自身的免费额度及可能变化的费用，实际限制请查看 [Supabase 定价](https://supabase.com/pricing)。
+浏览器保存的是各设备独立的访问凭据，配对码仅用来新增设备。清除某设备的浏览器数据后，该设备需使用另一台已配对设备生成的新码重新加入。建议定期导出 JSON 备份。
 
 ## 内容与音频说明
 
@@ -44,4 +39,4 @@ pnpm test
 pnpm build
 ```
 
-词表检查核对编号连续、来源字段与音频文件；测试涵盖计划、判分、掌握状态、备份及同步数据。跨设备云同步需要自行提供 Supabase 项目才能做端到端验证。
+词表检查核对编号连续、来源字段与音频文件；测试涵盖计划、判分、掌握状态、备份及同步数据。

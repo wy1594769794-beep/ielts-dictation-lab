@@ -317,6 +317,7 @@ button { color: inherit; }
 .toggle.on { background: var(--forest-2); }
 .toggle.on::after { transform: translateX(20px); }
 .connection-box { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; margin-top: 16px; }
+.connection-box .text-input { min-width: 0; }
 .text-input { min-height: 44px; padding: 0 13px; border-radius: 11px; }
 .textarea-input { width:100%; min-height:120px; padding:13px; border-radius:11px; resize:vertical; }
 .notice { padding: 14px 16px; border-radius: 12px; color: var(--ink-muted); background: var(--surface-soft); font-size: .77rem; line-height: 1.55; }

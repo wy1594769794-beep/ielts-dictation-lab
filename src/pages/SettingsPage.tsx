@@ -1,8 +1,7 @@
 import { useRef, useState } from "react";
-import { Cloud, Download, FileJson, LogOut, Moon, RefreshCw, Sun, Upload } from "lucide-react";
+import { Cloud, Download, FileJson, Moon, RefreshCw, Sun, Upload } from "lucide-react";
 import { createBackup, downloadBackup, downloadMistakesCsv, restoreBackup } from "../lib/backup";
 import { db, ownerKeyFor } from "../lib/db";
-import { requestMagicLink, signOutCloud } from "../lib/sync";
 import type { useLabState } from "../lib/useLabState";
 
 type LabState = ReturnType<typeof useLabState>;
@@ -14,7 +13,9 @@ interface SettingsPageProps {
 }
 
 export function SettingsPage({ lab, theme, onToggleTheme }: SettingsPageProps) {
-  const [loginEmail, setLoginEmail] = useState("");
+  const [pairCode, setPairCode] = useState("");
+  const [joinCode, setJoinCode] = useState("");
+  const [codeExpiry, setCodeExpiry] = useState("");
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [reviewMistakes, setReviewMistakes] = useState(() => localStorage.getItem("ielts-review-mistakes") !== "false");
@@ -25,11 +26,24 @@ export function SettingsPage({ lab, theme, onToggleTheme }: SettingsPageProps) {
     localStorage.setItem("ielts-review-mistakes", String(value));
   };
 
-  const sendLink = async () => {
+  const generateCode = async () => {
     setBusy(true);
     try {
-      await requestMagicLink(loginEmail, window.location.href.split("#")[0]);
-      setMessage("Sign-in link sent. Open it on this device to connect your account.");
+      const result = await lab.generatePairCode();
+      setPairCode(result.code);
+      setCodeExpiry(result.expiresAt);
+      setMessage("配对码已生成。请在另一台设备输入此码。");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : String(error));
+    } finally { setBusy(false); }
+  };
+
+  const join = async () => {
+    setBusy(true);
+    try {
+      await lab.joinPairCode(joinCode);
+      setJoinCode("");
+      setMessage("配对成功，学习记录正在同步。");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : String(error));
     } finally { setBusy(false); }
@@ -58,7 +72,7 @@ export function SettingsPage({ lab, theme, onToggleTheme }: SettingsPageProps) {
 
   return (
     <div className="page-narrow">
-      <header className="page-header"><div><p className="eyebrow">Settings</p><h1 className="page-title">Quiet controls, durable data.</h1><p className="page-subtitle">The app remains fully usable offline. Cloud sync is optional and uses your own independent Supabase project.</p></div></header>
+      <header className="page-header"><div><p className="eyebrow">Settings</p><h1 className="page-title">设置与多设备同步</h1><p className="page-subtitle">在一台设备生成配对码，在另一台设备输入，即可同步学习记录。</p></div></header>
 
       <div className="settings-grid">
         <section className="settings-section card">
@@ -80,20 +94,12 @@ export function SettingsPage({ lab, theme, onToggleTheme }: SettingsPageProps) {
         </section>
 
         <section className="settings-section card">
-          <div className="card-title-row"><div><h2 className="card-title">Account & cloud sync</h2><span className="card-kicker">Independent of ChatGPT and OpenAI</span></div><Cloud size={20} /></div>
-          {lab.userId ? (
-            <>
-              <div className="notice"><strong>Signed in:</strong> {lab.email ?? lab.userId}<br /><strong>Status:</strong> {lab.sync.status} · {lab.sync.pending} queued change{lab.sync.pending === 1 ? "" : "s"}</div>
-              <div className="answer-actions"><button className="primary-button" onClick={() => void lab.synchronize()} disabled={lab.sync.status === "syncing"}><RefreshCw size={16} /> Sync now</button><button className="secondary-button" onClick={() => void signOutCloud()}><LogOut size={16} /> Sign out</button></div>
-            </>
-          ) : lab.cloudConfigured ? (
-            <>
-              <div className="notice">Enter your email. Supabase sends a password-free magic link; your records are isolated by Row Level Security.</div>
-              <div className="connection-box" style={{ gridTemplateColumns: "1fr auto" }}><input className="text-input" type="email" value={loginEmail} onChange={(event) => setLoginEmail(event.target.value)} placeholder="you@example.com" /><button className="primary-button" disabled={busy || !loginEmail.includes("@")} onClick={() => void sendLink()}>Send sign-in link</button></div>
-            </>
-          ) : (
-            <div className="notice"><strong>Local mode is active.</strong> To enable multi-device sync, create a Supabase project, apply <code>supabase/migrations/001_initial.sql</code>, then set <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> before building. Never use a service-role key in the browser.</div>
-          )}
+          <div className="card-title-row"><div><h2 className="card-title">多设备同步</h2><span className="card-kicker">配对码 10 分钟有效，使用一次后失效</span></div><Cloud size={20} /></div>
+          <div className="notice">{lab.userId ? "本设备已配对" : "本设备尚未配对"} · 状态：{lab.sync.status === "synced" ? "已同步" : lab.sync.status === "syncing" ? "同步中" : lab.sync.status === "failed" ? "同步失败" : lab.sync.status === "offline" ? "离线" : "本地保存"} · 待同步 {lab.sync.pending} 项{lab.sync.lastSyncedAt ? ` · 上次同步 ${new Date(lab.sync.lastSyncedAt).toLocaleString()}` : ""}{lab.sync.message ? ` · ${lab.sync.message}` : ""}</div>
+          <div className="answer-actions"><button className="primary-button" disabled={busy} onClick={() => void generateCode()}>{lab.userId ? "为另一台设备生成新码" : "在本设备生成配对码"}</button>{lab.userId && <button className="secondary-button" onClick={() => void lab.synchronize()} disabled={lab.sync.status === "syncing"}><RefreshCw size={16} /> 立即同步</button>}</div>
+          {pairCode && <div className="notice" style={{ marginTop: 14 }}><strong style={{ fontSize: "1.4rem", letterSpacing: ".12em" }}>{pairCode}</strong><br />在另一台设备打开同一网址，进入“设置”，输入此码。有效期至 {new Date(codeExpiry).toLocaleTimeString()}。请勿发给陌生人。</div>}
+          {!lab.userId && <div className="connection-box" style={{ gridTemplateColumns: "1fr auto", marginTop: 14 }}><input className="text-input" value={joinCode} onChange={(event) => setJoinCode(event.target.value.toUpperCase())} placeholder="输入另一台设备生成的码" autoComplete="off" aria-label="配对码" /><button className="secondary-button" disabled={busy || joinCode.replace(/[^A-Z2-9]/g, "").length !== 10} onClick={() => void join()}>输入码并同步</button></div>}
+          <div className="notice">配对后会自动同步答题、掌握状态和个人词汇；两台设备保持联网。配对码只能使用一次，新增设备可重新生成新码。</div>
         </section>
 
         <section className="settings-section card">
@@ -102,7 +108,7 @@ export function SettingsPage({ lab, theme, onToggleTheme }: SettingsPageProps) {
           <div className="setting-row"><div className="setting-copy"><strong>Complete JSON backup</strong><span>Plans, answers, misspellings, mastery state, personal vocabulary, and settings.</span></div><button className="secondary-button" onClick={() => void exportBackup()}><Download size={16} /> Export</button></div>
           <div className="setting-row"><div className="setting-copy"><strong>Merge a backup</strong><span>Validates schema and IDs, deduplicates immutable events, and preserves conflicts for review.</span></div><button className="secondary-button" onClick={() => restoreRef.current?.click()} disabled={busy}><Upload size={16} /> Restore</button></div>
           <div className="setting-row"><div className="setting-copy"><strong>Mistake CSV</strong><span>Exports saved incorrect and unknown answers for analysis outside the app.</span></div><button className="secondary-button" onClick={() => { downloadMistakesCsv(lab.allAttempts); setMessage("Mistake CSV downloaded."); }}><Download size={16} /> Export CSV</button></div>
-          <div className="notice">Clearing this site’s browser data can erase records that have not synced. Keep periodic JSON backups. Successfully synced records can be restored by signing in again.</div>
+          <div className="notice">清除浏览器数据会删除本设备的配对凭据和未同步记录。请定期导出 JSON 备份；如需重新配对，在另一台已配对设备上生成新码。</div>
         </section>
 
         <section className="settings-section card">

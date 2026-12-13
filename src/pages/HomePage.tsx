@@ -60,7 +60,7 @@ export function HomePage({ lab, onNavigate }: { lab: LabState; onNavigate: (rout
           <p className="page-subtitle">One full pass, every active word. No hints, no shortcuts.</p>
         </div>
         <div className="header-actions">
-          <span className="badge badge-stable"><span className="sync-dot" /> {lab.sync.status === "disabled" ? "Local saved" : "Synced"}</span>
+          <span className="badge badge-stable"><span className="sync-dot" /> {lab.sync.status === "synced" ? "Synced" : lab.sync.status === "syncing" ? "Syncing" : "Local saved"}</span>
         </div>
       </header>
 
