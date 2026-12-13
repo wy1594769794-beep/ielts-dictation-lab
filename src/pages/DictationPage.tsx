@@ -135,8 +135,6 @@ export function DictationPage({
 
   useEffect(() => {
     if (!currentWord || feedback) return;
-    // Mobile browsers require playback to start from a direct tap.
-    if (navigator.maxTouchPoints > 0) return;
     const timer = window.setTimeout(() => void play(currentWord.audio?.preferredAccent ?? "en-GB", false), 220);
     return () => window.clearTimeout(timer);
   }, [currentWord?.id, feedback, play]);
@@ -347,3 +345,5 @@ export function DictationPage({
     </div>
   );
 }
+
+
