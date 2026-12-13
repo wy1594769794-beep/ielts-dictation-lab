@@ -51,7 +51,7 @@ describe("production vocabulary data", () => {
       expect(entry.spellingNote.length).toBeGreaterThan(0);
       expect(entry.audioStatus).toBe("packaged");
       expect(entry.ipaUs).toMatch(/^\/.+\/$/u);
-      expect(entry.audio.preferredAccent).toBe("en-GB");
+      expect(entry.audio.preferredAccent).toBe(entry.audio.assets["en-US"] ? "en-US" : "en-GB");
       expect(entry.audio.assets["en-GB"].fallbackPath ?? entry.audio.assets["en-GB"].path).toBe(`audio/uk/${entry.id}.wav`);
       if (entry.audio.assets["en-US"]) expect(entry.audio.assets["en-US"].kind).toBe("recording");
       expect(Array.isArray(entry.correctionNotes)).toBe(true);

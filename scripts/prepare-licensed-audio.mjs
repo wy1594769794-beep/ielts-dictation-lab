@@ -54,11 +54,11 @@ for (const entry of document.coreVocabulary) {
         voice: 'Microsoft Hazel', kind: 'packaged-system-tts' };
     }
   }
-  entry.audio = { preferredAccent: 'en-GB', assets, fallback: { kind: 'web-speech', requiresInstalledVoice: true } };
+  entry.audio = { preferredAccent: assets['en-US'] ? 'en-US' : 'en-GB', assets, fallback: { kind: 'web-speech', requiresInstalledVoice: true } };
 }
 
 document.audioDefaults = {
-  preferredAccent: 'en-GB', status: 'packaged', fallback: 'Web Speech API',
+  preferredAccent: 'en-US', status: 'packaged', fallback: 'Web Speech API',
   provenance: {
     'en-GB': 'Wikimedia Commons licensed human recordings where available; Microsoft Hazel OneCore for remaining words',
     'en-US': 'Wikimedia Commons licensed human recordings only',

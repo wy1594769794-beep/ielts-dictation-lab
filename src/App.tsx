@@ -67,7 +67,7 @@ export default function App() {
       sync={lab.sync}
       signedIn={Boolean(lab.userId)}
     >
-      {route === "home" && <HomePage lab={lab} onNavigate={navigate} />}
+      {route === "home" && <HomePage lab={lab} onNavigate={navigate} onStartReview={startReview} />}
       {route === "dictation" && <DictationPage lab={lab} onNavigate={navigate} reviewWords={reviewWords} reviewTitle={reviewTitle} onReviewFinished={() => { setReviewWords([]); setReviewTitle(undefined); }} onStartReview={startReview} />}
       {route === "risk" && <RiskPage lab={lab} onStartReview={startReview} />}
       {route === "vocabulary" && <VocabularyPage lab={lab} />}

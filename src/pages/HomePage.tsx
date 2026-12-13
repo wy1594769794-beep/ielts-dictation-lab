@@ -6,9 +6,10 @@ import {
   Headphones,
   ShieldAlert,
   Sparkles,
+  Star,
   Target,
 } from "lucide-react";
-import type { AppRoute } from "../types";
+import type { AppRoute, CoreVocabularyEntry } from "../types";
 import type { useLabState } from "../lib/useLabState";
 
 type LabState = ReturnType<typeof useLabState>;
@@ -27,7 +28,7 @@ function formatDate(dateKey: string): string {
   return new Intl.DateTimeFormat("en", { weekday: "long", month: "long", day: "numeric" }).format(date);
 }
 
-export function HomePage({ lab, onNavigate }: { lab: LabState; onNavigate: (route: AppRoute) => void }) {
+export function HomePage({ lab, onNavigate, onStartReview }: { lab: LabState; onNavigate: (route: AppRoute) => void; onStartReview: (words: CoreVocabularyEntry[], title: string) => void }) {
   const metrics = lab.todayMetrics;
   const completedCount = Math.max(0, metrics.completedCount - (lab.pendingWordId ? 1 : 0));
   const trainingFinished = metrics.dailyTrainingCompleted && !lab.pendingWordId;
@@ -39,6 +40,9 @@ export function HomePage({ lab, onNavigate }: { lab: LabState; onNavigate: (rout
     .slice(0, 5);
   const untested = lab.wordProgress.filter((item) => item.risk.level === "untested").length;
   const critical = lab.wordProgress.filter((item) => item.risk.level === "critical").length;
+  const favorites = lab.coreVocabulary.filter((word) => lab.favoriteIds.has(word.id));
+  const mistakeIds = new Set(lab.allAttempts.filter((attempt) => attempt.outcome !== "correct" || attempt.uncertain).map((attempt) => attempt.wordId));
+  const mistakes = lab.coreVocabulary.filter((word) => mistakeIds.has(word.id));
   const lastSeven = Array.from({ length: 7 }, (_, index) => {
     const date = new Date();
     date.setDate(date.getDate() - (6 - index));
@@ -124,6 +128,17 @@ export function HomePage({ lab, onNavigate }: { lab: LabState; onNavigate: (rout
           <div className="stat-top"><span className="stat-icon"><Flame size={18} /></span><span className="trend">Coverage</span></div>
           <p className="stat-value">{179 - untested}</p>
           <p className="stat-label">Core words tested</p>
+        </article>
+      </section>
+
+      <section className="dashboard-grid" style={{ marginBottom: 24 }}>
+        <article className="card card-pad">
+          <div className="card-title-row"><div><h2 className="card-title"><Star size={19} fill="#e8ad32" color="#e8ad32" style={{ verticalAlign: "text-bottom", marginRight: 7 }} />收藏词</h2><span className="card-kicker">{favorites.length} 个单词</span></div><button className="ghost-button" disabled={!favorites.length} onClick={() => onStartReview(favorites, "收藏词练习")}>练习收藏词</button></div>
+          {favorites.length ? <div className="risk-list">{favorites.map((word) => <div className="risk-row" key={word.id}><div><div className="risk-word">{word.term}</div><div className="risk-detail">{word.ipaUs} · {word.chineseRaw}</div></div><button className="icon-button" aria-label={`取消收藏 ${word.term}`} onClick={() => void lab.setFavorite(word.id, false)}><Star size={17} fill="#e8ad32" color="#e8ad32" /></button></div>)}</div> : <p className="page-subtitle">在听写解释页点击黄色星标，即可收藏单词。</p>}
+        </article>
+        <article className="card card-pad">
+          <div className="card-title-row"><div><h2 className="card-title">错词集合</h2><span className="card-kicker">拼错、不会和 uncertain 自动加入 · {mistakes.length} 个</span></div><button className="ghost-button" disabled={!mistakes.length} onClick={() => onStartReview(mistakes, "错词练习")}>练习错词</button></div>
+          {mistakes.length ? <div className="risk-list">{mistakes.map((word) => <div className="risk-row" key={word.id}><div><div className="risk-word">{word.term}</div><div className="risk-detail">{word.ipaUs} · {word.chineseRaw}</div></div></div>)}</div> : <p className="page-subtitle">目前没有错词。</p>}
         </article>
       </section>
 

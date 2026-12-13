@@ -40,7 +40,7 @@ if (Array.isArray(entries)) {
     assert(Array.isArray(entry.acceptedSpellings) && entry.acceptedSpellings.includes(entry.term), `${entry.id} acceptedSpellings must include the canonical term`);
     assert(/^\/.+\/$/u.test(entry.ipaUs), `${entry.id} must have readable IPA`);
     assert(entry.audioStatus === "packaged", `${entry.id} must identify its packaged UK audio`);
-    assert(entry.audio?.preferredAccent === "en-GB", `${entry.id} must prefer UK audio`);
+    assert(entry.audio?.preferredAccent === (entry.audio?.assets?.["en-US"] ? "en-US" : "en-GB"), `${entry.id} must prefer available US audio`);
     const ukAsset = entry.audio?.assets?.["en-GB"];
     const ukLocalPath = ukAsset?.fallbackPath ?? ukAsset?.path;
     assert(typeof ukLocalPath === "string" && ukLocalPath.startsWith("audio/uk/"), `${entry.id} must declare local UK audio`);

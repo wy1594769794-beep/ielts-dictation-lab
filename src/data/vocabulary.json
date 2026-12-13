@@ -29,7 +29,7 @@
     "deduplicateBy": "case-folded term"
   },
   "audioDefaults": {
-    "preferredAccent": "en-GB",
+    "preferredAccent": "en-US",
     "status": "packaged",
     "fallback": "Web Speech API",
     "provenance": {
@@ -65,7 +65,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "audio/us/core-001.mp3",
@@ -257,7 +257,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f7/En-us-and_%282%29.ogg/En-us-and_%282%29.ogg.mp3",
@@ -306,7 +306,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7d/En-us-but.ogg/En-us-but.ogg.mp3",
@@ -356,7 +356,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b4/En-us-because.ogg/En-us-because.ogg.mp3",
@@ -456,7 +456,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/40/En-us-fee.ogg/En-us-fee.ogg.mp3",
@@ -508,7 +508,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9c/En-us-establish.ogg/En-us-establish.ogg.mp3",
@@ -556,7 +556,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/98/En-us-transfer.ogg/En-us-transfer.ogg.mp3",
@@ -656,7 +656,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e9/En-us-international.ogg/En-us-international.ogg.mp3",
@@ -749,7 +749,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/26/En-us-vegetation.ogg/En-us-vegetation.ogg.mp3",
@@ -799,7 +799,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/12/En-us-animal.ogg/En-us-animal.ogg.mp3",
@@ -855,7 +855,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b7/En-us-feature.ogg/En-us-feature.ogg.mp3",
@@ -1034,7 +1034,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/95/En-us-fitness.ogg/En-us-fitness.ogg.mp3",
@@ -1084,7 +1084,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/74/En-us-tradition.ogg/En-us-tradition.ogg.mp3",
@@ -1132,7 +1132,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d6/En-us-entertainment1.ogg/En-us-entertainment1.ogg.mp3",
@@ -1182,7 +1182,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/En-us-press.ogg/En-us-press.ogg.mp3",
@@ -1319,7 +1319,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/db/En-us-picture.ogg/En-us-picture.ogg.mp3",
@@ -1461,7 +1461,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/06/En-us-statue.ogg/En-us-statue.ogg.mp3",
@@ -1511,7 +1511,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4e/En-us-movie.ogg/En-us-movie.ogg.mp3",
@@ -1561,7 +1561,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1f/En-us-geology.ogg/En-us-geology.ogg.mp3",
@@ -1737,7 +1737,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8a/En-us-environment.ogg/En-us-environment.ogg.mp3",
@@ -1786,7 +1786,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d3/En-us-noisy.ogg/En-us-noisy.ogg.mp3",
@@ -1836,7 +1836,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/12/En-us-capacity.ogg/En-us-capacity.ogg.mp3",
@@ -1975,7 +1975,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a0/En-us-place.ogg/En-us-place.ogg.mp3",
@@ -2025,7 +2025,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2a/En-us-near.ogg/En-us-near.ogg.mp3",
@@ -2074,7 +2074,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5a/En-us-remote.ogg/En-us-remote.ogg.mp3",
@@ -2132,7 +2132,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ab/En-us-advantage.ogg/En-us-advantage.ogg.mp3",
@@ -2225,7 +2225,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/92/En-us-education.ogg/En-us-education.ogg.mp3",
@@ -2321,7 +2321,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/08/En-us-student_%282%29.ogg/En-us-student_%282%29.ogg.mp3",
@@ -2372,7 +2372,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/56/En-us-purpose.ogg/En-us-purpose.ogg.mp3",
@@ -2421,7 +2421,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/54/En-us-learn.ogg/En-us-learn.ogg.mp3",
@@ -2469,7 +2469,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/21/En-us-structure.ogg/En-us-structure.ogg.mp3",
@@ -2563,7 +2563,7 @@
         "PDF provides no part-of-speech label."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c8/En-us-extensive.ogg/En-us-extensive.ogg.mp3",
@@ -2738,7 +2738,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/16/En-us-approach.ogg/En-us-approach.ogg.mp3",
@@ -2831,7 +2831,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2a/En-us-improve.ogg/En-us-improve.ogg.mp3",
@@ -2881,7 +2881,7 @@
         "PDF glosses overlook as 低估 and links underestimate; common usage more often means fail to notice/consider."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/En-us-overlook.ogg/En-us-overlook.ogg.mp3",
@@ -2929,7 +2929,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c2/En-us-omit.ogg/En-us-omit.ogg.mp3",
@@ -2980,7 +2980,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/48/En-us-find.ogg/En-us-find.ogg.mp3",
@@ -3030,7 +3030,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7f/En-us-opportunity.ogg/En-us-opportunity.ogg.mp3",
@@ -3082,7 +3082,7 @@
         "problem is a related noun, not a direct adjective synonym."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e8/En-us-difficult.ogg/En-us-difficult.ogg.mp3",
@@ -3136,7 +3136,7 @@
         "escape, forbid, and out of bounds are context associations rather than direct synonyms."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/16/En-us-prevent.ogg/En-us-prevent.ogg.mp3",
@@ -3364,7 +3364,7 @@
         "Right-column items mix perspective and verbs; they are associations, not strict synonyms of analysis."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7d/En-us-analysis.ogg/En-us-analysis.ogg.mp3",
@@ -3413,7 +3413,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/01/En-us-result.ogg/En-us-result.ogg.mp3",
@@ -3464,7 +3464,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a0/En-us-handle.ogg/En-us-handle.ogg.mp3",
@@ -3516,7 +3516,7 @@
         "PDF labels support as n.; the term can also function as a verb."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/00/En-us-support.ogg/En-us-support.ogg.mp3",
@@ -3563,7 +3563,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/82/En-us-ideal.ogg/En-us-ideal.ogg.mp3",
@@ -3611,7 +3611,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/15/En-us-rigorous.ogg/En-us-rigorous.ogg.mp3",
@@ -3701,7 +3701,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/46/En-us-similar.ogg/En-us-similar.ogg.mp3",
@@ -3757,7 +3757,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b3/En-us-particular.ogg/En-us-particular.ogg.mp3",
@@ -3805,7 +3805,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/39/En-us-copy.ogg/En-us-copy.ogg.mp3",
@@ -3853,7 +3853,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/En-us-statistics.ogg/En-us-statistics.ogg.mp3",
@@ -3944,7 +3944,7 @@
         "at least expresses a minimum threshold rather than being a direct lexical synonym."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/03/En-us-minimum.ogg/En-us-minimum.ogg.mp3",
@@ -3995,7 +3995,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b9/En-us-initial.ogg/En-us-initial.ogg.mp3",
@@ -4047,7 +4047,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f1/En-us-limited.ogg/En-us-limited.ogg.mp3",
@@ -4188,7 +4188,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/62/En-us-lack.ogg/En-us-lack.ogg.mp3",
@@ -4321,7 +4321,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b1/En-us-majority.ogg/En-us-majority.ogg.mp3",
@@ -4368,7 +4368,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/63/En-us-double.ogg/En-us-double.ogg.mp3",
@@ -4593,7 +4593,7 @@
         "later/in the future are broader than soon and can imply a different time distance."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f9/En-us-soon.ogg/En-us-soon.ogg.mp3",
@@ -4689,7 +4689,7 @@
         "Right column repeats the core term ancient."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/74/En-us-ancient.ogg/En-us-ancient.ogg.mp3",
@@ -4736,7 +4736,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7c/En-us-temporary.ogg/En-us-temporary.ogg.mp3",
@@ -4828,7 +4828,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a6/En-us-permanent.ogg/En-us-permanent.ogg.mp3",
@@ -4916,7 +4916,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f6/En-us-annual.ogg/En-us-annual.ogg.mp3",
@@ -5093,7 +5093,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f1/En-us-entrance-verb.ogg/En-us-entrance-verb.ogg.mp3",
@@ -5142,7 +5142,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d9/En-us-behind.ogg/En-us-behind.ogg.mp3",
@@ -5190,7 +5190,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/05/En-us-below.ogg/En-us-below.ogg.mp3",
@@ -5240,7 +5240,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a3/En-us-beside.ogg/En-us-beside.ogg.mp3",
@@ -5292,7 +5292,7 @@
         "PDF says not close; likely intended not closed/open, but raw text is preserved."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/67/En-us-available.ogg/En-us-available.ogg.mp3",
@@ -5340,7 +5340,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/ba/En-us-boring.ogg/En-us-boring.ogg.mp3",
@@ -5517,7 +5517,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/41/LL-Q1860_%28eng%29-Back_ache-warning.wav/LL-Q1860_%28eng%29-Back_ache-warning.wav.mp3",
@@ -5564,7 +5564,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/87/En-us-care.ogg/En-us-care.ogg.mp3",
@@ -5611,7 +5611,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f2/En-us-steel.ogg/En-us-steel.ogg.mp3",
@@ -5660,7 +5660,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5d/En-us-protect.ogg/En-us-protect.ogg.mp3",
@@ -5713,7 +5713,7 @@
         "dangerous and frighten are associations, not synonyms of injury."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a7/En-us-injury.ogg/En-us-injury.ogg.mp3",
@@ -5762,7 +5762,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b0/En-us-military.ogg/En-us-military.ogg.mp3",
@@ -5896,7 +5896,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2f/En-us-travel.ogg/En-us-travel.ogg.mp3",
@@ -6035,7 +6035,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fb/En-us-specific.ogg/En-us-specific.ogg.mp3",
@@ -6085,7 +6085,7 @@
         "Chinese 询问 is narrower/different from the usual 请求 for request."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c3/En-us-request.ogg/En-us-request.ogg.mp3",
@@ -6134,7 +6134,7 @@
         "PDF Chinese 清晰地 is adverbial, while clear is labeled adjective."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/ff/En-us-clear.ogg/En-us-clear.ogg.mp3",
@@ -6186,7 +6186,7 @@
         "froze is an inflected form of freeze, not a synonym."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8b/En-us-freeze.ogg/En-us-freeze.ogg.mp3",
@@ -6238,7 +6238,7 @@
         "Raw reference punctuation groups corporation structure; interpretation remains uncorrected."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8e/En-us-organisation.ogg/En-us-organisation.ogg.mp3",
@@ -6329,7 +6329,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a4/En-us-produce-noun.ogg/En-us-produce-noun.ogg.mp3",
@@ -6376,7 +6376,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3b/En-us-administer.ogg/En-us-administer.ogg.mp3",
@@ -6424,7 +6424,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/35/En-us-occupation.ogg/En-us-occupation.ogg.mp3",
@@ -6515,7 +6515,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/63/En-us-youth.ogg/En-us-youth.ogg.mp3",
@@ -6564,7 +6564,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b9/En-us-mate.ogg/En-us-mate.ogg.mp3",
@@ -6622,7 +6622,7 @@
         "recruit is not a direct synonym of staff."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/En-us-staff.ogg/En-us-staff.ogg.mp3",
@@ -6671,7 +6671,7 @@
         "PDF labels sale as v.; sale is normally a noun, while sell is the verb."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5b/En-us-sale.ogg/En-us-sale.ogg.mp3",
@@ -6803,7 +6803,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/30/En-us-round.ogg/En-us-round.ogg.mp3",
@@ -6850,7 +6850,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fd/En-us-order.ogg/En-us-order.ogg.mp3",
@@ -6940,7 +6940,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/47/En-us-alone.ogg/En-us-alone.ogg.mp3",
@@ -6991,7 +6991,7 @@
         "prepare refreshment is a hospitality action, not a synonym."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d7/En-us-hospitality.ogg/En-us-hospitality.ogg.mp3",
@@ -7219,7 +7219,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/33/En-us-part.ogg/En-us-part.ogg.mp3",
@@ -7268,7 +7268,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/77/En-us-typical.ogg/En-us-typical.ogg.mp3",
@@ -7448,7 +7448,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ea/En-us-climb.ogg/En-us-climb.ogg.mp3",
@@ -7538,7 +7538,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a5/En-us-power.ogg/En-us-power.ogg.mp3",
@@ -7630,7 +7630,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c1/En-us-refurbish.ogg/En-us-refurbish.ogg.mp3",
@@ -7678,7 +7678,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e0/En-us-preference.ogg/En-us-preference.ogg.mp3",
@@ -7728,7 +7728,7 @@
         "less suspicious is an outcome/description, not a direct synonym of trust."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6d/En-us-trust.ogg/En-us-trust.ogg.mp3",
@@ -7775,7 +7775,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a1/En-us-computer.ogg/En-us-computer.ogg.mp3",
@@ -7823,7 +7823,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0a/En-us-handy.ogg/En-us-handy.ogg.mp3",
@@ -7874,7 +7874,7 @@
         "exhibition is a related noun, not a verb synonym."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0e/En-us-demonstrate.ogg/En-us-demonstrate.ogg.mp3",
@@ -7924,7 +7924,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9e/En-us-important.ogg/En-us-important.ogg.mp3",
@@ -8145,7 +8145,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/79/En-us-turn.ogg/En-us-turn.ogg.mp3",
@@ -8195,7 +8195,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/38/En-us-information.ogg/En-us-information.ogg.mp3",
@@ -8284,7 +8284,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/En-us-repetition.ogg/En-us-repetition.ogg.mp3",
@@ -8331,7 +8331,7 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2e/LL-Q1860_%28eng%29-Nattes_%C3%A0_chat-poor.wav/LL-Q1860_%28eng%29-Nattes_%C3%A0_chat-poor.wav.mp3",
@@ -8467,7 +8467,7 @@
         "ahead is not a direct synonym of continue."
       ],
       "audio": {
-        "preferredAccent": "en-GB",
+        "preferredAccent": "en-US",
         "assets": {
           "en-US": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1f/En-us-continue.ogg/En-us-continue.ogg.mp3",

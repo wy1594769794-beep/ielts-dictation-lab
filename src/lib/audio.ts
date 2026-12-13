@@ -57,11 +57,7 @@ function chooseVoice(accent: AccentCode): SpeechSynthesisVoice | null {
  */
 export class AudioController {
   private activeAudio: HTMLAudioElement | null = null;
-  private activeSource: AudioBufferSourceNode | null = null;
-  private context: AudioContext | null = null;
-  private audioCache = new Map<string, Promise<AudioBuffer>>();
   private playId = 0;
-  private playingTimer: number | null = null;
   private options: AudioControllerOptions;
 
   constructor(options: AudioControllerOptions = {}) {
@@ -70,16 +66,8 @@ export class AudioController {
 
   stop(): void {
     this.playId += 1;
-    if (this.playingTimer !== null) window.clearTimeout(this.playingTimer);
-    this.playingTimer = null;
-    if (this.activeSource) {
-      try { this.activeSource.stop(); } catch { /* already ended */ }
-      this.activeSource.disconnect();
-      this.activeSource = null;
-    }
     if (this.activeAudio) {
       this.activeAudio.pause();
-      this.activeAudio.currentTime = 0;
       this.activeAudio = null;
     }
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -94,58 +82,17 @@ export class AudioController {
     if (asset) {
       try {
         this.options.onStatus?.("loading");
-        if (typeof AudioContext !== "undefined") {
-          const context = this.context ?? new AudioContext();
-          this.context = context;
-          const resumed = context.resume();
-          const load = (url: string) => {
-            let pending = this.audioCache.get(url);
-            if (!pending) {
-              pending = fetch(url)
-                .then((response) => {
-                  if (!response.ok) throw new Error(`Audio HTTP ${response.status}`);
-                  return response.arrayBuffer();
-                })
-                .then((bytes) => context.decodeAudioData(bytes))
-                .catch((error: unknown) => { this.audioCache.delete(url); throw error; });
-              this.audioCache.set(url, pending);
-            }
-            return pending;
-          };
-          const bufferPromise = load(assetUrl(asset.path)).catch((error: unknown) => asset.fallbackPath
-            ? load(assetUrl(asset.fallbackPath)) : Promise.reject(error));
-          const [buffer] = await Promise.all([bufferPromise, resumed]);
-          if (playId !== this.playId) throw new Error("Playback was superseded.");
-          const source = context.createBufferSource();
-          source.buffer = buffer;
-          source.playbackRate.value = rate;
-          source.connect(context.destination);
-          this.activeSource = source;
-          source.onended = () => {
-            if (this.activeSource === source) {
-              this.activeSource = null;
-              this.options.onStatus?.("idle");
-            }
-          };
-          // Schedule silence in the same audio timeline, preserving the first consonant.
-          source.start(context.currentTime + 0.5);
-          this.playingTimer = window.setTimeout(() => {
-            if (this.activeSource === source) this.options.onStatus?.("playing");
-          }, 500);
-          return { source: "packaged", accent };
-        }
-        // Old browsers still get a half-second lead-in.
-        await new Promise((resolve) => window.setTimeout(resolve, 500));
-        if (playId !== this.playId) throw new Error("Playback was superseded.");
-        const element = new Audio(assetUrl(asset.fallbackPath ?? asset.path));
+        // Calling play() during the tap is essential on iPad Safari. Awaiting a
+        // fetch or a timer first can permanently lose the user gesture.
+        const appleTouch = /iPad|iPhone|iPod/u.test(navigator.userAgent) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        const primary = appleTouch && asset.fallbackPath ? asset.fallbackPath : asset.path;
+        const element = new Audio(assetUrl(primary));
         this.activeAudio = element;
         element.playbackRate = rate;
         element.preload = "auto";
-        await new Promise<void>((resolve, reject) => {
-          element.addEventListener("playing", () => resolve(), { once: true });
-          element.addEventListener("error", () => reject(new Error("Packaged audio could not be decoded.")), { once: true });
-          element.play().catch(reject);
-        });
+        await element.play();
+        if (playId !== this.playId) throw new Error("Playback was superseded.");
         this.options.onStatus?.("playing");
         element.addEventListener("ended", () => {
           if (this.activeAudio === element) {
@@ -157,6 +104,26 @@ export class AudioController {
       } catch {
         if (playId !== this.playId) throw new Error("Playback was superseded.");
         this.activeAudio = null;
+        if (asset.fallbackPath) {
+          const fallback = new Audio(assetUrl(asset.fallbackPath));
+          fallback.playbackRate = rate;
+          this.activeAudio = fallback;
+          try {
+            await fallback.play();
+            if (playId !== this.playId) throw new Error("Playback was superseded.");
+            this.options.onStatus?.("playing");
+            fallback.addEventListener("ended", () => {
+              if (this.activeAudio === fallback) {
+                this.activeAudio = null;
+                this.options.onStatus?.("idle");
+              }
+            }, { once: true });
+            return { source: "packaged", accent };
+          } catch {
+            if (playId !== this.playId) throw new Error("Playback was superseded.");
+            this.activeAudio = null;
+          }
+        }
         if (asset.kind === "recording" && !asset.fallbackPath) {
           this.options.onStatus?.("error");
           throw new Error("The human recording is temporarily unavailable.");

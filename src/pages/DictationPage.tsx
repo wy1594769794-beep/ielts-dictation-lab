@@ -9,6 +9,7 @@ import {
   Play,
   RotateCcw,
   ShieldCheck,
+  Star,
   Volume2,
   X,
 } from "lucide-react";
@@ -130,6 +131,8 @@ export function DictationPage({
 
   useEffect(() => {
     if (!currentWord || feedback) return;
+    // Mobile browsers require playback to start from a direct tap.
+    if (navigator.maxTouchPoints > 0) return;
     const timer = window.setTimeout(() => void play(currentWord.audio?.preferredAccent ?? "en-GB", false), 220);
     return () => window.clearTimeout(timer);
   }, [currentWord?.id, feedback, play]);
@@ -260,7 +263,7 @@ export function DictationPage({
       <main className="dictation-stage">
         {!feedback ? (
           <section className="dictation-panel" aria-label="Dictation question">
-            <p className="listen-label">{retryWord ? "再拼对一次，才能进入下一词" : "Listen and type"}</p>
+            <p className="listen-label">{retryWord ? "再拼对一次，才能进入下一词" : "点播放，听音拼写"}</p>
             <button
               className={`play-button ${audioStatus === "playing" ? "playing" : ""}`}
               onClick={() => void play(accent)}
@@ -310,7 +313,10 @@ export function DictationPage({
           <section className="feedback-card card" aria-live="polite">
             <div className="feedback-head">
               <div className="feedback-status"><span className="feedback-status-icon"><X size={21} /></span><div><h2>{feedback.outcome === "correct" ? "拼对了，但还不熟悉" : feedback.outcome === "unknown" ? "Not recognised" : "Check the spelling"}</h2><p>看完答案后重新输入，拼对且不勾选 uncertain 才进入下一词。</p></div></div>
-              <button className="icon-button" onClick={() => void play(feedback.word.audio?.preferredAccent ?? "en-GB")} aria-label="Play correct pronunciation"><Volume2 size={18} /></button>
+              <div style={{ display: "flex", gap: 8 }}>
+                <button className="icon-button" onClick={() => void lab.setFavorite(feedback.word.id, !lab.favoriteIds.has(feedback.word.id))} aria-label={lab.favoriteIds.has(feedback.word.id) ? "取消收藏" : "收藏此词"} title={lab.favoriteIds.has(feedback.word.id) ? "取消收藏" : "收藏此词"}><Star size={21} fill={lab.favoriteIds.has(feedback.word.id) ? "#e8ad32" : "none"} color="#e8ad32" /></button>
+                <button className="icon-button" onClick={() => void play(feedback.word.audio?.preferredAccent ?? "en-GB")} aria-label="Play correct pronunciation"><Volume2 size={18} /></button>
+              </div>
             </div>
             <div className="correction">
               <div className="correction-line"><span className="correction-label">Your answer</span><span className="correction-value wrong">{feedback.answer}</span></div>
@@ -328,7 +334,7 @@ export function DictationPage({
             </div>
             {!feedback.word.term.includes(" ") && <p className="dictionary-reference"><a href={`https://dictionary.cambridge.org/pronunciation/english/${encodeURIComponent(feedback.word.term.toLowerCase())}`} target="_blank" rel="noopener noreferrer">在剑桥词典核对发音</a></p>}
             {feedback.word.accent?.note && <div className="notice" style={{ marginBottom: 16 }}><ShieldCheck size={15} style={{ verticalAlign: "text-bottom", marginRight: 7 }} />{feedback.word.accent.note}</div>}
-            <button className="secondary-button" style={{ width: "100%", marginBottom: 10 }} onClick={() => void lab.setUnfamiliar(feedback.word.id, !lab.unfamiliarIds.has(feedback.word.id))}>{lab.unfamiliarIds.has(feedback.word.id) ? "取消不熟悉标记" : "标记为不熟悉"}</button>
+            <div className="notice" style={{ marginBottom: 10 }}>已自动记录为错词，可在首页错词区查看。点右上角黄色星标可另外收藏。</div>
             <button className="primary-button" style={{ width: "100%" }} onClick={continueAfterFeedback}>重新拼写 <span aria-hidden="true">· Enter</span></button>
           </section>
         )}

@@ -163,6 +163,10 @@ export function useLabState() {
     snapshot.settings.filter((setting) => setting.key.startsWith("unfamiliar:") && setting.value === true)
       .map((setting) => setting.key.slice("unfamiliar:".length)),
   ), [snapshot.settings]);
+  const favoriteIds = useMemo(() => new Set(
+    snapshot.settings.filter((setting) => setting.key.startsWith("favorite:") && setting.value === true)
+      .map((setting) => setting.key.slice("favorite:".length)),
+  ), [snapshot.settings]);
 
   useEffect(() => {
     if (!ready) return;
@@ -320,6 +324,11 @@ export function useLabState() {
     if (userId) void syncEngine.synchronize(userId);
   }, [userId]);
 
+  const setFavorite = useCallback(async (wordId: string, value: boolean) => {
+    await putSetting(`favorite:${wordId}`, value, userId);
+    if (userId) void syncEngine.synchronize(userId);
+  }, [userId]);
+
   return {
     vocabularyDocument,
     coreVocabulary,
@@ -349,6 +358,8 @@ export function useLabState() {
     masteredIds,
     unfamiliarIds,
     setUnfamiliar,
+    favoriteIds,
+    setFavorite,
     wordProgress,
     referenceCount,
     personalWords: snapshot.personalWords.filter((word) => !word.deletedAt),
