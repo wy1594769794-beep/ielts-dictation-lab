@@ -53,13 +53,14 @@ describe("production vocabulary data", () => {
       expect(entry.ipaUs).toMatch(/^\/.+\/$/u);
       expect(entry.audio.preferredAccent).toBe(entry.audio.assets["en-US"] ? "en-US" : "en-GB");
       expect(entry.audio.assets["en-GB"].fallbackPath ?? entry.audio.assets["en-GB"].path).toBe(`audio/uk/${entry.id}.wav`);
-      if (entry.audio.assets["en-US"]) expect(entry.audio.assets["en-US"].kind).toBe("recording");
+      expect(entry.audio.assets["en-US"].path).toBe(`audio/us/${entry.id}.mp3`);
       expect(Array.isArray(entry.correctionNotes)).toBe(true);
     }
   });
 
   it("uses checked pronunciations for the reported problem words", () => {
     const byTerm = new Map(entries.map((entry) => [entry.term, entry]));
+    expect(byTerm.get("refurbish")?.ipaUs).toBe("/ˌriːˈfɝː.bɪʃ/");
     expect(byTerm.get("below")?.ipaUs).toBe("/bɪˈloʊ/");
     expect(byTerm.get("remote")?.ipaUs).toBe("/rɪˈmoʊt/");
     expect(byTerm.get("annual")?.ipaUs).toBe("/ˈæn.ju.əl/");

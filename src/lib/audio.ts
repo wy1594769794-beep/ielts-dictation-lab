@@ -5,7 +5,7 @@ export interface AudioAsset {
   fallbackPath?: string;
   label: string;
   voice: string;
-  kind: "packaged-system-tts" | "recording";
+  kind: "packaged-system-tts" | "packaged-neural" | "recording";
 }
 
 export interface WordAudio {
@@ -56,6 +56,7 @@ function chooseVoice(accent: AccentCode): SpeechSynthesisVoice | null {
  * previous recording or speech utterance, so accent comparison cannot overlap.
  */
 export class AudioController {
+  private media?: HTMLAudioElement;
   private activeAudio: HTMLAudioElement | null = null;
   private playId = 0;
   private options: AudioControllerOptions;
@@ -67,6 +68,7 @@ export class AudioController {
   stop(): void {
     this.playId += 1;
     if (this.activeAudio) {
+      this.activeAudio.onended = null;
       this.activeAudio.pause();
       this.activeAudio = null;
     }
@@ -80,56 +82,47 @@ export class AudioController {
     const asset = audio?.assets?.[accent];
 
     if (asset) {
-      try {
-        this.options.onStatus?.("loading");
-        // Calling play() during the tap is essential on iPad Safari. Awaiting a
-        // fetch or a timer first can permanently lose the user gesture.
-        const appleTouch = /iPad|iPhone|iPod/u.test(navigator.userAgent) ||
-          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-        const primary = appleTouch && asset.fallbackPath ? asset.fallbackPath : asset.path;
-        const element = new Audio(assetUrl(primary));
+      this.options.onStatus?.("loading");
+      const uk = audio?.assets["en-GB"];
+      const candidates = [{path:asset.path,accent}];
+      if (asset.fallbackPath) candidates.push({path:asset.fallbackPath,accent});
+      if (accent === "en-US" && uk) candidates.push({path:uk.fallbackPath ?? uk.path,accent:"en-GB"});
+      // Reusing one native media element preserves the first tap on mobile.
+      const element = this.media ??= new Audio();
+      for (const candidate of candidates) {
+        if (!navigator.onLine && candidate.path.startsWith("https:")) continue;
         this.activeAudio = element;
-        element.playbackRate = rate;
         element.preload = "auto";
-        await element.play();
-        if (playId !== this.playId) throw new Error("Playback was superseded.");
-        this.options.onStatus?.("playing");
-        element.addEventListener("ended", () => {
-          if (this.activeAudio === element) {
-            this.activeAudio = null;
-            this.options.onStatus?.("idle");
+        element.src = assetUrl(candidate.path);
+        element.playbackRate = rate;
+        let timeout: number | undefined;
+        try {
+          await Promise.race([
+            element.play(),
+            new Promise<never>((_, reject) => {
+              timeout = window.setTimeout(() => reject(new Error("Audio timeout")), 3500);
+            })
+          ]);
+          if (this.playId !== playId) throw new Error("Playback was superseded.");
+          this.options.onStatus?.("playing");
+          element.onended = () => {
+            if (this.playId === playId) {
+              this.activeAudio = null;
+              this.options.onStatus?.("idle");
+            }
+          };
+          return {source:"packaged",accent:candidate.accent};
+        } catch (error) {
+          if (this.playId !== playId) throw new Error("Playback was superseded.");
+          element.pause();
+          this.activeAudio = null;
+          // A blocked gesture is not a failed download. Changing accent cannot unlock it.
+          if (typeof error === "object" && error && "name" in error && error.name === "NotAllowedError") {
+            this.options.onStatus?.("error");
+            throw error;
           }
-        }, { once: true });
-        return { source: "packaged", accent };
-      } catch {
-        if (playId !== this.playId) throw new Error("Playback was superseded.");
-        this.activeAudio = null;
-        if (asset.fallbackPath) {
-          const fallback = new Audio(assetUrl(asset.fallbackPath));
-          fallback.playbackRate = rate;
-          this.activeAudio = fallback;
-          try {
-            await fallback.play();
-            if (playId !== this.playId) throw new Error("Playback was superseded.");
-            this.options.onStatus?.("playing");
-            fallback.addEventListener("ended", () => {
-              if (this.activeAudio === fallback) {
-                this.activeAudio = null;
-                this.options.onStatus?.("idle");
-              }
-            }, { once: true });
-            return { source: "packaged", accent };
-          } catch {
-            if (playId !== this.playId) throw new Error("Playback was superseded.");
-            this.activeAudio = null;
-          }
-        }
-        if (accent === "en-US" && audio?.assets?.["en-GB"]) {
-          return this.play({ term, accent: "en-GB", audio, rate });
-        }
-        if (asset.kind === "recording" && !asset.fallbackPath) {
-          this.options.onStatus?.("error");
-          throw new Error("The human recording is temporarily unavailable.");
+        } finally {
+          window.clearTimeout(timeout);
         }
       }
     }

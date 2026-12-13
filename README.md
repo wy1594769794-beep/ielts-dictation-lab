@@ -29,7 +29,7 @@ pnpm dev
 
 ## 内容与音频说明
 
-`src/data/vocabulary.json` 保留 PDF 原始词形、中文、词性、页码与参考词。原 PDF 音标是旧字形编码，不再显示；179 个核心词的美音 IPA 由开放词典数据重建，其中容易误读的词按词性与剑桥词典核对。优先播放可用美音，全部 179 词配有英音 WAV。可用的美音和部分英音是真人朗读，来自 Wikimedia Commons，授权及原始链接见 `public/audio/ATTRIBUTIONS.json`；未打包到本地的真人录音需联网首次播放，英音有本地合成录音兜底。本地英音含 0.5 秒前导静音。词典音频不包含牛津或剑桥受版权保护的录音，本项目也不再分发原始 PDF。
+`src/data/vocabulary.json` 保留 PDF 原始词形、中文、词性、页码与参考词。原 PDF 音标是旧字形编码，不再显示；179 个核心词的美音 IPA 由开放词典数据重建，其中容易误读的词按词性与剑桥词典核对。179 词均配有预缓存的美音 MP3 和本地英音 WAV。美音由 Kokoro af_heart 合成，below 与 refurbish 的英音由 bf_emma 合成。美音播放失败时自动尝试本地英音。部分可选英音为真人朗读，来自 Wikimedia Commons，授权及原始链接见 `public/audio/ATTRIBUTIONS.json`；未打包到本地的真人录音需联网首次播放，英音有本地合成录音兜底。本地英美音均含 0.5 秒前导静音。生成脚本 scripts/render-us.py 使用 [Kokoro ONNX](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) 的 kokoro-v1.0.int8.onnx 和 voices-v1.0.bin，以及 onnx-community/Kokoro-82M-v1.0-ONNX 的 tokenizer.json，分别保存到 tmp/kokoro.onnx、tmp/voices.npz、tmp/tok.json。词典音频不包含牛津或剑桥受版权保护的录音，本项目也不再分发原始 PDF。
 
 听写时，答错、选择“不认识”或勾选 uncertain，即使拼写正确，也要先看解释，再重新输入同一个词；只有拼对且取消 uncertain 才能进入下一词。“上一词”可查看并标记不熟悉，标记会进入复习及设备同步。
 

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import vocabularyJson from "../data/vocabulary.json";
 import type { CoreVocabularyEntry, VocabularyDocument } from "../types";
 import {
+  evaluateAnswer,
   calculateDailyMetrics,
   classifyRisk,
   createDailyPlan,
@@ -114,6 +115,11 @@ export interface SubmitAnswerInput {
   acceptedVariant: string | null;
   elapsedMs: number;
   phase?: "daily" | "review";
+}
+
+function correctlySpelled(word: CoreVocabularyEntry, attempt: Pick<AttemptEvent,"outcome"|"answer"|"uncertain">) {
+  return attempt.outcome === "correct" && !attempt.uncertain &&
+    evaluateAnswer(attempt.answer, word.term, word.acceptedSpellings).isCorrect;
 }
 
 export function useLabState() {
@@ -282,6 +288,7 @@ export function useLabState() {
 
   const submitAnswer = useCallback(async (input: SubmitAnswerInput) => {
     if (!todayPlan) throw new Error("Today's plan is still loading.");
+    const canMaster = input.masteredRequested && correctlySpelled(input.word,input);
     const result = await recordAttempt({
       userId,
       planId: todayPlan.id,
@@ -293,13 +300,13 @@ export function useLabState() {
       answer: input.answer,
       outcome: input.outcome,
       uncertain: input.uncertain,
-      masteredRequested: input.masteredRequested,
+      masteredRequested: canMaster,
       acceptedVariant: input.acceptedVariant,
       elapsedMs: input.elapsedMs,
       deviceId: getDeviceId(),
       clientCreatedAt: new Date().toISOString(),
     });
-    if (input.masteredRequested && input.outcome==="correct" && unfamiliarIds.has(input.word.id)) {
+    if (result.masteryEvent && unfamiliarIds.has(input.word.id)) {
       await putSetting("unfamiliar:"+input.word.id,false,userId);
     }
     if (userId) void syncEngine.synchronize(userId);
@@ -363,6 +370,18 @@ export function useLabState() {
     if (userId) void syncEngine.synchronize(userId);
   }, [userId,snapshot.attempts,trainingDate,masteredIds,restoreWord]);
 
+  const canMasterPrevious = (word: CoreVocabularyEntry) => {
+    const latest = [...attempts].reverse().find(a => a.trainingDate === trainingDate && a.wordId === word.id && a.deviceId === getDeviceId());
+    return !!latest && correctlySpelled(word,latest);
+  };
+  const masterPrevious = async (word:CoreVocabularyEntry) => {
+    if (!canMasterPrevious(word) || masteredIds.has(word.id)) return;
+    const state = snapshot.masteryStates.find(item => item.wordId === word.id);
+    await appendMasteryEvent({userId, wordId:word.id, action:"mastered", expectedVersion:state?.version ?? 0, deviceId:getDeviceId()});
+    if (unfamiliarIds.has(word.id)) await putSetting("unfamiliar:"+word.id,false,userId);
+    if (userId) void syncEngine.synchronize(userId);
+  };
+
   const setFavorite = useCallback(async (wordId: string, value: boolean) => {
     await putSetting(`favorite:${wordId}`, value, userId);
     if (userId) void syncEngine.synchronize(userId);
@@ -397,6 +416,8 @@ export function useLabState() {
     masteredIds,
     unfamiliarIds,
     setUnfamiliar,
+    canMasterPrevious,
+    masterPrevious,
     favoriteIds,
     setFavorite,
     wordProgress,

@@ -74,6 +74,7 @@ export function DictationPage({
   const [reviewIndex, setReviewIndex] = useState(initialIndex);
   const [retryWord, setRetryWord] = useState<CoreVocabularyEntry | null>(() => reviewMode ? null : lab.coreVocabulary.find((word) => word.id === localStorage.getItem(progressKey)) ?? null);
   const [previousWord, setPreviousWord] = useState<CoreVocabularyEntry | null>(() => lab.coreVocabulary.find((word) => word.id === localStorage.getItem(previousKey)) ?? null);
+  const [previousMessage,setPreviousMessage] = useState("");
   const [showPrevious, setShowPrevious] = useState(false);
   const sourceWord = retryWord ?? (reviewMode ? reviewWords[reviewIndex] ?? null : lab.nextWord);
   const [currentWord, setCurrentWord] = useState<CoreVocabularyEntry | null>(sourceWord);
@@ -127,22 +128,21 @@ export function DictationPage({
         rate: speed,
       });
       if (result.accent !== requestedAccent) {
-        setAccent(result.accent);
-        setAudioMessage("美音录音暂时无法加载，已播放本地英音。请联网后重试美音。");
+        setAudioMessage("本次已切换至本地英音，下次仍优先播放美音。");
       }
       if (countReplay) {
         setReplays((value) => ({ ...value, [requestedAccent]: (value[requestedAccent] ?? 0) + 1 }));
       }
-    } catch {
-      setAudioMessage("Audio could not start. Tap again or check that your browser has an English voice.");
+    } catch (error) {
+      if (error instanceof Error && error.message === "Playback was superseded.") return;
+      setAudioMessage("请点播放按钮开始听写。");
     }
   }, [controller, currentWord, speed]);
 
   useEffect(() => {
     if (!currentWord || feedback || showPrevious) return;
     const preferred = currentWord.audio?.preferredAccent ?? "en-GB";
-    const path = currentWord.audio?.assets[preferred]?.path;
-    const timer = window.setTimeout(() => void play(preferred, false), path?.endsWith(".mp3") ? 500 : 0);
+    const timer = window.setTimeout(() => void play(preferred, false), 0);
     return () => window.clearTimeout(timer);
   }, [currentWord?.id, feedback, play, showPrevious]);
 
@@ -176,7 +176,7 @@ export function DictationPage({
       answer: unknown ? "" : answer,
       outcome: uncertain && !unknown ? "incorrect" : outcome,
       uncertain: !unknown && uncertain,
-      masteredRequested: evaluation.isCorrect ? mastered : false,
+      masteredRequested: evaluation.isCorrect && !uncertain && mastered,
       acceptedVariant: evaluation.matchedVariant,
       elapsedMs: Math.min(5 * 60_000, Math.max(0, Date.now() - wordStartedAt.current)),
       phase: reviewMode || retryWord ? "review" : "daily",
@@ -209,14 +209,14 @@ export function DictationPage({
 
   useEffect(() => {
     const keydown = (event: KeyboardEvent) => {
-      if (event.key === "Enter" && feedback && !(event.target instanceof HTMLButtonElement)) {
+      if (!showPrevious && event.key === "Enter" && feedback && !(event.target instanceof HTMLButtonElement)) {
         event.preventDefault();
         continueAfterFeedback();
       }
     };
     window.addEventListener("keydown", keydown);
     return () => window.removeEventListener("keydown", keydown);
-  }, [continueAfterFeedback, feedback]);
+  }, [continueAfterFeedback, feedback, showPrevious]);
 
   const todayReviewWords = lab.todayReviewWords;
 
@@ -263,7 +263,7 @@ export function DictationPage({
           {Math.min(progressCurrent, progressTotal)} / {progressTotal}
           <div className="progress-line"><span style={{ width: `${progressPercent}%` }} /></div>
         </div>
-        <div className="dictation-nav-actions"><button className="ghost-button" disabled={!previousWord} onClick={() => (controller.stop(), setShowPrevious(true))}><ChevronLeft size={16} /> 上一词</button><button className="ghost-button dictation-exit" onClick={() => onNavigate("home")}>Exit</button></div>
+        <div className="dictation-nav-actions"><button className="ghost-button" disabled={!previousWord} onClick={() => {controller.stop(); setPreviousMessage(""); setShowPrevious(true);}}><ChevronLeft size={16} /> 上一词</button><button className="ghost-button dictation-exit" onClick={() => onNavigate("home")}>Exit</button></div>
       </header>
 
       <main className="dictation-stage">
@@ -272,7 +272,7 @@ export function DictationPage({
             <p className="listen-label">{retryWord ? "再拼对一次，才能进入下一词" : "听音拼写"}</p>
             <button
               className={`play-button ${audioStatus === "playing" ? "playing" : ""}`}
-              onClick={() => void play(accent)}
+              onClick={() => void play(display.audio?.preferredAccent ?? "en-US")}
               aria-label="Play pronunciation"
             >
               {audioStatus === "playing" ? <Volume2 size={38} /> : <Play size={38} fill="currentColor" />}
@@ -285,7 +285,7 @@ export function DictationPage({
               ))}
             </div>
             <div className="dictation-tools">
-              <button className="tool-button" onClick={() => void play(accent)}><RotateCcw size={14} /> Replay {replays[accent] ? `· ${replays[accent]}` : ""}</button>
+              <button className="tool-button" onClick={() => void play(display.audio?.preferredAccent ?? "en-US")}><RotateCcw size={14} /> Replay {replays["en-US"] ? `· ${replays["en-US"]}` : ""}</button>
               <label className="tool-button"><span className="sr-only">Playback speed</span><select className="speed-select" value={speed} onChange={(event) => setSpeed(Number(event.target.value))}><option value={1}>1.0× Speed</option><option value={0.85}>0.85× Speed</option><option value={0.7}>0.7× Speed</option></select></label>
             </div>
             {audioMessage && <div className="notice" role="status" style={{ marginBottom: 14 }}>{audioMessage}</div>}
@@ -345,7 +345,42 @@ export function DictationPage({
           </section>
         )}
       </main>
-      {showPrevious && previousWord && <div className="previous-overlay" role="dialog" aria-modal="true" aria-label="上一词"><div className="previous-card card"><button className="icon-button" style={{ float: "right" }} onClick={() => setShowPrevious(false)} aria-label="关闭上一词"><X size={18} /></button><p className="eyebrow">上一词</p><p className="page-subtitle">标记后按拼错计入复习，并恢复每日训练。</p><h2>{previousWord.term}</h2><p>{previousWord.ipaUs}</p><p>{previousWord.chineseRaw}</p><div className="answer-actions"><button className="secondary-button" onClick={() => void controller.play({ term: previousWord.term, accent: previousWord.audio?.preferredAccent ?? "en-GB", audio: previousWord.audio })}><Volume2 size={16} /> 再听一次</button><button className="primary-button" onClick={() => void lab.setUnfamiliar(previousWord.id, !lab.unfamiliarIds.has(previousWord.id))}>{lab.unfamiliarIds.has(previousWord.id) ? "撤销错词标记" : "标记为不熟悉"}</button></div><button className="ghost-button" style={{ marginTop: 12 }} onClick={() => setShowPrevious(false)}>返回当前词</button></div></div>}
+      {showPrevious && previousWord && (
+        <div className="previous-overlay" role="dialog" aria-modal="true" aria-label="上一词">
+          <div className="previous-card card">
+            <div className="card-title-row">
+              <p className="eyebrow">上一词</p>
+              <div style={{display:"flex",gap:8}}>
+                <button className={lab.favoriteIds.has(previousWord.id) ? "favorite-button selected" : "favorite-button"}
+                  aria-pressed={lab.favoriteIds.has(previousWord.id)}
+                  onClick={() => void lab.setFavorite(previousWord.id,!lab.favoriteIds.has(previousWord.id))}>
+                  <Star size={20} fill="#e8ad32" color="#a36c00" />
+                  {lab.favoriteIds.has(previousWord.id) ? "已收藏" : "收藏"}
+                </button>
+                <button className="icon-button" onClick={() => setShowPrevious(false)} aria-label="关闭上一词"><X size={18} /></button>
+              </div>
+            </div>
+            <h2>{previousWord.term}</h2>
+            <p>{previousWord.ipaUs}</p>
+            <p>{previousWord.chineseRaw}</p>
+            <div className="answer-actions">
+              <button className="secondary-button" onClick={() => void controller.play({term:previousWord.term,accent:"en-US",audio:previousWord.audio,rate:speed}).catch(()=>setPreviousMessage("请再点一次播放。"))}><Volume2 size={16}/> 再听一次</button>
+              <button className="secondary-button" onClick={() => void lab.setUnfamiliar(previousWord.id,!lab.unfamiliarIds.has(previousWord.id))}>
+                {lab.unfamiliarIds.has(previousWord.id) ? "撤销错词标记" : "标记为不熟悉"}
+              </button>
+            </div>
+            <p className="page-subtitle">标记为不熟悉会按拼错计入复习，并恢复每日训练。</p>
+            <button className="primary-button" style={{width:"100%",marginTop:16}}
+              disabled={!lab.canMasterPrevious(previousWord) || lab.masteredIds.has(previousWord.id)}
+              onClick={() => void lab.masterPrevious(previousWord).catch(()=>setPreviousMessage("保存失败，请重试。"))}>
+              <Check size={17}/> {lab.masteredIds.has(previousWord.id) ? "已退出每日训练" : "已掌握，不再进行每日训练"}
+            </button>
+            {!lab.canMasterPrevious(previousWord) && <p className="notice">需要正确拼写且未勾选 Uncertain，才能标为已掌握。</p>}
+            {previousMessage && <p role="status">{previousMessage}</p>}
+            <button className="ghost-button" style={{marginTop:12}} onClick={() => setShowPrevious(false)}>返回当前词</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

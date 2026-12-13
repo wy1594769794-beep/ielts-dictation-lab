@@ -388,7 +388,7 @@ export async function recordAttempt(
     normalizedAnswer: input.normalizedAnswer ?? normalizeTerm(input.answer),
     outcome: input.outcome,
     uncertain: input.uncertain ?? false,
-    masteredRequested: input.masteredRequested ?? false,
+    masteredRequested: Boolean(input.masteredRequested && input.outcome === "correct" && !input.uncertain && input.answer.trim()),
     acceptedVariant: input.acceptedVariant ?? null,
     elapsedMs: Math.max(0, Math.round(input.elapsedMs ?? 0)),
     deviceId: input.deviceId,

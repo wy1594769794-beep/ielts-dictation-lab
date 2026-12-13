@@ -49,13 +49,10 @@ if (Array.isArray(entries)) {
       catch { errors.push(`${entry.id} UK asset is missing: ${ukLocalPath}`); }
     }
     const usAsset = entry.audio?.assets?.["en-US"];
+    assert(usAsset?.path === `audio/us/${entry.id}.mp3`, `${entry.id} missing packaged US audio`);
     if (usAsset) {
-      assert(usAsset.kind === "recording", `${entry.id} US audio must be a human recording`);
-      assert(usAsset.path.startsWith("https://upload.wikimedia.org/") || usAsset.path.startsWith("audio/us/"), `${entry.id} US recording must have a valid source`);
-      if (usAsset.path.startsWith("audio/us/")) {
-        try { await access(path.resolve(here, "../public", usAsset.path)); }
-        catch { errors.push(`${entry.id} local US asset is missing: ${usAsset.path}`); }
-      }
+      try { await access(path.resolve(here, "../public", usAsset.path)); }
+      catch { errors.push(`${entry.id} local US asset is missing: ${usAsset.path}`); }
     }
     assert(typeof entry.spellingSplit === "string" && entry.spellingSplit.length > 0, `${entry.id} must have a spelling split`);
     assert(typeof entry.spellingNote === "string" && entry.spellingNote.length > 0, `${entry.id} must have a spelling note`);

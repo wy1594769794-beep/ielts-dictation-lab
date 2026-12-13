@@ -8,7 +8,6 @@ const resolved = existsSync(resolvedPath) ? JSON.parse(readFileSync(resolvedPath
 const downloads = [];
 const credits = [];
 const accents = [
-  { code: 'en-US', path: 'us', marker: /(?:-us|--_us_|en-us)/i },
   { code: 'en-GB', path: 'uk', marker: /(?:-uk|-gb|--_gb_|en-uk|en-gb)/i },
 ];
 const incompatibleReadings = new Set([
@@ -55,17 +54,13 @@ for (const entry of document.coreVocabulary) {
         voice: 'Microsoft Hazel', kind: 'packaged-system-tts' };
     }
   }
-  entry.audio = { preferredAccent: assets['en-US'] ? 'en-US' : 'en-GB', assets, fallback: { kind: 'web-speech', requiresInstalledVoice: true } };
+  const us = entry.audio.assets["en-US"];
+  if (us.kind !== "packaged-neural") throw Error("Generate packaged US assets before refreshing UK credits.");
+  assets["en-US"] = us;
+  if (["below","refurbish"].includes(entry.term)) assets["en-GB"] = entry.audio.assets["en-GB"];
+  entry.audio = { ...entry.audio, preferredAccent:"en-US", assets };
 }
 
-document.audioDefaults = {
-  preferredAccent: 'en-US', status: 'packaged', fallback: 'Web Speech API',
-  provenance: {
-    'en-GB': 'Wikimedia Commons licensed human recordings where available; Microsoft Hazel OneCore for remaining words',
-    'en-US': 'Wikimedia Commons licensed human recordings only',
-  },
-  note: 'The previous Microsoft Zira recordings are no longer used. Licensed human recordings are loaded from Wikimedia Commons where local downloads are unavailable. Audio source and license details are in public/audio/ATTRIBUTIONS.json.',
-};
 mkdirSync(resolve('public/audio'), { recursive: true });
 writeFileSync(vocabularyPath, `${JSON.stringify(document, null, 2)}\n`);
 writeFileSync(resolve('tmp/audio-downloads.json'), `${JSON.stringify(downloads, null, 2)}\n`);

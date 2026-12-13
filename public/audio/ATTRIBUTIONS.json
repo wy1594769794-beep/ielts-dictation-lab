@@ -1,1292 +1,242 @@
 [
-    {
-        "id":  "core-001",
-        "term":  "reserve",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=2100839",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-005",
-        "term":  "and",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=192031",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-006",
-        "term":  "but",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=192100",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-007",
-        "term":  "because",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=709480",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-008",
-        "term":  "diversity",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=4525535",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Bosola~commonswiki\n\nJimmy Breck-McKye",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-009",
-        "term":  "fee",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1244049",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-010",
-        "term":  "establish",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=2100707",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-011",
-        "term":  "transfer",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=50014407",
-        "license":  "BY-SA 4.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
-        "artist":  "Sylvanmoon",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-011",
-        "term":  "transfer",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=88897194",
-        "license":  "BY-SA 4.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
-        "artist":  "Speaker: Vealhurl\nRecorder: Vealhurl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-013",
-        "term":  "international",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1749878",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-015",
-        "term":  "vegetation",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=2651681",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Neskaya",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-016",
-        "term":  "animal",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=718870",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-017",
-        "term":  "feature",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1755153",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-019",
-        "term":  "food",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=9021827",
-        "license":  "BY 3.0 US",
-        "licenseUrl":  "https://creativecommons.org/licenses/by/3.0/us",
-        "artist":  "Association Shtooka, Judith Franck",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-021",
-        "term":  "fitness",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=2650955",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Neskaya",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-022",
-        "term":  "tradition",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1780452",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-023",
-        "term":  "entertainment",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=2004969",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Gbeebani",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-024",
-        "term":  "press",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1684689",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-024",
-        "term":  "press",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=9023317",
-        "license":  "BY 3.0 US",
-        "licenseUrl":  "https://creativecommons.org/licenses/by/3.0/us",
-        "artist":  "Association Shtooka, Judith Franck",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-027",
-        "term":  "picture",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1113798",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-030",
-        "term":  "statue",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=10503000",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "EncycloPetey",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-031",
-        "term":  "movie",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1231871",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-032",
-        "term":  "geology",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1769399",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-033",
-        "term":  "countryside",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=9014351",
-        "license":  "BY 3.0 US",
-        "licenseUrl":  "https://creativecommons.org/licenses/by/3.0/us",
-        "artist":  "Association Shtooka, Judith Franck",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-036",
-        "term":  "environment",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=2650917",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Neskaya",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-036",
-        "term":  "environment",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=9014415",
-        "license":  "BY 3.0 US",
-        "licenseUrl":  "https://creativecommons.org/licenses/by/3.0/us",
-        "artist":  "Association Shtooka, Judith Franck",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-037",
-        "term":  "noisy",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=2651220",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Neskaya",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-038",
-        "term":  "capacity",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1749734",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-040",
-        "term":  "accommodation",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=83325933",
-        "license":  "BY-SA 4.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
-        "artist":  "Speaker: Vealhurl\nRecorder: Vealhurl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-041",
-        "term":  "place",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=711208",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-041",
-        "term":  "place",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=9028082",
-        "license":  "BY 3.0 US",
-        "licenseUrl":  "https://creativecommons.org/licenses/by/3.0/us",
-        "artist":  "Association Shtooka, Judith Franck",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-042",
-        "term":  "near",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=711581",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-042",
-        "term":  "near",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=9023262",
-        "license":  "BY 3.0 US",
-        "licenseUrl":  "https://creativecommons.org/licenses/by/3.0/us",
-        "artist":  "Association Shtooka, Judith Franck",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-043",
-        "term":  "remote",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=2100511",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-044",
-        "term":  "advantage",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1244113",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-046",
-        "term":  "education",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=857003",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-046",
-        "term":  "education",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=9014400",
-        "license":  "BY 3.0 US",
-        "licenseUrl":  "https://creativecommons.org/licenses/by/3.0/us",
-        "artist":  "Association Shtooka, Judith Franck",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-048",
-        "term":  "student",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1769780",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-048",
-        "term":  "student",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=9027497",
-        "license":  "BY 3.0 US",
-        "licenseUrl":  "https://creativecommons.org/licenses/by/3.0/us",
-        "artist":  "Association Shtooka, Judith Franck",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-049",
-        "term":  "purpose",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1157424",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-050",
-        "term":  "learn",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=876680",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-051",
-        "term":  "structure",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1194283",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-053",
-        "term":  "extensive",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1769388",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-057",
-        "term":  "approach",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1648205",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-059",
-        "term":  "improve",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1780165",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-060",
-        "term":  "overlook",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=2651246",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Neskaya",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-061",
-        "term":  "omit",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=2453632",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Neskaya",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-062",
-        "term":  "find",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=711107",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-062",
-        "term":  "find",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=9028014",
-        "license":  "BY 3.0 US",
-        "licenseUrl":  "https://creativecommons.org/licenses/by/3.0/us",
-        "artist":  "Association Shtooka, Judith Franck",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-063",
-        "term":  "opportunity",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1239774",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-064",
-        "term":  "difficult",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1239791",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-064",
-        "term":  "difficult",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=9014364",
-        "license":  "BY 3.0 US",
-        "licenseUrl":  "https://creativecommons.org/licenses/by/3.0/us",
-        "artist":  "Association Shtooka, Judith Franck",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-065",
-        "term":  "prevent",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1244166",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-070",
-        "term":  "analysis",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=50241397",
-        "license":  "BY-SA 4.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
-        "artist":  "Sylvanmoon",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-071",
-        "term":  "result",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1239703",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-072",
-        "term":  "handle",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1230260",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-073",
-        "term":  "support",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1194286",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-074",
-        "term":  "ideal",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1749869",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-075",
-        "term":  "rigorous",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=50423051",
-        "license":  "BY-SA 4.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
-        "artist":  "Sylvanmoon",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-077",
-        "term":  "similar",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=830126",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-078",
-        "term":  "particular",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1227717",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-079",
-        "term":  "copy",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=840667",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-080",
-        "term":  "statistics",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=50010941",
-        "license":  "BY-SA 4.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
-        "artist":  "Sylvanmoon",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-082",
-        "term":  "minimum",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=2651181",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Neskaya",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-083",
-        "term":  "initial",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=189762",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Wikimedia Commons contributor; see source page",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-084",
-        "term":  "limited",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1676799",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-085",
-        "term":  "shorten",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=90007939",
-        "license":  "BY-SA 4.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
-        "artist":  "Speaker: Vealhurl\nRecorder: Vealhurl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-087",
-        "term":  "lack",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1684655",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-088",
-        "term":  "large",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=9023186",
-        "license":  "BY 3.0 US",
-        "licenseUrl":  "https://creativecommons.org/licenses/by/3.0/us",
-        "artist":  "Association Shtooka, Judith Franck",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-090",
-        "term":  "majority",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1684665",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-091",
-        "term":  "double",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1669294",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-096",
-        "term":  "soon",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1212351",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-098",
-        "term":  "ancient",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1239702",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-099",
-        "term":  "temporary",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1780435",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-100",
-        "term":  "deadline",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=79900119",
-        "license":  "BY-SA 4.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
-        "artist":  "Speaker: Back ache\nRecorder: Back ache",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-101",
-        "term":  "permanent",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1749927",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-103",
-        "term":  "annual",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1769834",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-107",
-        "term":  "entrance",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=94707561",
-        "license":  "BY-SA 4.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
-        "artist":  "Speaker: Vealhurl\nRecorder: Vealhurl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-108",
-        "term":  "behind",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1227492",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-108",
-        "term":  "behind",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=9014280",
-        "license":  "BY 3.0 US",
-        "licenseUrl":  "https://creativecommons.org/licenses/by/3.0/us",
-        "artist":  "Association Shtooka, Judith Franck",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-109",
-        "term":  "below",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=709486",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-110",
-        "term":  "beside",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1239714",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-111",
-        "term":  "available",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1749715",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-112",
-        "term":  "boring",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1779941",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-113",
-        "term":  "trend",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=80152074",
-        "license":  "BY-SA 4.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
-        "artist":  "Speaker: I learned some phrases\nRecorder: I learned some phrases",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-116",
-        "term":  "warning",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=79899997",
-        "license":  "BY-SA 4.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
-        "artist":  "Speaker: Back ache\nRecorder: Back ache",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-117",
-        "term":  "care",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=424731",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-118",
-        "term":  "steal",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1158036",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-119",
-        "term":  "protect",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1230653",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-120",
-        "term":  "injury",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1780175",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-121",
-        "term":  "military",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=879910",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-124",
-        "term":  "travel",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=537414",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-127",
-        "term":  "specific",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=2100538",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-128",
-        "term":  "request",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1157493",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-129",
-        "term":  "clear",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=840627",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-130",
-        "term":  "freeze",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=50309158",
-        "license":  "BY-SA 4.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
-        "artist":  "Sylvanmoon",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-131",
-        "term":  "organization",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1113731",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-133",
-        "term":  "produce",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1157311",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-134",
-        "term":  "administer",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=2650610",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Neskaya",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-135",
-        "term":  "occupation",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1763008",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-137",
-        "term":  "youth",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1235998",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-138",
-        "term":  "mate",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=2101012",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-139",
-        "term":  "staff",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1684744",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-140",
-        "term":  "sale",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=623352",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-141",
-        "term":  "cheap",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=9014319",
-        "license":  "BY 3.0 US",
-        "licenseUrl":  "https://creativecommons.org/licenses/by/3.0/us",
-        "artist":  "Association Shtooka, Judith Franck",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-143",
-        "term":  "round",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1157526",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-144",
-        "term":  "order",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1113725",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-146",
-        "term":  "alone",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1224184",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-146",
-        "term":  "alone",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=9014246",
-        "license":  "BY 3.0 US",
-        "licenseUrl":  "https://creativecommons.org/licenses/by/3.0/us",
-        "artist":  "Association Shtooka, Judith Franck",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-147",
-        "term":  "hospitality",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=199914",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-152",
-        "term":  "part",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=711194",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-153",
-        "term":  "typical",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=2651648",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Neskaya",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-156",
-        "term":  "expand",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=88987453",
-        "license":  "BY-SA 4.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
-        "artist":  "Speaker: Vealhurl\nRecorder: Vealhurl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-157",
-        "term":  "climb",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1779984",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-159",
-        "term":  "power",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=830125",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-161",
-        "term":  "refurbish",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1161529",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-162",
-        "term":  "preference",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=50014396",
-        "license":  "BY-SA 4.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
-        "artist":  "Sylvanmoon",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-163",
-        "term":  "trust",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1224266",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-164",
-        "term":  "computer",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1676720",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-164",
-        "term":  "computer",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=9014349",
-        "license":  "BY 3.0 US",
-        "licenseUrl":  "https://creativecommons.org/licenses/by/3.0/us",
-        "artist":  "Association Shtooka, Judith Franck",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-165",
-        "term":  "handy",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1762697",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-166",
-        "term":  "demonstrate",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1769644",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-167",
-        "term":  "important",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=711146",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-171",
-        "term":  "work",
-        "accent":  "en-GB",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=9028981",
-        "license":  "BY 3.0 US",
-        "licenseUrl":  "https://creativecommons.org/licenses/by/3.0/us",
-        "artist":  "Association Shtooka, Judith Franck",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-172",
-        "term":  "turn",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=473961",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-173",
-        "term":  "information",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1227545",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-175",
-        "term":  "repetition",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=2651410",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Neskaya",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-176",
-        "term":  "poor",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=73937479",
-        "license":  "BY-SA 4.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
-        "artist":  "Speaker: Nattes à chat\nRecorder: Nattes à chat",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-179",
-        "term":  "continue",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=1669287",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    }
+  {
+    "id": "core-008",
+    "term": "diversity",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=4525535",
+    "license": "BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "artist": "Bosola~commonswiki\n\nJimmy Breck-McKye",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-011",
+    "term": "transfer",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=88897194",
+    "license": "BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "Speaker: Vealhurl\nRecorder: Vealhurl",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-019",
+    "term": "food",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=9021827",
+    "license": "BY 3.0 US",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us",
+    "artist": "Association Shtooka, Judith Franck",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-024",
+    "term": "press",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=9023317",
+    "license": "BY 3.0 US",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us",
+    "artist": "Association Shtooka, Judith Franck",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-033",
+    "term": "countryside",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=9014351",
+    "license": "BY 3.0 US",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us",
+    "artist": "Association Shtooka, Judith Franck",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-036",
+    "term": "environment",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=9014415",
+    "license": "BY 3.0 US",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us",
+    "artist": "Association Shtooka, Judith Franck",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-040",
+    "term": "accommodation",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=83325933",
+    "license": "BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "Speaker: Vealhurl\nRecorder: Vealhurl",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-041",
+    "term": "place",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=9028082",
+    "license": "BY 3.0 US",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us",
+    "artist": "Association Shtooka, Judith Franck",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-042",
+    "term": "near",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=9023262",
+    "license": "BY 3.0 US",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us",
+    "artist": "Association Shtooka, Judith Franck",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-046",
+    "term": "education",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=9014400",
+    "license": "BY 3.0 US",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us",
+    "artist": "Association Shtooka, Judith Franck",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-048",
+    "term": "student",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=9027497",
+    "license": "BY 3.0 US",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us",
+    "artist": "Association Shtooka, Judith Franck",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-062",
+    "term": "find",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=9028014",
+    "license": "BY 3.0 US",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us",
+    "artist": "Association Shtooka, Judith Franck",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-064",
+    "term": "difficult",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=9014364",
+    "license": "BY 3.0 US",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us",
+    "artist": "Association Shtooka, Judith Franck",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-085",
+    "term": "shorten",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=90007939",
+    "license": "BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "Speaker: Vealhurl\nRecorder: Vealhurl",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-088",
+    "term": "large",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=9023186",
+    "license": "BY 3.0 US",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us",
+    "artist": "Association Shtooka, Judith Franck",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-100",
+    "term": "deadline",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=79900119",
+    "license": "BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "Speaker: Back ache\nRecorder: Back ache",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-107",
+    "term": "entrance",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=94707561",
+    "license": "BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "Speaker: Vealhurl\nRecorder: Vealhurl",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-108",
+    "term": "behind",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=9014280",
+    "license": "BY 3.0 US",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us",
+    "artist": "Association Shtooka, Judith Franck",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-113",
+    "term": "trend",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=80152074",
+    "license": "BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "Speaker: I learned some phrases\nRecorder: I learned some phrases",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-141",
+    "term": "cheap",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=9014319",
+    "license": "BY 3.0 US",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us",
+    "artist": "Association Shtooka, Judith Franck",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-146",
+    "term": "alone",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=9014246",
+    "license": "BY 3.0 US",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us",
+    "artist": "Association Shtooka, Judith Franck",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-156",
+    "term": "expand",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=88987453",
+    "license": "BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "Speaker: Vealhurl\nRecorder: Vealhurl",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-164",
+    "term": "computer",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=9014349",
+    "license": "BY 3.0 US",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us",
+    "artist": "Association Shtooka, Judith Franck",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  },
+  {
+    "id": "core-171",
+    "term": "work",
+    "accent": "en-GB",
+    "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=9028981",
+    "license": "BY 3.0 US",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us",
+    "artist": "Association Shtooka, Judith Franck",
+    "modification": "MP3 transcode by Wikimedia Commons; no audio edit"
+  }
 ]
