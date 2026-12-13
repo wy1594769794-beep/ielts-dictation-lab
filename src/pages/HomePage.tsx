@@ -108,6 +108,17 @@ export function HomePage({ lab, onNavigate, onStartReview }: { lab: LabState; on
         </div>
       </section>
 
+      <section className="dashboard-grid" style={{ marginBottom: 24 }}>
+        <article className="card card-pad">
+          <div className="card-title-row"><div><h2 className="card-title"><Star size={19} fill="#e8ad32" color="#e8ad32" style={{ verticalAlign: "text-bottom", marginRight: 7 }} />收藏词</h2><span className="card-kicker">{favorites.length} 个单词</span></div><button className="ghost-button" disabled={!favorites.length} onClick={() => onStartReview(favorites, "收藏词练习")}>练习收藏词</button></div>
+          {favorites.length ? <div className="risk-list">{favorites.map((word) => <div className="risk-row" key={word.id}><div><div className="risk-word">{word.term}</div><div className="risk-detail">{word.ipaUs} · {word.chineseRaw}</div></div><button className="icon-button" aria-label={`取消收藏 ${word.term}`} onClick={() => void lab.setFavorite(word.id, false)}><Star size={17} fill="#e8ad32" color="#e8ad32" /></button></div>)}</div> : <p className="page-subtitle">在听写解释页点击黄色星标，即可收藏单词。</p>}
+        </article>
+        <article className="card card-pad">
+          <div className="card-title-row"><div><h2 className="card-title">错词集合</h2><span className="card-kicker">拼错、不会和 uncertain 自动加入 · {mistakes.length} 个</span></div><button className="ghost-button" disabled={!mistakes.length} onClick={() => onStartReview(mistakes, "错词练习")}>练习错词</button></div>
+          {mistakes.length ? <div className="risk-list">{mistakes.map((word) => <div className="risk-row" key={word.id}><div><div className="risk-word">{word.term}</div><div className="risk-detail">{word.ipaUs} · {word.chineseRaw}</div></div></div>)}</div> : <p className="page-subtitle">目前没有错词。</p>}
+        </article>
+      </section>
+
       <section className="stats-grid" aria-label="Today's statistics">
         <article className="stat-card card">
           <div className="stat-top"><span className="stat-icon"><CheckCircle2 size={18} /></span><span className="trend">Today</span></div>
@@ -128,17 +139,6 @@ export function HomePage({ lab, onNavigate, onStartReview }: { lab: LabState; on
           <div className="stat-top"><span className="stat-icon"><Flame size={18} /></span><span className="trend">Coverage</span></div>
           <p className="stat-value">{179 - untested}</p>
           <p className="stat-label">Core words tested</p>
-        </article>
-      </section>
-
-      <section className="dashboard-grid" style={{ marginBottom: 24 }}>
-        <article className="card card-pad">
-          <div className="card-title-row"><div><h2 className="card-title"><Star size={19} fill="#e8ad32" color="#e8ad32" style={{ verticalAlign: "text-bottom", marginRight: 7 }} />收藏词</h2><span className="card-kicker">{favorites.length} 个单词</span></div><button className="ghost-button" disabled={!favorites.length} onClick={() => onStartReview(favorites, "收藏词练习")}>练习收藏词</button></div>
-          {favorites.length ? <div className="risk-list">{favorites.map((word) => <div className="risk-row" key={word.id}><div><div className="risk-word">{word.term}</div><div className="risk-detail">{word.ipaUs} · {word.chineseRaw}</div></div><button className="icon-button" aria-label={`取消收藏 ${word.term}`} onClick={() => void lab.setFavorite(word.id, false)}><Star size={17} fill="#e8ad32" color="#e8ad32" /></button></div>)}</div> : <p className="page-subtitle">在听写解释页点击黄色星标，即可收藏单词。</p>}
-        </article>
-        <article className="card card-pad">
-          <div className="card-title-row"><div><h2 className="card-title">错词集合</h2><span className="card-kicker">拼错、不会和 uncertain 自动加入 · {mistakes.length} 个</span></div><button className="ghost-button" disabled={!mistakes.length} onClick={() => onStartReview(mistakes, "错词练习")}>练习错词</button></div>
-          {mistakes.length ? <div className="risk-list">{mistakes.map((word) => <div className="risk-row" key={word.id}><div><div className="risk-word">{word.term}</div><div className="risk-detail">{word.ipaUs} · {word.chineseRaw}</div></div></div>)}</div> : <p className="page-subtitle">目前没有错词。</p>}
         </article>
       </section>
 

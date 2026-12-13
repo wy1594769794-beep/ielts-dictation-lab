@@ -318,7 +318,7 @@ export function DictationPage({
             <div className="feedback-head">
               <div className="feedback-status"><span className="feedback-status-icon"><X size={21} /></span><div><h2>{feedback.outcome === "correct" ? "拼对了，但还不熟悉" : feedback.outcome === "unknown" ? "Not recognised" : "Check the spelling"}</h2><p>看完答案后重新输入，拼对且不勾选 uncertain 才进入下一词。</p></div></div>
               <div style={{ display: "flex", gap: 8 }}>
-                <button className="icon-button" onClick={() => void lab.setFavorite(feedback.word.id, !lab.favoriteIds.has(feedback.word.id))} aria-label={lab.favoriteIds.has(feedback.word.id) ? "取消收藏" : "收藏此词"} title={lab.favoriteIds.has(feedback.word.id) ? "取消收藏" : "收藏此词"}><Star size={21} fill={lab.favoriteIds.has(feedback.word.id) ? "#e8ad32" : "none"} color="#e8ad32" /></button>
+                <button className={`favorite-button ${lab.favoriteIds.has(feedback.word.id) ? "selected" : ""}`} onClick={() => void lab.setFavorite(feedback.word.id, !lab.favoriteIds.has(feedback.word.id))} aria-label={lab.favoriteIds.has(feedback.word.id) ? "取消收藏" : "收藏此词"} aria-pressed={lab.favoriteIds.has(feedback.word.id)}><Star size={21} fill="#e8ad32" color="#a36c00" />{lab.favoriteIds.has(feedback.word.id) ? "已收藏" : "收藏"}</button>
                 <button className="icon-button" onClick={() => void play(feedback.word.audio?.preferredAccent ?? "en-GB")} aria-label="Play correct pronunciation"><Volume2 size={18} /></button>
               </div>
             </div>

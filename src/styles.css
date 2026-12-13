@@ -147,6 +147,8 @@ button { color: inherit; }
   border-radius: 13px; background: var(--surface); cursor: pointer;
 }
 .icon-button:hover { background: var(--surface-soft); }
+.favorite-button { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 12px; border: 1px solid #d7a126; border-radius: 12px; background: #fff6d8; color: #6d4700; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.favorite-button.selected { background: #ffdf80; }
 
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 0 rgba(255,255,255,.45); }
 .card-pad { padding: 24px; }
