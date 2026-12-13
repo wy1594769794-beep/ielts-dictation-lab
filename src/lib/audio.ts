@@ -124,6 +124,9 @@ export class AudioController {
             this.activeAudio = null;
           }
         }
+        if (accent === "en-US" && audio?.assets?.["en-GB"]) {
+          return this.play({ term, accent: "en-GB", audio, rate });
+        }
         if (asset.kind === "recording" && !asset.fallbackPath) {
           this.options.onStatus?.("error");
           throw new Error("The human recording is temporarily unavailable.");

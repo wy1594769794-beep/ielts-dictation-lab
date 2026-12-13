@@ -115,12 +115,16 @@ export function DictationPage({
     setAudioMessage(null);
     setAccent(requestedAccent);
     try {
-      await controller.play({
+      const result = await controller.play({
         term: currentWord.term,
         accent: requestedAccent,
         audio: currentWord.audio,
         rate: speed,
       });
+      if (result.accent !== requestedAccent) {
+        setAccent(result.accent);
+        setAudioMessage("美音录音暂时无法加载，已播放本地英音。请联网后重试美音。");
+      }
       if (countReplay) {
         setReplays((value) => ({ ...value, [requestedAccent]: (value[requestedAccent] ?? 0) + 1 }));
       }
