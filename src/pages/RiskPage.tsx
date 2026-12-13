@@ -33,7 +33,7 @@ export function RiskPage({ lab, onStartReview }: { lab: LabState; onStartReview:
   }, [lab.wordProgress, level, query, sort]);
 
   const critical = lab.wordProgress.filter((item) => item.risk.level === "critical").map((item) => item.word);
-  const mistakes = lab.wordProgress.filter((item) => item.incorrect + item.unknown + item.uncertain > 0 && item.risk.level !== "mastered").map((item) => item.word);
+  const mistakes = lab.wordProgress.filter((item) => (item.incorrect + item.unknown + item.uncertain > 0 || item.unfamiliar) && item.risk.level !== "mastered").map((item) => item.word);
 
   return (
     <div className="page">

@@ -9,6 +9,7 @@ type VocabularyEntry = {
   dailyTrainingEligible: boolean;
   pdfPage: number;
   ipaRaw: string | null;
+  ipaUs: string;
   partOfSpeechRaw: string | null;
   chineseRaw: string;
   references: { raw: string; parsed: string[] };
@@ -17,7 +18,7 @@ type VocabularyEntry = {
   spellingNote: string;
   accent: null | { meaningfulContrast: boolean; accents: string[]; note: string };
   audioStatus: string;
-  audio: { assets: Record<string, { path: string; voice: string }> };
+  audio: { preferredAccent: string; assets: Record<string, { path: string; voice: string; kind: string; fallbackPath?: string }> };
   correctionNotes: string[];
 };
 
@@ -49,13 +50,22 @@ describe("production vocabulary data", () => {
       expect(entry.spellingSplit.length).toBeGreaterThan(0);
       expect(entry.spellingNote.length).toBeGreaterThan(0);
       expect(entry.audioStatus).toBe("packaged");
-      expect(entry.audio.assets["en-US"].path).toBe(`audio/us/${entry.id}.wav`);
-      if (entry.accent?.meaningfulContrast) {
-        expect(entry.audio.assets["en-GB"].path).toBe(`audio/uk/${entry.id}.wav`);
-        expect(entry.audio.assets["en-GB"].path).not.toBe(entry.audio.assets["en-US"].path);
-      }
+      expect(entry.ipaUs).toMatch(/^\/.+\/$/u);
+      expect(entry.audio.preferredAccent).toBe("en-GB");
+      expect(entry.audio.assets["en-GB"].fallbackPath ?? entry.audio.assets["en-GB"].path).toBe(`audio/uk/${entry.id}.wav`);
+      if (entry.audio.assets["en-US"]) expect(entry.audio.assets["en-US"].kind).toBe("recording");
       expect(Array.isArray(entry.correctionNotes)).toBe(true);
     }
+  });
+
+  it("uses checked pronunciations for the reported problem words", () => {
+    const byTerm = new Map(entries.map((entry) => [entry.term, entry]));
+    expect(byTerm.get("below")?.ipaUs).toBe("/bɪˈloʊ/");
+    expect(byTerm.get("remote")?.ipaUs).toBe("/rɪˈmoʊt/");
+    expect(byTerm.get("annual")?.ipaUs).toBe("/ˈæn.ju.əl/");
+    expect(byTerm.get("fuel")?.ipaUs).toBe("/ˈfjuː.əl/");
+    expect(byTerm.get("statue")?.ipaUs).toBe("/ˈstætʃ.uː/");
+    expect(byTerm.get("accurately")?.ipaUs).toBe("/ˈæk.jɚ.ət.li/");
   });
 
   it("records known UK and US spelling variants without accepting arbitrary errors", () => {

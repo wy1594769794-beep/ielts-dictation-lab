@@ -34,6 +34,15 @@ export default defineConfig({
               cacheName: "dictation-audio-v1",
               expiration: { maxEntries: 500, maxAgeSeconds: 60 * 60 * 24 * 365 }
             }
+          },
+          {
+            urlPattern: ({ url }) => url.hostname === "upload.wikimedia.org",
+            handler: "CacheFirst",
+            options: {
+              cacheName: "dictionary-human-audio-v1",
+              cacheableResponse: { statuses: [0, 200] },
+              expiration: { maxEntries: 150, maxAgeSeconds: 60 * 60 * 24 * 365 }
+            }
           }
         ]
       }

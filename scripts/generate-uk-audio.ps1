@@ -1,4 +1,4 @@
-param(
+﻿param(
   [Parameter(Mandatory = $true)]
   [string]$VocabularyPath,
   [Parameter(Mandatory = $true)]
@@ -21,7 +21,7 @@ function ConvertTo-TaskResult($AsyncOperation, [Type]$ResultType) {
 }
 
 $document = Get-Content -LiteralPath (Resolve-Path -LiteralPath $VocabularyPath) -Raw -Encoding UTF8 | ConvertFrom-Json
-$entries = @($document.coreVocabulary | Where-Object { $_.accent.meaningfulContrast -eq $true })
+$entries = @($document.coreVocabulary)
 $output = [System.IO.Path]::GetFullPath((Join-Path $OutputRoot 'uk'))
 [System.IO.Directory]::CreateDirectory($output) | Out-Null
 
@@ -40,13 +40,31 @@ if (-not $voice) {
 }
 if (-not $voice) { throw 'No installed en-GB OneCore voice was found.' }
 $synth.Voice = $voice
+$ipaOverrides = @{
+  'core-014' = 'ɪkˈspɔːt'
+  'core-029' = 'ˈɑːt.wɜːk'
+  'core-030' = 'ˈstætʃ.uː'
+  'core-085' = 'ˈʃɔː.tən'
+  'core-103' = 'ˈæn.ju.əl'
+  'core-109' = 'bɪˈləʊ'
+  'core-137' = 'juːθ'
+  'core-155' = 'ˈæk.jə.rət.li'
+  'core-160' = 'ˈfjuː.əl'
+}
 
 try {
   foreach ($entry in $entries) {
     $fileName = "$($entry.id).wav"
     $path = Join-Path $output $fileName
-    if (Test-Path -LiteralPath $path) { continue }
-    $operation = $synth.SynthesizeTextToStreamAsync([string]$entry.term)
+    if ((Test-Path -LiteralPath $path) -and -not $ipaOverrides.ContainsKey([string]$entry.id)) { continue }
+    if ($ipaOverrides.ContainsKey([string]$entry.id)) {
+      $escapedTerm = [System.Security.SecurityElement]::Escape([string]$entry.term)
+      $ipa = $ipaOverrides[[string]$entry.id]
+      $ssml = "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-GB'><phoneme alphabet='ipa' ph='$ipa'>$escapedTerm</phoneme></speak>"
+      $operation = $synth.SynthesizeSsmlToStreamAsync($ssml)
+    } else {
+      $operation = $synth.SynthesizeTextToStreamAsync([string]$entry.term)
+    }
     $stream = ConvertTo-TaskResult $operation ([Windows.Media.SpeechSynthesis.SpeechSynthesisStream])
     $source = [System.IO.WindowsRuntimeStreamExtensions]::AsStreamForRead($stream)
     $target = [System.IO.File]::Create($path)
@@ -60,4 +78,4 @@ try {
 }
 finally { $synth.Dispose() }
 
-Write-Output "Generated $($entries.Count) packaged en-GB contrast assets with $($voice.DisplayName)."
+Write-Output "Generated $($entries.Count) packaged en-GB assets with $($voice.DisplayName)."

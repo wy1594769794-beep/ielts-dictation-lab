@@ -13,7 +13,13 @@
       7,
       8
     ],
-    "notes": "ipaRaw preserves the PDF text layer's legacy ASCII glyph encoding and is not normalized IPA."
+    "notes": "ipaRaw preserves the PDF text layer's legacy ASCII glyph encoding and is not normalized IPA.",
+    "displayPronunciation": {
+      "accent": "en-US",
+      "source": "open-dict-data/ipa-dict en_US (MIT); selected entries cross-checked against Cambridge Dictionary and Wiktionary",
+      "url": "https://github.com/open-dict-data/ipa-dict",
+      "note": "ipaRaw is retained only for source traceability and is not displayed as IPA."
+    }
   },
   "referenceVocabularyPolicy": {
     "entryType": "reference",
@@ -23,14 +29,14 @@
     "deduplicateBy": "case-folded term"
   },
   "audioDefaults": {
-    "preferredAccent": "en-US",
+    "preferredAccent": "en-GB",
     "status": "packaged",
     "fallback": "Web Speech API",
     "provenance": {
-      "en-US": "Microsoft Zira Desktop system speech, generated locally during development",
-      "en-GB": "Microsoft Hazel OneCore system speech, generated locally for reviewed accent contrasts"
+      "en-GB": "Wikimedia Commons licensed human recordings where available; Microsoft Hazel OneCore for remaining words",
+      "en-US": "Wikimedia Commons licensed human recordings only"
     },
-    "note": "Packaged system speech keeps daily training offline. Web Speech is used only when an asset cannot be decoded."
+    "note": "The previous Microsoft Zira recordings are no longer used. Licensed human recordings are loaded from Wikimedia Commons where local downloads are unavailable. Audio source and license details are in public/audio/ATTRIBUTIONS.json."
   },
   "spellingSplitType": "grapheme",
   "coreVocabulary": [
@@ -59,12 +65,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-001.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "audio/us/core-001.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-001.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -72,7 +84,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/rɪˈzɝv/"
     },
     {
       "id": "core-002",
@@ -102,22 +115,16 @@
           "en-US",
           "en-GB"
         ],
-        "note": "advance commonly has a TRAP/BATH vowel contrast between General American and many British accents; no IPA or audio asset is stored."
+        "note": "advance commonly has a TRAP/BATH vowel contrast between General American and many British accents; pronunciation differs by accent."
       },
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-002.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
-          },
           "en-GB": {
             "path": "audio/uk/core-002.wav",
-            "label": "UK",
+            "label": "UK · 合成语音",
             "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
@@ -126,7 +133,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ɪn ədˈvæns/"
     },
     {
       "id": "core-003",
@@ -160,12 +168,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-003.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-003.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -173,7 +181,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/hæv tə/"
     },
     {
       "id": "core-004",
@@ -204,12 +213,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-004.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-004.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -217,7 +226,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/əˈdʒʌst/"
     },
     {
       "id": "core-005",
@@ -247,12 +257,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-005.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f7/En-us-and_%282%29.ogg/En-us-and_%282%29.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-005.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -260,7 +276,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ænd/"
     },
     {
       "id": "core-006",
@@ -289,12 +306,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-006.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7d/En-us-but.ogg/En-us-but.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-006.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -302,7 +325,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/bət/"
     },
     {
       "id": "core-007",
@@ -332,12 +356,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-007.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b4/En-us-because.ogg/En-us-because.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-007.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -345,7 +375,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/bɪˈkəz/"
     },
     {
       "id": "core-008",
@@ -376,20 +407,22 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-008.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/En-uk-diversity.ogg/En-uk-diversity.ogg.mp3",
+            "fallbackPath": "audio/uk/core-008.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/daɪˈvɝsɪti/"
     },
     {
       "id": "core-009",
@@ -423,12 +456,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-009.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/40/En-us-fee.ogg/En-us-fee.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-009.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -436,7 +475,9 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/fiː/",
+      "ipaUk": "/fiː/"
     },
     {
       "id": "core-010",
@@ -467,12 +508,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-010.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9c/En-us-establish.ogg/En-us-establish.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-010.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -480,7 +527,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ɪˈstæblɪʃ/"
     },
     {
       "id": "core-011",
@@ -508,20 +556,28 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-011.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/98/En-us-transfer.ogg/En-us-transfer.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8e/LL-Q1860_%28eng%29-Vealhurl-transfer_%28verb%29.wav/LL-Q1860_%28eng%29-Vealhurl-transfer_%28verb%29.wav.mp3",
+            "fallbackPath": "audio/uk/core-011.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/trænsˈfɝ/"
     },
     {
       "id": "core-012",
@@ -549,12 +605,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-012.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-012.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -562,7 +618,9 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈhæb.ɪ.tæt/",
+      "ipaUk": "/ˈhæb.ɪ.tæt/"
     },
     {
       "id": "core-013",
@@ -593,22 +651,22 @@
           "en-US",
           "en-GB"
         ],
-        "note": "Rhoticity and intervocalic consonant realization can affect recognition; no IPA or audio asset is stored."
+        "note": "Rhoticity and intervocalic consonant realization can affect recognition; pronunciation differs by accent."
       },
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-013.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e9/En-us-international.ogg/En-us-international.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           },
           "en-GB": {
             "path": "audio/uk/core-013.wav",
-            "label": "UK",
+            "label": "UK · 合成语音",
             "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
@@ -617,7 +675,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˌɪnɝˈnæʃənəl/"
     },
     {
       "id": "core-014",
@@ -645,12 +704,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-014.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-014.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -658,7 +717,9 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈek.spɔːrt/",
+      "ipaUk": "/ɪkˈspɔːt/"
     },
     {
       "id": "core-015",
@@ -688,12 +749,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-015.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/26/En-us-vegetation.ogg/En-us-vegetation.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-015.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -701,7 +768,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˌvɛdʒəˈteɪʃən/"
     },
     {
       "id": "core-016",
@@ -731,12 +799,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-016.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/12/En-us-animal.ogg/En-us-animal.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-016.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -744,7 +818,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈænəməl/"
     },
     {
       "id": "core-017",
@@ -775,22 +850,22 @@
           "en-US",
           "en-GB"
         ],
-        "note": "The final r is typically rhotic in General American and non-rhotic in standard southern British speech; no IPA or audio asset is stored."
+        "note": "The final r is typically rhotic in General American and non-rhotic in standard southern British speech; pronunciation differs by accent."
       },
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-017.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b7/En-us-feature.ogg/En-us-feature.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           },
           "en-GB": {
             "path": "audio/uk/core-017.wav",
-            "label": "UK",
+            "label": "UK · 合成语音",
             "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
@@ -799,7 +874,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈfitʃɝ/"
     },
     {
       "id": "core-018",
@@ -827,12 +903,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-018.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-018.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -840,7 +916,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈɛməˌɡreɪt/"
     },
     {
       "id": "core-019",
@@ -868,20 +945,22 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-019.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/64/En-uk-food.ogg/En-uk-food.ogg.mp3",
+            "fallbackPath": "audio/uk/core-019.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/fuːd/"
     },
     {
       "id": "core-020",
@@ -910,12 +989,12 @@
         "“can't eat” is a contextual consequence, not a strict synonym."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-020.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-020.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -923,7 +1002,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/əˈlɝdʒɪk/"
     },
     {
       "id": "core-021",
@@ -954,12 +1034,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-021.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/95/En-us-fitness.ogg/En-us-fitness.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-021.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -967,7 +1053,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈfɪtnəs/"
     },
     {
       "id": "core-022",
@@ -997,12 +1084,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-022.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/74/En-us-tradition.ogg/En-us-tradition.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-022.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -1010,7 +1103,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/trəˈdɪʃən/"
     },
     {
       "id": "core-023",
@@ -1038,12 +1132,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-023.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d6/En-us-entertainment1.ogg/En-us-entertainment1.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-023.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -1051,7 +1151,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˌɛnɝˈteɪnmənt/"
     },
     {
       "id": "core-024",
@@ -1081,20 +1182,28 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-024.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/En-us-press.ogg/En-us-press.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/65/En-uk-press.ogg/En-uk-press.ogg.mp3",
+            "fallbackPath": "audio/uk/core-024.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈprɛs/"
     },
     {
       "id": "core-025",
@@ -1122,12 +1231,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-025.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-025.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -1135,7 +1244,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈɑːn.laɪn/"
     },
     {
       "id": "core-026",
@@ -1165,12 +1275,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-026.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-026.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -1178,7 +1288,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/pəˈblɪsəti/"
     },
     {
       "id": "core-027",
@@ -1208,12 +1319,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-027.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/db/En-us-picture.ogg/En-us-picture.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-027.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -1221,7 +1338,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈpɪktʃɝ/"
     },
     {
       "id": "core-028",
@@ -1257,12 +1375,12 @@
         "luxurious is an associated adjective, not a noun synonym."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-028.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-028.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -1270,7 +1388,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈdʒuəlri/"
     },
     {
       "id": "core-029",
@@ -1299,12 +1418,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-029.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-029.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -1312,7 +1431,9 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈɑːrt.wɝːk/",
+      "ipaUk": "/ˈɑːt.wɜːk/"
     },
     {
       "id": "core-030",
@@ -1340,12 +1461,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-030.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/06/En-us-statue.ogg/En-us-statue.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-030.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -1353,7 +1480,9 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈstætʃ.uː/",
+      "ipaUk": "/ˈstætʃ.uː/"
     },
     {
       "id": "core-031",
@@ -1382,12 +1511,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-031.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4e/En-us-movie.ogg/En-us-movie.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-031.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -1395,7 +1530,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈmuː.vi/"
     },
     {
       "id": "core-032",
@@ -1425,12 +1561,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-032.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1f/En-us-geology.ogg/En-us-geology.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-032.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -1438,7 +1580,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/dʒiˈɑlədʒi/"
     },
     {
       "id": "core-033",
@@ -1467,20 +1610,22 @@
         "PDF labels countryside as adj.; standard usage here is normally the noun countryside, with rural as the adjective."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-033.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/04/En-uk-countryside.ogg/En-uk-countryside.ogg.mp3",
+            "fallbackPath": "audio/uk/core-033.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈkʌn.tri.saɪd/"
     },
     {
       "id": "core-034",
@@ -1508,12 +1653,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-034.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-034.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -1521,7 +1666,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈɝbən/"
     },
     {
       "id": "core-035",
@@ -1549,12 +1695,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-035.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-035.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -1562,7 +1708,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈkoʊstˌlaɪn/"
     },
     {
       "id": "core-036",
@@ -1590,20 +1737,28 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-036.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8a/En-us-environment.ogg/En-us-environment.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a7/En-uk-environment.ogg/En-uk-environment.ogg.mp3",
+            "fallbackPath": "audio/uk/core-036.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ɪnˈvaɪrənmənt/"
     },
     {
       "id": "core-037",
@@ -1631,12 +1786,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-037.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d3/En-us-noisy.ogg/En-us-noisy.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-037.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -1644,7 +1805,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈnɔɪzi/"
     },
     {
       "id": "core-038",
@@ -1674,12 +1836,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-038.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/12/En-us-capacity.ogg/En-us-capacity.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-038.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -1687,7 +1855,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/kəˈpæsəti/"
     },
     {
       "id": "core-039",
@@ -1718,12 +1887,12 @@
         "gardens, park, and open air are contextual associations rather than adjective synonyms."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-039.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-039.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -1731,7 +1900,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈaʊtˌdɔr/"
     },
     {
       "id": "core-040",
@@ -1760,20 +1930,22 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-040.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2b/LL-Q1860_%28eng%29-Vealhurl-accommodation.wav/LL-Q1860_%28eng%29-Vealhurl-accommodation.wav.mp3",
+            "fallbackPath": "audio/uk/core-040.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/əˌkɑməˈdeɪʃən/"
     },
     {
       "id": "core-041",
@@ -1803,20 +1975,28 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-041.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a0/En-us-place.ogg/En-us-place.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e5/En-uk-to_place.ogg/En-uk-to_place.ogg.mp3",
+            "fallbackPath": "audio/uk/core-041.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈpleɪs/"
     },
     {
       "id": "core-042",
@@ -1845,20 +2025,28 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-042.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2a/En-us-near.ogg/En-us-near.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5d/En-uk-near.ogg/En-uk-near.ogg.mp3",
+            "fallbackPath": "audio/uk/core-042.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈnɪr/"
     },
     {
       "id": "core-043",
@@ -1886,12 +2074,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-043.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5a/En-us-remote.ogg/En-us-remote.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-043.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -1899,7 +2093,9 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/rɪˈmoʊt/",
+      "ipaUk": "/rɪˈməʊt/"
     },
     {
       "id": "core-044",
@@ -1931,22 +2127,22 @@
           "en-US",
           "en-GB"
         ],
-        "note": "advantage commonly has a TRAP/BATH vowel contrast; no IPA or audio asset is stored."
+        "note": "advantage commonly has a TRAP/BATH vowel contrast; pronunciation differs by accent."
       },
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-044.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ab/En-us-advantage.ogg/En-us-advantage.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           },
           "en-GB": {
             "path": "audio/uk/core-044.wav",
-            "label": "UK",
+            "label": "UK · 合成语音",
             "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
@@ -1955,7 +2151,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ædˈvæntɪdʒ/"
     },
     {
       "id": "core-045",
@@ -1985,12 +2182,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-045.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-045.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -1998,7 +2195,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˌdɪs.ədˈvæn.tɪdʒ/"
     },
     {
       "id": "core-046",
@@ -2027,20 +2225,28 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-046.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/92/En-us-education.ogg/En-us-education.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/93/En-uk-education.ogg/En-uk-education.ogg.mp3",
+            "fallbackPath": "audio/uk/core-046.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˌɛdʒəˈkeɪʃən/"
     },
     {
       "id": "core-047",
@@ -2072,12 +2278,12 @@
         "PDF provides no IPA or part of speech."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-047.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-047.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -2085,7 +2291,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈɔrdəˌnɛri ˈpipəl/"
     },
     {
       "id": "core-048",
@@ -2114,20 +2321,28 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-048.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/08/En-us-student_%282%29.ogg/En-us-student_%282%29.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c8/En-uk-student.ogg/En-uk-student.ogg.mp3",
+            "fallbackPath": "audio/uk/core-048.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈstudənt/"
     },
     {
       "id": "core-049",
@@ -2157,12 +2372,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-049.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/56/En-us-purpose.ogg/En-us-purpose.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-049.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -2170,7 +2391,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈpɝpəs/"
     },
     {
       "id": "core-050",
@@ -2199,12 +2421,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-050.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/54/En-us-learn.ogg/En-us-learn.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-050.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -2212,7 +2440,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈlɝn/"
     },
     {
       "id": "core-051",
@@ -2240,12 +2469,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-051.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/21/En-us-structure.ogg/En-us-structure.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-051.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -2253,7 +2488,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈstrʌk.tʃɚ/"
     },
     {
       "id": "core-052",
@@ -2282,12 +2518,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-052.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-052.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -2295,7 +2531,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈrɛfɚəns məˈtɪriəlz/"
     },
     {
       "id": "core-053",
@@ -2326,12 +2563,18 @@
         "PDF provides no part-of-speech label."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-053.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c8/En-us-extensive.ogg/En-us-extensive.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-053.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -2339,7 +2582,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ɪkˈstɛnsɪv/"
     },
     {
       "id": "core-054",
@@ -2367,12 +2611,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-054.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-054.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -2380,7 +2624,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˌɛkspɝˈtiz/"
     },
     {
       "id": "core-055",
@@ -2407,12 +2652,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-055.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-055.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -2420,7 +2665,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈɡrup/"
     },
     {
       "id": "core-056",
@@ -2449,12 +2695,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-056.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-056.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -2462,7 +2708,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/əˈsoʊsieɪt/"
     },
     {
       "id": "core-057",
@@ -2491,12 +2738,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-057.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/16/En-us-approach.ogg/En-us-approach.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-057.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -2504,7 +2757,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/əˈproʊtʃ/"
     },
     {
       "id": "core-058",
@@ -2535,12 +2789,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-058.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-058.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -2548,7 +2802,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈmoʊtəˌveɪt/"
     },
     {
       "id": "core-059",
@@ -2576,12 +2831,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-059.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2a/En-us-improve.ogg/En-us-improve.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-059.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -2589,7 +2850,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ɪmˈpruːv/"
     },
     {
       "id": "core-060",
@@ -2619,12 +2881,18 @@
         "PDF glosses overlook as 低估 and links underestimate; common usage more often means fail to notice/consider."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-060.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/En-us-overlook.ogg/En-us-overlook.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-060.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -2632,7 +2900,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˌoʊvɚˈlʊk/"
     },
     {
       "id": "core-061",
@@ -2660,12 +2929,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-061.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c2/En-us-omit.ogg/En-us-omit.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-061.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -2673,7 +2948,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/oʊˈmɪt/"
     },
     {
       "id": "core-062",
@@ -2704,20 +2980,28 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-062.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/48/En-us-find.ogg/En-us-find.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d2/En-uk-to_find.ogg/En-uk-to_find.ogg.mp3",
+            "fallbackPath": "audio/uk/core-062.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈfaɪnd/"
     },
     {
       "id": "core-063",
@@ -2746,12 +3030,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-063.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7f/En-us-opportunity.ogg/En-us-opportunity.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-063.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -2759,7 +3049,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˌɑpɝˈtunəti/"
     },
     {
       "id": "core-064",
@@ -2791,20 +3082,28 @@
         "problem is a related noun, not a direct adjective synonym."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-064.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e8/En-us-difficult.ogg/En-us-difficult.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/61/En-uk-difficult.ogg/En-uk-difficult.ogg.mp3",
+            "fallbackPath": "audio/uk/core-064.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈdɪf.ɪ.kəlt/"
     },
     {
       "id": "core-065",
@@ -2837,12 +3136,18 @@
         "escape, forbid, and out of bounds are context associations rather than direct synonyms."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-065.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/16/En-us-prevent.ogg/En-us-prevent.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-065.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -2850,7 +3155,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/priˈvɛnt/"
     },
     {
       "id": "core-066",
@@ -2880,12 +3186,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-066.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-066.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -2893,7 +3199,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˌmɪsəndɝˈstænd/"
     },
     {
       "id": "core-067",
@@ -2923,12 +3230,12 @@
         "hard working is normally hyphenated hard-working when adjectival and is not a direct synonym of try hard."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-067.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-067.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -2936,7 +3243,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/traɪ hɑrd/"
     },
     {
       "id": "core-068",
@@ -2965,12 +3273,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-068.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-068.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -2978,7 +3286,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈfiːd.bæk/"
     },
     {
       "id": "core-069",
@@ -3009,12 +3318,12 @@
         "effect is normally a noun in this context; preserve the affect/effect distinction."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-069.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-069.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3022,7 +3331,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/əˈfɛkt/"
     },
     {
       "id": "core-070",
@@ -3054,12 +3364,18 @@
         "Right-column items mix perspective and verbs; they are associations, not strict synonyms of analysis."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-070.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7d/En-us-analysis.ogg/En-us-analysis.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-070.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3067,7 +3383,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/əˈnæl.ɪ.sɪs/"
     },
     {
       "id": "core-071",
@@ -3096,12 +3413,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-071.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/01/En-us-result.ogg/En-us-result.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-071.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3109,7 +3432,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/rɪˈzʌlt/"
     },
     {
       "id": "core-072",
@@ -3140,12 +3464,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-072.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a0/En-us-handle.ogg/En-us-handle.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-072.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3153,7 +3483,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈhændəl/"
     },
     {
       "id": "core-073",
@@ -3185,12 +3516,18 @@
         "PDF labels support as n.; the term can also function as a verb."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-073.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/00/En-us-support.ogg/En-us-support.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-073.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3198,7 +3535,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/səˈpɔrt/"
     },
     {
       "id": "core-074",
@@ -3225,12 +3563,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-074.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/82/En-us-ideal.ogg/En-us-ideal.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-074.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3238,7 +3582,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/aɪˈdiː.əl/"
     },
     {
       "id": "core-075",
@@ -3266,12 +3611,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-075.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/15/En-us-rigorous.ogg/En-us-rigorous.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-075.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3279,7 +3630,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈrɪɡɝəs/"
     },
     {
       "id": "core-076",
@@ -3307,12 +3659,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-076.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-076.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3320,7 +3672,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/riˈstrɪkt/"
     },
     {
       "id": "core-077",
@@ -3348,12 +3701,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-077.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/46/En-us-similar.ogg/En-us-similar.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-077.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3361,7 +3720,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈsɪməlɝ/"
     },
     {
       "id": "core-078",
@@ -3392,22 +3752,22 @@
           "en-US",
           "en-GB"
         ],
-        "note": "Post-vocalic r realization differs between rhotic General American and many non-rhotic British accents; no IPA or audio asset is stored."
+        "note": "Post-vocalic r realization differs between rhotic General American and many non-rhotic British accents; pronunciation differs by accent."
       },
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-078.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b3/En-us-particular.ogg/En-us-particular.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           },
           "en-GB": {
             "path": "audio/uk/core-078.wav",
-            "label": "UK",
+            "label": "UK · 合成语音",
             "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
@@ -3416,7 +3776,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˌpɑˈtɪkjəlɝ/"
     },
     {
       "id": "core-079",
@@ -3444,12 +3805,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-079.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/39/En-us-copy.ogg/En-us-copy.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-079.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3457,7 +3824,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈkɑpi/"
     },
     {
       "id": "core-080",
@@ -3485,12 +3853,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-080.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/En-us-statistics.ogg/En-us-statistics.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-080.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3498,7 +3872,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/stəˈtɪstɪks/"
     },
     {
       "id": "core-081",
@@ -3526,12 +3901,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-081.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-081.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3539,7 +3914,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈmæksəməm/"
     },
     {
       "id": "core-082",
@@ -3568,12 +3944,18 @@
         "at least expresses a minimum threshold rather than being a direct lexical synonym."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-082.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/03/En-us-minimum.ogg/En-us-minimum.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-082.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3581,7 +3963,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈmɪnəməm/"
     },
     {
       "id": "core-083",
@@ -3612,12 +3995,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-083.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b9/En-us-initial.ogg/En-us-initial.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-083.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3625,7 +4014,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ɪˈnɪʃəl/"
     },
     {
       "id": "core-084",
@@ -3657,12 +4047,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-084.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f1/En-us-limited.ogg/En-us-limited.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-084.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3670,7 +4066,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈlɪm.ɪ.tɪd/"
     },
     {
       "id": "core-085",
@@ -3697,20 +4094,23 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-085.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5a/LL-Q1860_%28eng%29-Vealhurl-shorten.wav/LL-Q1860_%28eng%29-Vealhurl-shorten.wav.mp3",
+            "fallbackPath": "audio/uk/core-085.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈʃɔːr.tən/",
+      "ipaUk": "/ˈʃɔː.tən/"
     },
     {
       "id": "core-086",
@@ -3744,12 +4144,12 @@
         "Right column repeats the core term decrease."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-086.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-086.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3757,7 +4157,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/dɪˈkris/"
     },
     {
       "id": "core-087",
@@ -3787,12 +4188,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-087.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/62/En-us-lack.ogg/En-us-lack.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-087.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3800,7 +4207,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈlæk/"
     },
     {
       "id": "core-088",
@@ -3828,20 +4236,22 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-088.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b1/En-uk-large.ogg/En-uk-large.ogg.mp3",
+            "fallbackPath": "audio/uk/core-088.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈlɑrdʒ/"
     },
     {
       "id": "core-089",
@@ -3870,12 +4280,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-089.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-089.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3883,7 +4293,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/əˈmaʊnt əv/"
     },
     {
       "id": "core-090",
@@ -3910,12 +4321,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-090.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b1/En-us-majority.ogg/En-us-majority.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-090.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3923,7 +4340,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/məˈdʒɔrəti/"
     },
     {
       "id": "core-091",
@@ -3950,12 +4368,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-091.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/63/En-us-double.ogg/En-us-double.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-091.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -3963,7 +4387,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈdʌb.əl/"
     },
     {
       "id": "core-092",
@@ -3993,12 +4418,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-092.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-092.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4006,7 +4431,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/mɔr ðæn/"
     },
     {
       "id": "core-093",
@@ -4038,12 +4464,12 @@
         "already and existing are not direct equivalents of at present."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-093.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-093.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4051,7 +4477,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/æt ˈprɛzənt/"
     },
     {
       "id": "core-094",
@@ -4081,12 +4508,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-094.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-094.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4094,7 +4521,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/əpˈdeɪt/"
     },
     {
       "id": "core-095",
@@ -4121,12 +4549,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-095.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-095.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4134,7 +4562,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈnuː.ɪst/"
     },
     {
       "id": "core-096",
@@ -4164,12 +4593,18 @@
         "later/in the future are broader than soon and can imply a different time distance."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-096.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f9/En-us-soon.ogg/En-us-soon.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-096.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4177,7 +4612,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈsun/"
     },
     {
       "id": "core-097",
@@ -4204,12 +4640,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-097.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-097.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4217,7 +4653,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/aʊt əv deɪt/"
     },
     {
       "id": "core-098",
@@ -4252,12 +4689,18 @@
         "Right column repeats the core term ancient."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-098.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/74/En-us-ancient.ogg/En-us-ancient.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-098.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4265,7 +4708,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈeɪnʃənt/"
     },
     {
       "id": "core-099",
@@ -4292,12 +4736,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-099.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7c/En-us-temporary.ogg/En-us-temporary.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-099.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4305,7 +4755,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈtɛmpɝˌɛri/"
     },
     {
       "id": "core-100",
@@ -4335,20 +4786,22 @@
         "on time is related to meeting a deadline, not a synonym of deadline."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-100.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a9/LL-Q1860_%28eng%29-Back_ache-deadline.wav/LL-Q1860_%28eng%29-Back_ache-deadline.wav.mp3",
+            "fallbackPath": "audio/uk/core-100.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈdɛdˌlaɪn/"
     },
     {
       "id": "core-101",
@@ -4375,12 +4828,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-101.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a6/En-us-permanent.ogg/En-us-permanent.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-101.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4388,7 +4847,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈpɝmənənt/"
     },
     {
       "id": "core-102",
@@ -4415,12 +4875,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-102.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-102.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4428,7 +4888,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/mɔr ˈɔfən/"
     },
     {
       "id": "core-103",
@@ -4455,12 +4916,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-103.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f6/En-us-annual.ogg/En-us-annual.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-103.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4468,7 +4935,9 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈæn.ju.əl/",
+      "ipaUk": "/ˈæn.ju.əl/"
     },
     {
       "id": "core-104",
@@ -4496,12 +4965,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-104.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-104.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4509,7 +4978,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈɛvri mʌnθ/"
     },
     {
       "id": "core-105",
@@ -4536,12 +5006,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-105.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-105.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4549,7 +5019,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈɛvri deɪ/"
     },
     {
       "id": "core-106",
@@ -4579,12 +5050,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-106.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-106.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4592,7 +5063,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈklæsəˌfaɪ/"
     },
     {
       "id": "core-107",
@@ -4621,20 +5093,28 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-107.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f1/En-us-entrance-verb.ogg/En-us-entrance-verb.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/16/LL-Q1860_%28eng%29-Vealhurl-entrance.wav/LL-Q1860_%28eng%29-Vealhurl-entrance.wav.mp3",
+            "fallbackPath": "audio/uk/core-107.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈɛntrəns/"
     },
     {
       "id": "core-108",
@@ -4662,20 +5142,28 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-108.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d9/En-us-behind.ogg/En-us-behind.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/06/En-uk-behind.ogg/En-uk-behind.ogg.mp3",
+            "fallbackPath": "audio/uk/core-108.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/bɪˈhaɪnd/"
     },
     {
       "id": "core-109",
@@ -4702,12 +5190,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-109.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/05/En-us-below.ogg/En-us-below.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-109.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4715,7 +5209,9 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/bɪˈloʊ/",
+      "ipaUk": "/bɪˈləʊ/"
     },
     {
       "id": "core-110",
@@ -4744,12 +5240,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-110.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a3/En-us-beside.ogg/En-us-beside.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-110.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4757,7 +5259,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/bɪˈsaɪd/"
     },
     {
       "id": "core-111",
@@ -4789,12 +5292,18 @@
         "PDF says not close; likely intended not closed/open, but raw text is preserved."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-111.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/67/En-us-available.ogg/En-us-available.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-111.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4802,7 +5311,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/əˈveɪləbəl/"
     },
     {
       "id": "core-112",
@@ -4830,12 +5340,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-112.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/ba/En-us-boring.ogg/En-us-boring.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-112.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4843,7 +5359,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈbɔrɪŋ/"
     },
     {
       "id": "core-113",
@@ -4872,20 +5389,22 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-113.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/25/LL-Q1860_%28eng%29-I_learned_some_phrases-trend.wav/LL-Q1860_%28eng%29-I_learned_some_phrases-trend.wav.mp3",
+            "fallbackPath": "audio/uk/core-113.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈtrɛnd/"
     },
     {
       "id": "core-114",
@@ -4914,12 +5433,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-114.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-114.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4927,7 +5446,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈrɪski/"
     },
     {
       "id": "core-115",
@@ -4955,12 +5475,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-115.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-115.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -4968,7 +5488,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈpɔɪzənəs/"
     },
     {
       "id": "core-116",
@@ -4996,12 +5517,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-116.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/41/LL-Q1860_%28eng%29-Back_ache-warning.wav/LL-Q1860_%28eng%29-Back_ache-warning.wav.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-116.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5009,7 +5536,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈwɔrnɪŋ/"
     },
     {
       "id": "core-117",
@@ -5036,12 +5564,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-117.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/87/En-us-care.ogg/En-us-care.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-117.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5049,7 +5583,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈkɛr/"
     },
     {
       "id": "core-118",
@@ -5076,12 +5611,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-118.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f2/En-us-steel.ogg/En-us-steel.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-118.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5089,7 +5630,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈstil/"
     },
     {
       "id": "core-119",
@@ -5118,12 +5660,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-119.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5d/En-us-protect.ogg/En-us-protect.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-119.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5131,7 +5679,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/prəˈtɛkt/"
     },
     {
       "id": "core-120",
@@ -5164,12 +5713,18 @@
         "dangerous and frighten are associations, not synonyms of injury."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-120.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a7/En-us-injury.ogg/En-us-injury.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-120.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5177,7 +5732,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈɪndʒɝi/"
     },
     {
       "id": "core-121",
@@ -5206,12 +5762,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-121.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b0/En-us-military.ogg/En-us-military.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-121.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5219,7 +5781,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈmɪləˌtɛri/"
     },
     {
       "id": "core-122",
@@ -5247,12 +5810,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-122.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-122.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5260,7 +5823,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈtæktɪks/"
     },
     {
       "id": "core-123",
@@ -5288,12 +5852,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-123.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-123.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5301,7 +5865,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/rɪˈlaɪ ɑn/"
     },
     {
       "id": "core-124",
@@ -5331,12 +5896,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-124.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2f/En-us-travel.ogg/En-us-travel.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-124.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5344,7 +5915,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈtrævəl/"
     },
     {
       "id": "core-125",
@@ -5373,12 +5945,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-125.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-125.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5386,7 +5958,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/speɪs ˈtrævəl/"
     },
     {
       "id": "core-126",
@@ -5419,12 +5992,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-126.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-126.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5432,7 +6005,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈtrænspɔrt/"
     },
     {
       "id": "core-127",
@@ -5461,12 +6035,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-127.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fb/En-us-specific.ogg/En-us-specific.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-127.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5474,7 +6054,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/spəˈsɪfɪk/"
     },
     {
       "id": "core-128",
@@ -5504,12 +6085,18 @@
         "Chinese 询问 is narrower/different from the usual 请求 for request."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-128.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c3/En-us-request.ogg/En-us-request.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-128.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5517,7 +6104,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/riˈkwɛst/"
     },
     {
       "id": "core-129",
@@ -5546,12 +6134,18 @@
         "PDF Chinese 清晰地 is adverbial, while clear is labeled adjective."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-129.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/ff/En-us-clear.ogg/En-us-clear.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-129.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5559,7 +6153,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈklɪr/"
     },
     {
       "id": "core-130",
@@ -5591,12 +6186,18 @@
         "froze is an inflected form of freeze, not a synonym."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-130.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8b/En-us-freeze.ogg/En-us-freeze.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-130.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5604,7 +6205,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈfriz/"
     },
     {
       "id": "core-131",
@@ -5636,12 +6238,18 @@
         "Raw reference punctuation groups corporation structure; interpretation remains uncorrected."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-131.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8e/En-us-organisation.ogg/En-us-organisation.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-131.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5649,7 +6257,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˌɔrɡənəˈzeɪʃən/"
     },
     {
       "id": "core-132",
@@ -5678,12 +6287,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-132.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-132.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5691,7 +6300,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈɔrɡəˌnaɪz/"
     },
     {
       "id": "core-133",
@@ -5719,12 +6329,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-133.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a4/En-us-produce-noun.ogg/En-us-produce-noun.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-133.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5732,7 +6348,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/prəˈdus/"
     },
     {
       "id": "core-134",
@@ -5759,12 +6376,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-134.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3b/En-us-administer.ogg/En-us-administer.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-134.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5772,7 +6395,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ədˈmɪnəstɝ/"
     },
     {
       "id": "core-135",
@@ -5800,12 +6424,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-135.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/35/En-us-occupation.ogg/En-us-occupation.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-135.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5813,7 +6443,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˌɑkjəˈpeɪʃən/"
     },
     {
       "id": "core-136",
@@ -5840,12 +6471,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-136.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-136.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5853,7 +6484,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ɔl ˈeɪdʒɪz/"
     },
     {
       "id": "core-137",
@@ -5883,12 +6515,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-137.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/63/En-us-youth.ogg/En-us-youth.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-137.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5896,7 +6534,9 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/juːθ/",
+      "ipaUk": "/juːθ/"
     },
     {
       "id": "core-138",
@@ -5924,12 +6564,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-138.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b9/En-us-mate.ogg/En-us-mate.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-138.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -5937,7 +6583,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈmeɪt/"
     },
     {
       "id": "core-139",
@@ -5968,24 +6615,24 @@
           "en-US",
           "en-GB"
         ],
-        "note": "staff commonly has a TRAP/BATH vowel contrast; no IPA or audio asset is stored."
+        "note": "staff commonly has a TRAP/BATH vowel contrast; pronunciation differs by accent."
       },
       "audioStatus": "packaged",
       "correctionNotes": [
         "recruit is not a direct synonym of staff."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-139.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/En-us-staff.ogg/En-us-staff.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           },
           "en-GB": {
             "path": "audio/uk/core-139.wav",
-            "label": "UK",
+            "label": "UK · 合成语音",
             "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
@@ -5994,7 +6641,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈstæf/"
     },
     {
       "id": "core-140",
@@ -6023,12 +6671,18 @@
         "PDF labels sale as v.; sale is normally a noun, while sell is the verb."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-140.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5b/En-us-sale.ogg/En-us-sale.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-140.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6036,7 +6690,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈseɪl/"
     },
     {
       "id": "core-141",
@@ -6063,20 +6718,22 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-141.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1d/En-uk-cheap.ogg/En-uk-cheap.ogg.mp3",
+            "fallbackPath": "audio/uk/core-141.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈtʃip/"
     },
     {
       "id": "core-142",
@@ -6104,12 +6761,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-142.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-142.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6117,7 +6774,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈdɪskaʊnt/"
     },
     {
       "id": "core-143",
@@ -6145,12 +6803,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-143.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/30/En-us-round.ogg/En-us-round.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-143.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6158,7 +6822,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈraʊnd/"
     },
     {
       "id": "core-144",
@@ -6185,12 +6850,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-144.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fd/En-us-order.ogg/En-us-order.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-144.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6198,7 +6869,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈɔrdɝ/"
     },
     {
       "id": "core-145",
@@ -6226,12 +6898,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-145.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-145.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6239,7 +6911,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈrɛnəˌveɪt/"
     },
     {
       "id": "core-146",
@@ -6267,20 +6940,28 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-146.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/47/En-us-alone.ogg/En-us-alone.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6b/En-uk-alone.ogg/En-uk-alone.ogg.mp3",
+            "fallbackPath": "audio/uk/core-146.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/əˈloʊn/"
     },
     {
       "id": "core-147",
@@ -6310,12 +6991,18 @@
         "prepare refreshment is a hospitality action, not a synonym."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-147.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d7/En-us-hospitality.ogg/En-us-hospitality.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-147.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6323,7 +7010,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˌhɑspəˈtæləti/"
     },
     {
       "id": "core-148",
@@ -6353,12 +7041,12 @@
         "shape like is likely intended as shaped like or be shaped like; raw PDF form is preserved."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-148.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-148.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6366,7 +7054,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ʃeɪp laɪk/"
     },
     {
       "id": "core-149",
@@ -6396,12 +7085,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-149.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-149.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6409,7 +7098,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/dɪˈprɛs/"
     },
     {
       "id": "core-150",
@@ -6439,12 +7129,12 @@
         "fame is a related noun, not an adjective synonym."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-150.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-150.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6452,7 +7142,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˌwɛlˈnoʊn/"
     },
     {
       "id": "core-151",
@@ -6482,12 +7173,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-151.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-151.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6495,7 +7186,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈspɛʃəlaɪz ɪn/"
     },
     {
       "id": "core-152",
@@ -6527,12 +7219,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-152.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/33/En-us-part.ogg/En-us-part.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-152.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6540,7 +7238,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈpɑrt/"
     },
     {
       "id": "core-153",
@@ -6569,12 +7268,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-153.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/77/En-us-typical.ogg/En-us-typical.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-153.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6582,7 +7287,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈtɪpəkəl/"
     },
     {
       "id": "core-154",
@@ -6612,12 +7318,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-154.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-154.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6625,7 +7331,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ənˈkɑmən/"
     },
     {
       "id": "core-155",
@@ -6652,12 +7359,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-155.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-155.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6665,7 +7372,9 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈæk.jɚ.ət.li/",
+      "ipaUk": "/ˈæk.jə.rət.li/"
     },
     {
       "id": "core-156",
@@ -6696,20 +7405,22 @@
         "increase spaces is awkward; likely intended increase space."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-156.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9d/LL-Q1860_%28eng%29-Vealhurl-expand.wav/LL-Q1860_%28eng%29-Vealhurl-expand.wav.mp3",
+            "fallbackPath": "audio/uk/core-156.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ɪkˈspænd/"
     },
     {
       "id": "core-157",
@@ -6737,12 +7448,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-157.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ea/En-us-climb.ogg/En-us-climb.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-157.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6750,7 +7467,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈklaɪm/"
     },
     {
       "id": "core-158",
@@ -6778,12 +7496,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-158.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-158.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6791,7 +7509,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ɛnˈhæns/"
     },
     {
       "id": "core-159",
@@ -6819,12 +7538,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-159.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a5/En-us-power.ogg/En-us-power.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-159.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6832,7 +7557,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈpaʊɝ/"
     },
     {
       "id": "core-160",
@@ -6862,12 +7588,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-160.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-160.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6875,7 +7601,9 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈfjuː.əl/",
+      "ipaUk": "/ˈfjuː.əl/"
     },
     {
       "id": "core-161",
@@ -6902,12 +7630,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-161.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c1/En-us-refurbish.ogg/En-us-refurbish.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-161.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6915,7 +7649,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/riˈfɝbɪʃ/"
     },
     {
       "id": "core-162",
@@ -6943,12 +7678,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-162.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e0/En-us-preference.ogg/En-us-preference.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-162.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6956,7 +7697,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈprɛfɝəns/"
     },
     {
       "id": "core-163",
@@ -6986,12 +7728,18 @@
         "less suspicious is an outcome/description, not a direct synonym of trust."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-163.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6d/En-us-trust.ogg/En-us-trust.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-163.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -6999,7 +7747,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈtrəst/"
     },
     {
       "id": "core-164",
@@ -7026,20 +7775,28 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-164.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a1/En-us-computer.ogg/En-us-computer.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5c/En-uk-computer.ogg/En-uk-computer.ogg.mp3",
+            "fallbackPath": "audio/uk/core-164.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/kəmˈpjutɝ/"
     },
     {
       "id": "core-165",
@@ -7066,12 +7823,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-165.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0a/En-us-handy.ogg/En-us-handy.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-165.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -7079,7 +7842,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈhændi/"
     },
     {
       "id": "core-166",
@@ -7110,12 +7874,18 @@
         "exhibition is a related noun, not a verb synonym."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-166.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0e/En-us-demonstrate.ogg/En-us-demonstrate.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-166.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -7123,7 +7893,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈdɛm.ən.streɪt/"
     },
     {
       "id": "core-167",
@@ -7153,12 +7924,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-167.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9e/En-us-important.ogg/En-us-important.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-167.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -7166,7 +7943,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˌɪmˈpɔrtənt/"
     },
     {
       "id": "core-168",
@@ -7197,12 +7975,12 @@
         "first-hand is context-dependent and not generally synonymous with straightforward."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-168.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-168.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -7210,7 +7988,9 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˌstreɪtˈfɔːr.wɚd/",
+      "ipaUk": "/ˌstreɪtˈfɔː.wəd/"
     },
     {
       "id": "core-169",
@@ -7238,12 +8018,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-169.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-169.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -7251,7 +8031,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/dɪsˈjuzd/"
     },
     {
       "id": "core-170",
@@ -7281,12 +8062,12 @@
         "charity is a related noun, not a verb synonym."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-170.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-170.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -7294,7 +8075,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈdoʊ.neɪt/"
     },
     {
       "id": "core-171",
@@ -7321,20 +8103,22 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-171.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
-            "kind": "packaged-system-tts"
+          "en-GB": {
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/ff/En-uk-work.ogg/En-uk-work.ogg.mp3",
+            "fallbackPath": "audio/uk/core-171.wav",
+            "label": "UK · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
           }
         },
         "fallback": {
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈwɝk/"
     },
     {
       "id": "core-172",
@@ -7361,12 +8145,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-172.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/79/En-us-turn.ogg/En-us-turn.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-172.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -7374,7 +8164,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈtɝn/"
     },
     {
       "id": "core-173",
@@ -7404,12 +8195,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-173.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/38/En-us-information.ogg/En-us-information.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-173.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -7417,7 +8214,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˌɪnfɝˈmeɪʃən/"
     },
     {
       "id": "core-174",
@@ -7445,12 +8243,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-174.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-174.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -7458,7 +8256,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈvɪʒ.u.əl.aɪz/"
     },
     {
       "id": "core-175",
@@ -7485,12 +8284,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-175.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/En-us-repetition.ogg/En-us-repetition.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-175.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -7498,7 +8303,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˌrɛpəˈtɪʃən/"
     },
     {
       "id": "core-176",
@@ -7525,12 +8331,18 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-176.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2e/LL-Q1860_%28eng%29-Nattes_%C3%A0_chat-poor.wav/LL-Q1860_%28eng%29-Nattes_%C3%A0_chat-poor.wav.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-176.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -7538,7 +8350,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈpur/"
     },
     {
       "id": "core-177",
@@ -7568,12 +8381,12 @@
         "stronger and longer are loose associations; long-lasting is a closer gloss for durable."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-177.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-177.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -7581,7 +8394,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/ˈdʊrəbəl/"
     },
     {
       "id": "core-178",
@@ -7608,12 +8422,12 @@
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "audio/us/core-178.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+          "en-GB": {
+            "path": "audio/uk/core-178.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -7621,7 +8435,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/pəˈlutənt/"
     },
     {
       "id": "core-179",
@@ -7652,12 +8467,18 @@
         "ahead is not a direct synonym of continue."
       ],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-179.wav",
-            "label": "US",
-            "voice": "Microsoft Zira Desktop",
+            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1f/En-us-continue.ogg/En-us-continue.ogg.mp3",
+            "label": "US · 真人录音",
+            "voice": "Wikimedia Commons recording",
+            "kind": "recording"
+          },
+          "en-GB": {
+            "path": "audio/uk/core-179.wav",
+            "label": "UK · 合成语音",
+            "voice": "Microsoft Hazel",
             "kind": "packaged-system-tts"
           }
         },
@@ -7665,7 +8486,8 @@
           "kind": "web-speech",
           "requiresInstalledVoice": true
         }
-      }
+      },
+      "ipaUs": "/kənˈtɪnju/"
     }
   ]
 }

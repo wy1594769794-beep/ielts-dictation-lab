@@ -16,6 +16,7 @@ import {
   db,
   getOrCreateDailyPlan,
   ownerKeyFor,
+  putSetting,
   recordAttempt,
   selectCanonicalAttempts,
   upsertPersonalWord,
@@ -23,6 +24,7 @@ import {
   type DailyPlan,
   type MasteryState,
   type PersonalWord,
+  type UserSetting,
 } from "./db";
 import type { SyncSnapshot } from "./sync";
 import { pairSync, pairedDevice } from "./pairSync";
@@ -82,6 +84,7 @@ export interface WordProgress {
   lastErrorDate: string | null;
   recent: AnswerAttempt[];
   errorSpellings: string[];
+  unfamiliar: boolean;
 }
 
 interface LabSnapshot {
@@ -89,6 +92,7 @@ interface LabSnapshot {
   attempts: AttemptEvent[];
   masteryStates: MasteryState[];
   personalWords: PersonalWord[];
+  settings: UserSetting[];
 }
 
 const EMPTY_SNAPSHOT: LabSnapshot = {
@@ -96,6 +100,7 @@ const EMPTY_SNAPSHOT: LabSnapshot = {
   attempts: [],
   masteryStates: [],
   personalWords: [],
+  settings: [],
 };
 
 export interface SubmitAnswerInput {
@@ -129,13 +134,14 @@ export function useLabState() {
   useEffect(() => {
     setReady(false);
     const observable = liveQuery(async () => {
-      const [plans, attempts, masteryStates, personalWords] = await Promise.all([
+      const [plans, attempts, masteryStates, personalWords, settings] = await Promise.all([
         db.dailyPlans.where("ownerKey").equals(ownerKey).toArray(),
         db.attempts.where("ownerKey").equals(ownerKey).toArray(),
         db.masteryStates.where("ownerKey").equals(ownerKey).toArray(),
         db.personalWords.where("ownerKey").equals(ownerKey).toArray(),
+        db.settings.where("ownerKey").equals(ownerKey).toArray(),
       ]);
-      return { plans, attempts: selectCanonicalAttempts(attempts), masteryStates, personalWords };
+      return { plans, attempts: selectCanonicalAttempts(attempts), masteryStates, personalWords, settings };
     });
     const subscription = observable.subscribe({
       next: (value) => {
@@ -148,10 +154,15 @@ export function useLabState() {
   }, [ownerKey]);
 
   const trainingDate = localDateKey(timeZone);
+  const pendingWordId = localStorage.getItem(`ielts-dictation-pending:${userId ?? "local"}:${trainingDate}`);
   const masteredIds = useMemo(
     () => new Set(snapshot.masteryStates.filter((state) => state.isMastered).map((state) => state.wordId)),
     [snapshot.masteryStates],
   );
+  const unfamiliarIds = useMemo(() => new Set(
+    snapshot.settings.filter((setting) => setting.key.startsWith("unfamiliar:") && setting.value === true)
+      .map((setting) => setting.key.slice("unfamiliar:".length)),
+  ), [snapshot.settings]);
 
   useEffect(() => {
     if (!ready) return;
@@ -216,9 +227,12 @@ export function useLabState() {
     const unknown = first.filter((attempt) => attempt.result === "unknown").length;
     const correct = first.filter((attempt) => attempt.result === "correct").length;
     const recent = [...first].sort((a, b) => b.trainingDate.localeCompare(a.trainingDate)).slice(0, 5);
+    const unfamiliar = unfamiliarIds.has(word.id);
+    const baseRisk = classifyRisk({ wordId: word.id, attempts: domainAttempts, mastered: masteredIds.has(word.id) });
     return {
       word,
-      risk: classifyRisk({ wordId: word.id, attempts: domainAttempts, mastered: masteredIds.has(word.id) }),
+      risk: unfamiliar && (baseRisk.level === "stable" || baseRisk.level === "untested") ? { ...baseRisk, level: "unstable" } : baseRisk,
+      unfamiliar,
       tests: first.length,
       incorrect,
       unknown,
@@ -230,7 +244,7 @@ export function useLabState() {
         .filter((attempt) => attempt.wordId === word.id && attempt.outcome === "incorrect" && attempt.answer)
         .map((attempt) => attempt.answer),
     };
-  }), [domainAttempts, masteredIds, snapshot.attempts]);
+  }), [domainAttempts, masteredIds, snapshot.attempts, unfamiliarIds]);
 
   const dayNumber = Math.max(1, new Set(snapshot.plans.map((plan) => plan.trainingDate)).size);
   const referenceCount = useMemo(
@@ -301,6 +315,11 @@ export function useLabState() {
     setTimeZone(value);
   }, []);
 
+  const setUnfamiliar = useCallback(async (wordId: string, value: boolean) => {
+    await putSetting(`unfamiliar:${wordId}`, value, userId);
+    if (userId) void syncEngine.synchronize(userId);
+  }, [userId]);
+
   return {
     vocabularyDocument,
     coreVocabulary,
@@ -320,6 +339,7 @@ export function useLabState() {
     timeZone,
     changeTimeZone,
     trainingDate,
+    pendingWordId,
     dayNumber,
     todayPlan,
     todayMetrics,
@@ -327,6 +347,8 @@ export function useLabState() {
     activeWordOrder,
     completedToday,
     masteredIds,
+    unfamiliarIds,
+    setUnfamiliar,
     wordProgress,
     referenceCount,
     personalWords: snapshot.personalWords.filter((word) => !word.deletedAt),

@@ -14,6 +14,8 @@ export interface CoreVocabularyEntry {
   dailyTrainingEligible: true;
   pdfPage: number;
   ipaRaw: string | null;
+  ipaUs: string;
+  ipaUk?: string;
   partOfSpeechRaw: string | null;
   chineseRaw: string;
   references: {

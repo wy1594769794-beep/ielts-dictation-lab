@@ -48,7 +48,7 @@ export function VocabularyPage({ lab }: { lab: LabState }) {
   return (
     <div className="page">
       <header className="page-header">
-        <div><p className="eyebrow">Vocabulary library</p><h1 className="page-title">The source, kept intact.</h1><p className="page-subtitle">179 numbered core entries from the PDF, with right-column references kept separate from daily training.</p></div>
+        <div><p className="eyebrow">Vocabulary library</p><h1 className="page-title">The source, kept intact.</h1><p className="page-subtitle">179 numbered core entries from the PDF, with right-column references kept separate from daily training.</p><a href={`${import.meta.env.BASE_URL}audio/ATTRIBUTIONS.html`} target="_blank" rel="noopener noreferrer">音频来源与授权</a></div>
         <div className="header-actions">
           <input ref={fileRef} className="sr-only" type="file" accept=".csv,.json,application/json,text/csv" onChange={(event) => { const file = event.target.files?.[0]; if (file) void importFile(file).catch((error: unknown) => setMessage(error instanceof Error ? error.message : String(error))); event.target.value = ""; }} />
           <button className="secondary-button" onClick={() => fileRef.current?.click()}><FileUp size={16} /> Import CSV / JSON</button>
@@ -104,9 +104,10 @@ export function VocabularyPage({ lab }: { lab: LabState }) {
             {Object.entries(selectedCore.audio?.assets ?? {}).map(([code, asset]) => asset && <button key={code} className="accent-button" onClick={() => void audio.play({ term: selectedCore.term, accent: code as "en-US" | "en-GB" | "en-AU", audio: selectedCore.audio })}><Volume2 size={14} /> {asset.label}</button>)}
           </div>
           <div className="feedback-grid">
-            <div className="feedback-detail"><label>Source notation</label><p>{selectedCore.ipaRaw ?? "Not supplied"}</p></div>
+            <div className="feedback-detail"><label>美音音标 · IPA</label><p>{selectedCore.ipaUs}</p>{selectedCore.ipaUk && <><label>英音音标 · IPA</label><p>{selectedCore.ipaUk}</p></>}</div>
             <div className="feedback-detail"><label>Spelling split</label><p>{selectedCore.spellingSplit}</p></div>
           </div>
+          {!selectedCore.term.includes(" ") && <p className="dictionary-reference"><a href={`https://dictionary.cambridge.org/pronunciation/english/${encodeURIComponent(selectedCore.term.toLowerCase())}`} target="_blank" rel="noopener noreferrer">在剑桥词典核对发音</a></p>}
           <div className="notice"><strong>References:</strong> {selectedCore.references.parsed.join(", ") || "None"}</div>
           {selectedCore.accent?.note && <div className="notice" style={{ marginTop: 10 }}><Headphones size={14} style={{ verticalAlign: "text-bottom", marginRight: 6 }} />{selectedCore.accent.note}</div>}
           {selectedCore.correctionNotes.map((note) => <div className="notice" style={{ marginTop: 10 }} key={note}>{note}</div>)}

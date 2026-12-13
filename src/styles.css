@@ -234,6 +234,12 @@ button { color: inherit; }
 .progress-line { height: 5px; margin-top: 9px; overflow: hidden; border-radius: 99px; background: var(--surface-strong); }
 .progress-line > span { display: block; height: 100%; border-radius: inherit; background: var(--gold); transition: width .3s ease; }
 .dictation-exit { justify-self: end; }
+.dictation-nav-actions { justify-self: end; display: flex; align-items: center; gap: 8px; }
+.dictation-nav-actions button:disabled { opacity: .45; cursor: not-allowed; }
+.previous-overlay { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 20px; background: rgba(10, 25, 22, .5); }
+.previous-card { width: min(460px, 100%); max-height: calc(100dvh - 40px); overflow: auto; padding: 24px; }
+.previous-card h2 { font-size: 1.6rem; margin: 8px 0; }
+.previous-card p { line-height: 1.5; }
 .dictation-stage { flex: 1; display: grid; place-items: center; padding: 34px 0; }
 .dictation-panel { width: min(720px,100%); text-align: center; }
 .listen-label { margin: 0 0 20px; color: var(--ink-muted); font-size: .79rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
@@ -277,6 +283,8 @@ button { color: inherit; }
 .diff-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .diff-chip { padding: 4px 7px; border-radius: 7px; color: var(--red); background: var(--red-soft); font: 600 .72rem/1 monospace; }
 .feedback-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-bottom: 22px; }
+.dictionary-reference { margin: -8px 0 18px; font-size: .9rem; }
+.dictionary-reference a { color: var(--forest-2); text-decoration: underline; text-underline-offset: 3px; }
 .feedback-detail { padding: 14px; border: 1px solid var(--line); border-radius: 12px; }
 .feedback-detail label { display: block; margin-bottom: 7px; color: var(--ink-muted); font-size: .7rem; font-weight: 700; text-transform: uppercase; }
 .feedback-detail p { margin: 0; line-height: 1.5; font-size: .86rem; }

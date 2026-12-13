@@ -38,21 +38,24 @@ if (Array.isArray(entries)) {
     assert(entry.dailyTrainingEligible === true, `${entry.id} must be eligible for core daily training`);
     assert(entry.pdfPage === expectedPage, `${entry.id} must map to PDF page ${expectedPage}`);
     assert(Array.isArray(entry.acceptedSpellings) && entry.acceptedSpellings.includes(entry.term), `${entry.id} acceptedSpellings must include the canonical term`);
-    assert(entry.audioStatus === "packaged", `${entry.id} must identify its packaged US audio`);
-    const usPath = entry.audio?.assets?.["en-US"]?.path;
-    assert(typeof usPath === "string", `${entry.id} must declare an en-US audio asset`);
-    if (typeof usPath === "string") {
-      try { await access(path.resolve(here, "../public", usPath)); }
-      catch { errors.push(`${entry.id} en-US asset is missing: ${usPath}`); }
+    assert(/^\/.+\/$/u.test(entry.ipaUs), `${entry.id} must have readable IPA`);
+    assert(entry.audioStatus === "packaged", `${entry.id} must identify its packaged UK audio`);
+    assert(entry.audio?.preferredAccent === "en-GB", `${entry.id} must prefer UK audio`);
+    const ukAsset = entry.audio?.assets?.["en-GB"];
+    const ukLocalPath = ukAsset?.fallbackPath ?? ukAsset?.path;
+    assert(typeof ukLocalPath === "string" && ukLocalPath.startsWith("audio/uk/"), `${entry.id} must declare local UK audio`);
+    if (typeof ukLocalPath === "string") {
+      try { await access(path.resolve(here, "../public", ukLocalPath)); }
+      catch { errors.push(`${entry.id} UK asset is missing: ${ukLocalPath}`); }
     }
-    if (entry.accent?.meaningfulContrast) {
-      const ukPath = entry.audio?.assets?.["en-GB"]?.path;
-      assert(typeof ukPath === "string", `${entry.id} meaningful contrast must declare a distinct en-GB asset`);
-      if (typeof ukPath === "string") {
-        try { await access(path.resolve(here, "../public", ukPath)); }
-        catch { errors.push(`${entry.id} en-GB asset is missing: ${ukPath}`); }
+    const usAsset = entry.audio?.assets?.["en-US"];
+    if (usAsset) {
+      assert(usAsset.kind === "recording", `${entry.id} US audio must be a human recording`);
+      assert(usAsset.path.startsWith("https://upload.wikimedia.org/") || usAsset.path.startsWith("audio/us/"), `${entry.id} US recording must have a valid source`);
+      if (usAsset.path.startsWith("audio/us/")) {
+        try { await access(path.resolve(here, "../public", usAsset.path)); }
+        catch { errors.push(`${entry.id} local US asset is missing: ${usAsset.path}`); }
       }
-      assert(ukPath !== usPath, `${entry.id} must not reuse one file for US and UK`);
     }
     assert(typeof entry.spellingSplit === "string" && entry.spellingSplit.length > 0, `${entry.id} must have a spelling split`);
     assert(typeof entry.spellingNote === "string" && entry.spellingNote.length > 0, `${entry.id} must have a spelling note`);

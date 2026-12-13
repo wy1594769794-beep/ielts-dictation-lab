@@ -29,7 +29,9 @@ function formatDate(dateKey: string): string {
 
 export function HomePage({ lab, onNavigate }: { lab: LabState; onNavigate: (route: AppRoute) => void }) {
   const metrics = lab.todayMetrics;
-  const progress = metrics.plannedCount ? metrics.completedCount / metrics.plannedCount : 1;
+  const completedCount = Math.max(0, metrics.completedCount - (lab.pendingWordId ? 1 : 0));
+  const trainingFinished = metrics.dailyTrainingCompleted && !lab.pendingWordId;
+  const progress = metrics.plannedCount ? completedCount / metrics.plannedCount : 1;
   const riskRank = { critical: 0, high: 1, unstable: 2, untested: 3, stable: 4, mastered: 5 } as const;
   const risky = [...lab.wordProgress]
     .filter((item) => item.risk.level === "critical" || item.risk.level === "high" || item.risk.level === "unstable")
@@ -68,16 +70,16 @@ export function HomePage({ lab, onNavigate }: { lab: LabState; onNavigate: (rout
         <div className="hero-copy">
           <p className="hero-label">{formatDate(lab.trainingDate)} · Day {lab.dayNumber}</p>
           <h2 className="hero-title" id="today-heading">
-            {metrics.dailyTrainingCompleted ? "Daily training complete." : "Your listening session is ready."}
+            {trainingFinished ? "Daily training complete." : "Your listening session is ready."}
           </h2>
           <p className="hero-text">
-            {metrics.dailyTrainingCompleted
+            {trainingFinished
               ? "You covered every active core word today. Review the difficult ones, or finish with confidence."
-              : `${metrics.remainingCount} of ${metrics.plannedCount} active words remain in today’s shuffled full-coverage plan.`}
+              : `${metrics.plannedCount - completedCount} of ${metrics.plannedCount} active words remain in today’s shuffled full-coverage plan.`}
           </p>
           <button className="primary-button" onClick={() => onNavigate("dictation")}>
             {metrics.completedCount ? <Headphones size={17} /> : <Sparkles size={17} />}
-            {metrics.dailyTrainingCompleted ? "Review today" : metrics.completedCount ? "Continue dictation" : "Start dictation"}
+            {trainingFinished ? "Review today" : metrics.completedCount ? "Continue dictation" : "Start dictation"}
           </button>
           <div className="hero-meta">
             <span><Clock3 size={14} /> {formatDuration(metrics.elapsedMs)} active time</span>
@@ -85,7 +87,7 @@ export function HomePage({ lab, onNavigate }: { lab: LabState; onNavigate: (rout
             <span><ShieldAlert size={14} /> {critical} critical words</span>
           </div>
         </div>
-        <div className="hero-progress" aria-label={`${Math.round(progress * 100)} percent complete`}>
+          <div className="hero-progress" aria-label={`${Math.round(progress * 100)} percent complete`}>
           <svg className="progress-ring" viewBox="0 0 136 136" aria-hidden="true">
             <circle className="progress-ring-track" cx="68" cy="68" r="58" />
             <circle
@@ -98,7 +100,7 @@ export function HomePage({ lab, onNavigate }: { lab: LabState; onNavigate: (rout
               strokeDashoffset={100 - progress * 100}
             />
           </svg>
-          <div className="progress-ring-copy"><strong>{metrics.completedCount}/{metrics.plannedCount}</strong><span>completed</span></div>
+          <div className="progress-ring-copy"><strong>{completedCount}/{metrics.plannedCount}</strong><span>completed</span></div>
         </div>
       </section>
 
