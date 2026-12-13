@@ -12,7 +12,8 @@ import type { AppRoute, CoreVocabularyEntry } from "./types";
 const ROUTES = new Set<AppRoute>(["home", "dictation", "risk", "vocabulary", "progress", "settings"]);
 
 function routeFromHash(): AppRoute {
-  const value = window.location.hash.replace(/^#\/?/u, "") as AppRoute;
+  const value = window.location.hash.replace(/^#\/?/u, "") as AppRoute | "review";
+  if (value === "review") return "dictation";
   return ROUTES.has(value) ? value : "home";
 }
 
@@ -24,11 +25,21 @@ export default function App() {
     if (saved === "light" || saved === "dark") return saved;
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   });
-  const [reviewWords, setReviewWords] = useState<CoreVocabularyEntry[]>([]);
-  const [reviewTitle, setReviewTitle] = useState<string | undefined>();
+  const reviewKey = "ielts-dictation-review:" + (lab.userId ?? "local") + ":" + lab.trainingDate;
+  const [inReview, setInReview] = useState(() => window.location.hash === "#review");
+  const [revision, refreshReview] = useState(0);
+  const saved = localStorage.getItem(reviewKey);
+  const session: {ids:string[]; title:string; index:number} | null = saved ? JSON.parse(saved) : null;
+  const reviewWords = session?.ids.flatMap(id => lab.coreVocabulary.filter(w => w.id === id)) ?? [];
+  const reviewing = inReview && !!session && reviewWords.length > session.index;
+  const finishReview = () => {
+    localStorage.removeItem(reviewKey);
+    setInReview(false);
+    refreshReview(revision + 1);
+  };
 
   useEffect(() => {
-    const listener = () => setRoute(routeFromHash());
+    const listener = () => { setInReview(window.location.hash === "#review"); setRoute(routeFromHash()); };
     window.addEventListener("hashchange", listener);
     return () => window.removeEventListener("hashchange", listener);
   }, []);
@@ -40,10 +51,7 @@ export default function App() {
   }, [theme]);
 
   const navigate = (target: AppRoute) => {
-    if (target === "dictation") {
-      setReviewWords([]);
-      setReviewTitle(undefined);
-    }
+    setInReview(false);
     setRoute(target);
     window.location.hash = target;
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -51,10 +59,13 @@ export default function App() {
 
   const startReview = (words: CoreVocabularyEntry[], title: string) => {
     if (!words.length) return;
-    setReviewWords(words);
-    setReviewTitle(title);
+    if (session?.title !== title) {
+      if (session && !window.confirm("开始另一组练习将替换当前复习进度，是否继续？")) return;
+      localStorage.setItem(reviewKey, JSON.stringify({ids:words.map(w => w.id), title, index:0}));
+    }
+    setInReview(true);
     setRoute("dictation");
-    window.location.hash = "dictation";
+    window.location.hash = "review";
     window.scrollTo({ top: 0 });
   };
 
@@ -67,8 +78,8 @@ export default function App() {
       sync={lab.sync}
       signedIn={Boolean(lab.userId)}
     >
-      {route === "home" && <HomePage lab={lab} onNavigate={navigate} onStartReview={startReview} />}
-      {route === "dictation" && <DictationPage lab={lab} onNavigate={navigate} reviewWords={reviewWords} reviewTitle={reviewTitle} onReviewFinished={() => { setReviewWords([]); setReviewTitle(undefined); }} onStartReview={startReview} />}
+      {route === "home" && <HomePage lab={lab} onNavigate={navigate} onStartReview={startReview} resumeReview={session && reviewWords.length > session.index ? {title:session.title, index:session.index,total:reviewWords.length, resume:()=>startReview(reviewWords, session.title)} : undefined} />}
+      {route === "dictation" && <DictationPage key={reviewing ? reviewKey : "daily"} lab={lab} onNavigate={navigate} reviewWords={reviewing ? reviewWords : []} reviewTitle={reviewing ? session.title : undefined} initialIndex={reviewing ? session.index : 0} saveIndex={index => localStorage.setItem(reviewKey, JSON.stringify({...session,index}))} onReviewFinished={finishReview} onStartReview={startReview} />}
       {route === "risk" && <RiskPage lab={lab} onStartReview={startReview} />}
       {route === "vocabulary" && <VocabularyPage lab={lab} />}
       {route === "progress" && <ProgressPage lab={lab} />}

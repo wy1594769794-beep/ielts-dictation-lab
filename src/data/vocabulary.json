@@ -5088,19 +5088,13 @@
         "entrance"
       ],
       "spellingSplit": "e · n · t · r · a · n · c · e",
-      "spellingNote": "Use the canonical spelling shown.",
+      "spellingNote": "入口是名词，重读第一音节 EN。动词 entrance（使入迷）才重读第二音节。",
       "accent": null,
       "audioStatus": "packaged",
       "correctionNotes": [],
       "audio": {
-        "preferredAccent": "en-US",
+        "preferredAccent": "en-GB",
         "assets": {
-          "en-US": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f1/En-us-entrance-verb.ogg/En-us-entrance-verb.ogg.mp3",
-            "label": "US · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
-          },
           "en-GB": {
             "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/16/LL-Q1860_%28eng%29-Vealhurl-entrance.wav/LL-Q1860_%28eng%29-Vealhurl-entrance.wav.mp3",
             "fallbackPath": "audio/uk/core-107.wav",
@@ -5114,7 +5108,8 @@
           "requiresInstalledVoice": true
         }
       },
-      "ipaUs": "/ˈɛntrəns/"
+      "ipaUs": "/ˈɛntrəns/",
+      "ipaUk": "/ˈen.trəns/"
     },
     {
       "id": "core-108",

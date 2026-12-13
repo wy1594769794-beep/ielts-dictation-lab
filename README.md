@@ -29,7 +29,7 @@ pnpm dev
 
 ## 内容与音频说明
 
-`src/data/vocabulary.json` 保留 PDF 原始词形、中文、词性、页码与参考词。原 PDF 音标是旧字形编码，不再显示；179 个核心词的美音 IPA 由开放词典数据重建，其中容易误读的词按词性与剑桥词典核对。英音默认为全部 179 词提供本地 WAV。可用的美音和部分英音是真人朗读，来自 Wikimedia Commons，授权及原始链接见 `public/audio/ATTRIBUTIONS.json`；未打包到本地的真人录音需联网首次播放，英音有本地合成录音兜底。每次播放在音频时间线上等待 0.5 秒后开始。词典音频不包含牛津或剑桥受版权保护的录音，本项目也不再分发原始 PDF。
+`src/data/vocabulary.json` 保留 PDF 原始词形、中文、词性、页码与参考词。原 PDF 音标是旧字形编码，不再显示；179 个核心词的美音 IPA 由开放词典数据重建，其中容易误读的词按词性与剑桥词典核对。优先播放可用美音，全部 179 词配有英音 WAV。可用的美音和部分英音是真人朗读，来自 Wikimedia Commons，授权及原始链接见 `public/audio/ATTRIBUTIONS.json`；未打包到本地的真人录音需联网首次播放，英音有本地合成录音兜底。本地英音含 0.5 秒前导静音。词典音频不包含牛津或剑桥受版权保护的录音，本项目也不再分发原始 PDF。
 
 听写时，答错、选择“不认识”或勾选 uncertain，即使拼写正确，也要先看解释，再重新输入同一个词；只有拼对且取消 uncertain 才能进入下一词。“上一词”可查看并标记不熟悉，标记会进入复习及设备同步。
 
@@ -42,3 +42,9 @@ pnpm build
 ```
 
 词表检查核对编号连续、来源字段与音频文件；测试涵盖计划、判分、掌握状态、备份及同步数据。
+
+## 个人词与复习
+
+个人词使用 [ECDICT](https://github.com/skywind3000/ECDICT) 的释义与 [ipa-dict](https://github.com/open-dict-data/ipa-dict) 的美音音标。短语音标由单词音标组合。授权文件位于 public/lexicon。重建词典时，将 npm ecdict 0.0.4 源包、ECDICT LICENSE 和 ipa-dict 数据分别放在 tmp/ecdict.tgz、tmp/ecdict-license.txt 和 tmp/ipa-dict，然后运行 python scripts/build-lexicon.py。个人词使用浏览器英文语音，资料不完整时可手填。
+
+复习队列与草稿按本机、同步组和训练日保存。上一词改判通过设置记录对应的答题 ID，保留原答题记录。已掌握需勾选并拼对才生效。

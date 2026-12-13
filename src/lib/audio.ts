@@ -162,6 +162,7 @@ export class AudioController {
 }
 
 export function availableAccents(audio?: WordAudio | null): AccentCode[] {
-  const ordered: AccentCode[] = ["en-GB", "en-US", "en-AU"];
+  if (audio?.fallback && !Object.keys(audio.assets).length) return ["en-US","en-GB"];
+  const ordered: AccentCode[] = ["en-US", "en-GB", "en-AU"];
   return ordered.filter((accent) => Boolean(audio?.assets?.[accent]));
 }

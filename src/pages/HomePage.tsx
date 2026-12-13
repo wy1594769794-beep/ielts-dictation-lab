@@ -28,7 +28,8 @@ function formatDate(dateKey: string): string {
   return new Intl.DateTimeFormat("en", { weekday: "long", month: "long", day: "numeric" }).format(date);
 }
 
-export function HomePage({ lab, onNavigate, onStartReview }: { lab: LabState; onNavigate: (route: AppRoute) => void; onStartReview: (words: CoreVocabularyEntry[], title: string) => void }) {
+export function HomePage({ lab, onNavigate, onStartReview, resumeReview }: { resumeReview?: { title:string; index:number;total:number;resume:()=>void }; lab: LabState; onNavigate: (route: AppRoute) => void; onStartReview: (words: CoreVocabularyEntry[], title: string) => void }) {
+  const today = lab.todayReviewWords;
   const metrics = lab.todayMetrics;
   const completedCount = Math.max(0, metrics.completedCount - (lab.pendingWordId ? 1 : 0));
   const trainingFinished = metrics.dailyTrainingCompleted && !lab.pendingWordId;
@@ -42,7 +43,7 @@ export function HomePage({ lab, onNavigate, onStartReview }: { lab: LabState; on
   const critical = lab.wordProgress.filter((item) => item.risk.level === "critical").length;
   const favorites = lab.coreVocabulary.filter((word) => lab.favoriteIds.has(word.id));
   const mistakeIds = new Set(lab.allAttempts.filter((attempt) => attempt.outcome !== "correct" || attempt.uncertain).map((attempt) => attempt.wordId));
-  const mistakes = lab.coreVocabulary.filter((word) => mistakeIds.has(word.id));
+  const mistakes = lab.coreVocabulary.filter((word) => mistakeIds.has(word.id) || lab.unfamiliarIds.has(word.id));
   const lastSeven = Array.from({ length: 7 }, (_, index) => {
     const date = new Date();
     date.setDate(date.getDate() - (6 - index));
@@ -81,10 +82,12 @@ export function HomePage({ lab, onNavigate, onStartReview }: { lab: LabState; on
               ? "You covered every active core word today. Review the difficult ones, or finish with confidence."
               : `${metrics.plannedCount - completedCount} of ${metrics.plannedCount} active words remain in today’s shuffled full-coverage plan.`}
           </p>
-          <button className="primary-button" onClick={() => onNavigate("dictation")}>
+          <button className="primary-button" onClick={() => trainingFinished && resumeReview ? resumeReview.resume() : trainingFinished && today.length ? onStartReview(today, "今日复习") : onNavigate("dictation")}>
             {metrics.completedCount ? <Headphones size={17} /> : <Sparkles size={17} />}
-            {trainingFinished ? "Review today" : metrics.completedCount ? "Continue dictation" : "Start dictation"}
+            {trainingFinished ? resumeReview ? "继续复习" : today.length ? "Review today" : "查看今日总结" : metrics.completedCount ? "Continue dictation" : "Start dictation"}
           </button>
+          {!trainingFinished && resumeReview && <button className="secondary-button" onClick={resumeReview.resume}>继续复习 · {resumeReview.title} {resumeReview.index}/{resumeReview.total}</button>}
+          {!trainingFinished && !resumeReview && today.length > 0 && <button className="secondary-button" onClick={()=>onStartReview(today,"今日复习")}>Review today · {today.length}</button>}
           <div className="hero-meta">
             <span><Clock3 size={14} /> {formatDuration(metrics.elapsedMs)} active time</span>
             <span><Target size={14} /> {percent(metrics.firstAttemptAccuracy)} first-attempt accuracy</span>
@@ -137,8 +140,8 @@ export function HomePage({ lab, onNavigate, onStartReview }: { lab: LabState; on
         </article>
         <article className="stat-card card">
           <div className="stat-top"><span className="stat-icon"><Flame size={18} /></span><span className="trend">Coverage</span></div>
-          <p className="stat-value">{179 - untested}</p>
-          <p className="stat-label">Core words tested</p>
+          <p className="stat-value">{lab.coreVocabulary.length - untested}</p>
+          <p className="stat-label">Words tested</p>
         </article>
       </section>
 

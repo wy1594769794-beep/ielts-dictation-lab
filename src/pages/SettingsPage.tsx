@@ -41,7 +41,9 @@ export function SettingsPage({ lab, theme, onToggleTheme }: SettingsPageProps) {
   const join = async () => {
     setBusy(true);
     try {
+      if (lab.userId && !window.confirm("将本机学习记录合并到对方的同步组，之后本机只与新组同步。请确认这是你自己设备上的配对码。")) return;
       await lab.joinPairCode(joinCode);
+      setPairCode("");
       setJoinCode("");
       setMessage("配对成功，学习记录正在同步。");
     } catch (error) {
@@ -95,10 +97,11 @@ export function SettingsPage({ lab, theme, onToggleTheme }: SettingsPageProps) {
 
         <section className="settings-section card">
           <div className="card-title-row"><div><h2 className="card-title">多设备同步</h2><span className="card-kicker">配对码 10 分钟有效，使用一次后失效</span></div><Cloud size={20} /></div>
-          <div className="notice">{lab.userId ? "本设备已配对" : "本设备尚未配对"} · 状态：{lab.sync.status === "synced" ? "已同步" : lab.sync.status === "syncing" ? "同步中" : lab.sync.status === "failed" ? "同步失败" : lab.sync.status === "offline" ? "离线" : "本地保存"} · 待同步 {lab.sync.pending} 项{lab.sync.lastSyncedAt ? ` · 上次同步 ${new Date(lab.sync.lastSyncedAt).toLocaleString()}` : ""}{lab.sync.message ? ` · ${lab.sync.message}` : ""}</div>
+          <div className="notice">{lab.userId ? "已启用同步组" : "本设备尚未配对"} · 状态：{lab.sync.status === "synced" ? "已同步" : lab.sync.status === "syncing" ? "同步中" : lab.sync.status === "failed" ? "同步失败" : lab.sync.status === "offline" ? "离线" : "本地保存"} · 待同步 {lab.sync.pending} 项{lab.sync.lastSyncedAt ? ` · 上次同步 ${new Date(lab.sync.lastSyncedAt).toLocaleString()}` : ""}{lab.sync.message ? ` · ${lab.sync.message}` : ""}</div>
           <div className="answer-actions"><button className="primary-button" disabled={busy} onClick={() => void generateCode()}>{lab.userId ? "为另一台设备生成新码" : "在本设备生成配对码"}</button>{lab.userId && <button className="secondary-button" onClick={() => void lab.synchronize()} disabled={lab.sync.status === "syncing"}><RefreshCw size={16} /> 立即同步</button>}</div>
           {pairCode && <div className="notice" style={{ marginTop: 14 }}><strong style={{ fontSize: "1.4rem", letterSpacing: ".12em" }}>{pairCode}</strong><br />在另一台设备打开同一网址，进入“设置”，输入此码。有效期至 {new Date(codeExpiry).toLocaleTimeString()}。请勿发给陌生人。</div>}
-          {!lab.userId && <div className="connection-box" style={{ gridTemplateColumns: "1fr auto", marginTop: 14 }}><input className="text-input" value={joinCode} onChange={(event) => setJoinCode(event.target.value.toUpperCase())} placeholder="输入另一台设备生成的码" autoComplete="off" aria-label="配对码" /><button className="secondary-button" disabled={busy || joinCode.replace(/[^A-Z2-9]/g, "").length !== 10} onClick={() => void join()}>输入码并同步</button></div>}
+          <p style={{marginBottom:0}}>加入另一台设备的同步组</p>
+          <div className="connection-box" style={{ gridTemplateColumns: "minmax(0,1fr) auto", marginTop: 14 }}><input className="text-input" value={joinCode} onChange={(event) => setJoinCode(event.target.value.toUpperCase())} style={{minWidth:0,width:"100%"}} placeholder="输入另一台设备的配对码" autoComplete="off" aria-label="配对码" /><button className="secondary-button" disabled={busy || joinCode.replace(/[^A-Z2-9]/g, "").length !== 10} onClick={() => void join()}>输入码同步</button></div>
           <div className="notice">配对后会自动同步答题、掌握状态和个人词汇；两台设备保持联网。配对码只能使用一次，新增设备可重新生成新码。</div>
         </section>
 
@@ -113,7 +116,7 @@ export function SettingsPage({ lab, theme, onToggleTheme }: SettingsPageProps) {
 
         <section className="settings-section card">
           <div className="card-title-row"><div><h2 className="card-title">Audio integrity</h2><span className="card-kicker">Real files, explicit fallback</span></div></div>
-          <div className="notice">All 179 core words include a packaged US system-voice WAV asset. Six source-reviewed words with a meaningful US/UK contrast also include a separately generated UK voice. The browser Web Speech API is used only if a packaged file cannot play; speed changes are never presented as a different accent.</div>
+          <div className="notice">核心词有本地英音，有美音录音时优先播放美音。个人词使用设备英文语音。</div>
         </section>
       </div>
 

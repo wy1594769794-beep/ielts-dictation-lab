@@ -84,7 +84,7 @@ describe("daily planning", () => {
     { id: "personal-1", term: "mine", category: "personal" },
   ];
 
-  it("includes every unmastered core word exactly once and nothing else", () => {
+  it("includes every unmastered core and personal word exactly once", () => {
     const plan = createDailyPlan({
       trainingDate: "2026-12-13",
       timeZone: "Asia/Singapore",
@@ -92,10 +92,10 @@ describe("daily planning", () => {
       masteredWordIds: new Set(["core-3", "core-6"]),
     });
 
-    expect(plan.wordIds).toHaveLength(6);
-    expect(new Set(plan.wordIds).size).toBe(6);
+    expect(plan.wordIds).toHaveLength(7);
+    expect(new Set(plan.wordIds).size).toBe(7);
     expect(new Set(plan.wordIds)).toEqual(
-      new Set(["core-1", "core-2", "core-4", "core-5", "core-7", "core-8"]),
+      new Set(["core-1", "core-2", "core-4", "core-5", "core-7", "core-8", "personal-1"]),
     );
   });
 

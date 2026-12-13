@@ -10,7 +10,8 @@ export interface CoreVocabularyEntry {
   id: string;
   originalNumber: number;
   term: string;
-  entryType: "core";
+  entryType: "core" | "personal";
+  englishDefinition?: string;
   dailyTrainingEligible: true;
   pdfPage: number;
   ipaRaw: string | null;

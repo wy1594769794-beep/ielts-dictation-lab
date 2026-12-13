@@ -31,6 +31,8 @@ interface DictationPageProps {
   lab: LabState;
   onNavigate: (route: AppRoute) => void;
   reviewWords?: CoreVocabularyEntry[];
+  initialIndex?: number;
+  saveIndex?: (index:number)=>void;
   reviewTitle?: string;
   onReviewFinished?: () => void;
   onStartReview?: (words: CoreVocabularyEntry[], title: string) => void;
@@ -59,6 +61,7 @@ function formatElapsed(ms: number): string {
 export function DictationPage({
   lab,
   onNavigate,
+  initialIndex = 0, saveIndex,
   reviewWords = [],
   reviewTitle,
   onReviewFinished,
@@ -66,8 +69,9 @@ export function DictationPage({
 }: DictationPageProps) {
   const reviewMode = reviewWords.length > 0;
   const progressKey = `ielts-dictation-pending:${lab.userId ?? "local"}:${lab.trainingDate}`;
+  const draftKey = "ielts-dictation-draft:" + (lab.userId ?? "local") + ":" + lab.trainingDate + ":" + (reviewTitle || "daily");
   const previousKey = `ielts-dictation-previous:${lab.userId ?? "local"}:${lab.trainingDate}`;
-  const [reviewIndex, setReviewIndex] = useState(0);
+  const [reviewIndex, setReviewIndex] = useState(initialIndex);
   const [retryWord, setRetryWord] = useState<CoreVocabularyEntry | null>(() => reviewMode ? null : lab.coreVocabulary.find((word) => word.id === localStorage.getItem(progressKey)) ?? null);
   const [previousWord, setPreviousWord] = useState<CoreVocabularyEntry | null>(() => lab.coreVocabulary.find((word) => word.id === localStorage.getItem(previousKey)) ?? null);
   const [showPrevious, setShowPrevious] = useState(false);
@@ -95,18 +99,19 @@ export function DictationPage({
 
   const resetForWord = useCallback((word: CoreVocabularyEntry | null) => {
     setCurrentWord(word);
-    setAnswer("");
+    const draft = localStorage.getItem(draftKey);
+    setAnswer(word && draft?.startsWith(word.id+":") ? draft.slice(word.id.length+1) : "");
     setUncertain(false);
     setMastered(false);
     setAccent(word?.audio?.preferredAccent ?? "en-GB");
     setAudioMessage(null);
     wordStartedAt.current = Date.now();
     window.setTimeout(() => inputRef.current?.focus(), 60);
-  }, []);
+  }, [draftKey]);
 
   useEffect(() => {
     if (!feedback) resetForWord(sourceWord);
-  }, [sourceWord, feedback, resetForWord]);
+  }, [sourceWord?.id, feedback, resetForWord]);
 
   useEffect(() => () => controller.stop(), [controller]);
 
@@ -134,22 +139,26 @@ export function DictationPage({
   }, [controller, currentWord, speed]);
 
   useEffect(() => {
-    if (!currentWord || feedback) return;
-    const timer = window.setTimeout(() => void play(currentWord.audio?.preferredAccent ?? "en-GB", false), 220);
+    if (!currentWord || feedback || showPrevious) return;
+    const preferred = currentWord.audio?.preferredAccent ?? "en-GB";
+    const path = currentWord.audio?.assets[preferred]?.path;
+    const timer = window.setTimeout(() => void play(preferred, false), path?.endsWith(".mp3") ? 500 : 0);
     return () => window.clearTimeout(timer);
-  }, [currentWord?.id, feedback, play]);
+  }, [currentWord?.id, feedback, play, showPrevious]);
 
   const moveReviewForward = useCallback(() => {
     const next = reviewIndex + 1;
     if (next >= reviewWords.length) {
       onReviewFinished?.();
-      onNavigate("risk");
+      onNavigate("home");
       return;
     }
+    saveIndex?.(next);
     setReviewIndex(next);
     resetForWord(reviewWords[next]);
-  }, [onNavigate, onReviewFinished, resetForWord, reviewIndex, reviewWords]);
+  }, [onNavigate, onReviewFinished, resetForWord, reviewIndex, reviewWords, saveIndex]);
 
+  const saving = useRef(false);
   const submit = useCallback(async (unknown = false) => {
     if (!currentWord) return;
     const evaluation = unknown
@@ -160,16 +169,19 @@ export function DictationPage({
       return;
     }
     const outcome = unknown ? "unknown" : evaluation.isCorrect ? "correct" : "incorrect";
-    await lab.submitAnswer({
+    if (saving.current) return;
+    saving.current = true;
+    try { await lab.submitAnswer({
       word: currentWord,
       answer: unknown ? "" : answer,
-      outcome,
-      uncertain: evaluation.isCorrect ? uncertain : false,
+      outcome: uncertain && !unknown ? "incorrect" : outcome,
+      uncertain: !unknown && uncertain,
       masteredRequested: evaluation.isCorrect ? mastered : false,
       acceptedVariant: evaluation.matchedVariant,
       elapsedMs: Math.min(5 * 60_000, Math.max(0, Date.now() - wordStartedAt.current)),
       phase: reviewMode || retryWord ? "review" : "daily",
-    });
+    }); } catch { setAudioMessage("保存失败，请重新提交。"); return; } finally { saving.current = false; }
+    localStorage.removeItem(draftKey);
     controller.stop();
     setPreviousWord(currentWord);
     localStorage.setItem(previousKey, currentWord.id);
@@ -188,7 +200,7 @@ export function DictationPage({
       outcome,
       differences: unknown ? [] : diffAnswer(answer, currentWord.term),
     });
-  }, [answer, controller, currentWord, lab, mastered, moveReviewForward, previousKey, progressKey, reviewMode, retryWord, uncertain]);
+  }, [answer, controller, currentWord, draftKey, lab, mastered, moveReviewForward, previousKey, progressKey, reviewMode, retryWord, uncertain]);
 
   const continueAfterFeedback = useCallback(() => {
     setFeedback(null);
@@ -197,7 +209,7 @@ export function DictationPage({
 
   useEffect(() => {
     const keydown = (event: KeyboardEvent) => {
-      if (event.key === "Enter" && feedback) {
+      if (event.key === "Enter" && feedback && !(event.target instanceof HTMLButtonElement)) {
         event.preventDefault();
         continueAfterFeedback();
       }
@@ -206,15 +218,7 @@ export function DictationPage({
     return () => window.removeEventListener("keydown", keydown);
   }, [continueAfterFeedback, feedback]);
 
-  const todayReviewWords = useMemo(() => {
-    const ids = new Set(
-      lab.allAttempts
-        .filter((attempt) => attempt.trainingDate === lab.trainingDate && attempt.phase === "daily" && (attempt.outcome !== "correct" || attempt.uncertain))
-        .map((attempt) => attempt.wordId),
-    );
-    for (const id of lab.unfamiliarIds) ids.add(id);
-    return lab.coreVocabulary.filter((word) => ids.has(word.id));
-  }, [lab.allAttempts, lab.coreVocabulary, lab.trainingDate, lab.unfamiliarIds]);
+  const todayReviewWords = lab.todayReviewWords;
 
   if (!lab.ready || (!lab.todayPlan && !reviewMode)) {
     return <div className="page-narrow empty-state"><div className="empty-state-icon"><Clock3 /></div><h3>Preparing today’s plan</h3><p>Building one stable, shuffled pass from all active core words.</p></div>;
@@ -233,7 +237,7 @@ export function DictationPage({
           </div>
           <div className="notice" style={{ marginTop: 18 }}>Active time: {formatElapsed(lab.todayMetrics.elapsedMs)} · Uncertain: {lab.todayMetrics.uncertainCount} · Mastered total: {lab.masteredIds.size}</div>
           <div className="answer-actions" style={{ marginTop: 18 }}>
-            <button className="primary-button" disabled={!todayReviewWords.length} onClick={() => onStartReview?.(todayReviewWords, "Today’s mistakes")}>Review Today’s Mistakes</button>
+            {localStorage.getItem("ielts-review-mistakes") !== "false" && <button className="primary-button" disabled={!todayReviewWords.length} onClick={() => onStartReview?.(todayReviewWords, "今日复习")}>Review Today’s Mistakes</button>}
             <button className="secondary-button" onClick={() => onNavigate("home")}>Finish for Today</button>
           </div>
         </section>
@@ -259,13 +263,13 @@ export function DictationPage({
           {Math.min(progressCurrent, progressTotal)} / {progressTotal}
           <div className="progress-line"><span style={{ width: `${progressPercent}%` }} /></div>
         </div>
-        <div className="dictation-nav-actions"><button className="ghost-button" disabled={!previousWord} onClick={() => setShowPrevious(true)}><ChevronLeft size={16} /> 上一词</button><button className="ghost-button dictation-exit" onClick={() => onNavigate("home")}>Exit</button></div>
+        <div className="dictation-nav-actions"><button className="ghost-button" disabled={!previousWord} onClick={() => (controller.stop(), setShowPrevious(true))}><ChevronLeft size={16} /> 上一词</button><button className="ghost-button dictation-exit" onClick={() => onNavigate("home")}>Exit</button></div>
       </header>
 
       <main className="dictation-stage">
         {!feedback ? (
           <section className="dictation-panel" aria-label="Dictation question">
-            <p className="listen-label">{retryWord ? "再拼对一次，才能进入下一词" : "点播放，听音拼写"}</p>
+            <p className="listen-label">{retryWord ? "再拼对一次，才能进入下一词" : "听音拼写"}</p>
             <button
               className={`play-button ${audioStatus === "playing" ? "playing" : ""}`}
               onClick={() => void play(accent)}
@@ -291,7 +295,7 @@ export function DictationPage({
                   ref={inputRef}
                   className="answer-input"
                   value={answer}
-                  onChange={(event) => setAnswer(event.target.value)}
+                  onChange={(event) => {setAnswer(event.target.value);localStorage.setItem(draftKey, display.id+":"+event.target.value);}}
                   placeholder="Type what you hear…"
                   aria-label="Your spelling"
                   autoComplete="off"
@@ -302,7 +306,7 @@ export function DictationPage({
                 />
                 <div className="answer-flags">
                   <button type="button" className={`flag-button ${uncertain ? "selected" : ""}`} aria-pressed={uncertain} onClick={() => { setUncertain((value) => !value); setMastered(false); }}><span className="flag-dot" /> Uncertain</button>
-                  {!reviewMode && <button type="button" className={`flag-button ${mastered ? "selected" : ""}`} aria-pressed={mastered} onClick={() => { setMastered((value) => !value); setUncertain(false); }}><span className="flag-dot" /> Mastered</button>}
+                  <button type="button" className={`flag-button ${mastered ? "selected" : ""}`} aria-pressed={mastered} onClick={() => { setMastered((value) => !value); setUncertain(false); }}><span className="flag-dot" /> 已掌握 · 以后不再每日训练</button>
                 </div>
               </div>
               <div className="answer-actions">
@@ -329,9 +333,9 @@ export function DictationPage({
               {availableAccents(feedback.word.audio).map((code) => <button key={code} className="accent-button" onClick={() => void play(code)}><Volume2 size={14} /> {accentLabel(code)}</button>)}
             </div>
             <div className="feedback-grid">
-              <div className="feedback-detail"><label>美音音标 · IPA</label><p>{feedback.word.ipaUs}</p>{feedback.word.ipaUk && <><label>英音音标 · IPA</label><p>{feedback.word.ipaUk}</p></>}</div>
+              <div className="feedback-detail"><label>音标 · IPA</label><p>{feedback.word.ipaUs}</p>{feedback.word.ipaUk && <><label>英音音标 · IPA</label><p>{feedback.word.ipaUk}</p></>}</div>
               <div className="feedback-detail"><label>Spelling pattern</label><p>{feedback.word.spellingSplit}</p></div>
-              <div className="feedback-detail"><label>Meaning</label><p>{feedback.word.partOfSpeechRaw ? `${feedback.word.partOfSpeechRaw} ` : ""}{feedback.word.chineseRaw}</p></div>
+              <div className="feedback-detail"><label>Meaning</label><p>{feedback.word.partOfSpeechRaw ? `${feedback.word.partOfSpeechRaw} ` : ""}{feedback.word.chineseRaw}</p>{feedback.word.englishDefinition && <p>{feedback.word.englishDefinition}</p>}</div>
               <div className="feedback-detail"><label>Watch for</label><p>{feedback.word.spellingNote}</p></div>
             </div>
             {!feedback.word.term.includes(" ") && <p className="dictionary-reference"><a href={`https://dictionary.cambridge.org/pronunciation/english/${encodeURIComponent(feedback.word.term.toLowerCase())}`} target="_blank" rel="noopener noreferrer">在剑桥词典核对发音</a></p>}
@@ -341,7 +345,7 @@ export function DictationPage({
           </section>
         )}
       </main>
-      {showPrevious && previousWord && <div className="previous-overlay" role="dialog" aria-modal="true" aria-label="上一词"><div className="previous-card card"><button className="icon-button" style={{ float: "right" }} onClick={() => setShowPrevious(false)} aria-label="关闭上一词"><X size={18} /></button><p className="eyebrow">上一词</p><h2>{previousWord.term}</h2><p>{previousWord.ipaUs}</p><p>{previousWord.chineseRaw}</p><div className="answer-actions"><button className="secondary-button" onClick={() => void controller.play({ term: previousWord.term, accent: previousWord.audio?.preferredAccent ?? "en-GB", audio: previousWord.audio })}><Volume2 size={16} /> 再听一次</button><button className="primary-button" onClick={() => void lab.setUnfamiliar(previousWord.id, !lab.unfamiliarIds.has(previousWord.id))}>{lab.unfamiliarIds.has(previousWord.id) ? "取消不熟悉标记" : "标记为不熟悉"}</button></div><button className="ghost-button" style={{ marginTop: 12 }} onClick={() => setShowPrevious(false)}>返回当前词</button></div></div>}
+      {showPrevious && previousWord && <div className="previous-overlay" role="dialog" aria-modal="true" aria-label="上一词"><div className="previous-card card"><button className="icon-button" style={{ float: "right" }} onClick={() => setShowPrevious(false)} aria-label="关闭上一词"><X size={18} /></button><p className="eyebrow">上一词</p><p className="page-subtitle">标记后按拼错计入复习，并恢复每日训练。</p><h2>{previousWord.term}</h2><p>{previousWord.ipaUs}</p><p>{previousWord.chineseRaw}</p><div className="answer-actions"><button className="secondary-button" onClick={() => void controller.play({ term: previousWord.term, accent: previousWord.audio?.preferredAccent ?? "en-GB", audio: previousWord.audio })}><Volume2 size={16} /> 再听一次</button><button className="primary-button" onClick={() => void lab.setUnfamiliar(previousWord.id, !lab.unfamiliarIds.has(previousWord.id))}>{lab.unfamiliarIds.has(previousWord.id) ? "撤销错词标记" : "标记为不熟悉"}</button></div><button className="ghost-button" style={{ marginTop: 12 }} onClick={() => setShowPrevious(false)}>返回当前词</button></div></div>}
     </div>
   );
 }

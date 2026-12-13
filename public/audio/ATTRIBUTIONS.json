@@ -772,16 +772,6 @@
     {
         "id":  "core-107",
         "term":  "entrance",
-        "accent":  "en-US",
-        "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=188158",
-        "license":  "BY-SA 3.0",
-        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
-        "artist":  "Dvortygirl",
-        "modification":  "MP3 transcode by Wikimedia Commons; no audio edit"
-    },
-    {
-        "id":  "core-107",
-        "term":  "entrance",
         "accent":  "en-GB",
         "sourceUrl":  "https://commons.wikimedia.org/w/index.php?curid=94707561",
         "license":  "BY-SA 4.0",

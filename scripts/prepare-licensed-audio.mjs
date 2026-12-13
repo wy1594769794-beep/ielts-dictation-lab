@@ -17,6 +17,7 @@ const incompatibleReadings = new Set([
   'core-086:en-US', // decrease recording lacks a sense label
   'core-094:en-US', // update recording lacks a sense label
   'core-094:en-GB',
+  'core-107:en-US', // entrance here is the noun
   'core-142:en-US', // discount recordings are verbs; PDF entry is a noun
   'core-142:en-GB',
   'core-170:en-US', // less typical second-stress variant

@@ -16,7 +16,7 @@ export function ProgressPage({ lab }: { lab: LabState }) {
       const certain = attempts.filter((attempt) => attempt.outcome === "correct" && !attempt.uncertain).length;
       return {
         date: plan.trainingDate,
-        planned: plan.wordOrder.length,
+        planned: plan.trainingDate === lab.trainingDate ? lab.activeWordOrder.length : Math.max(plan.wordOrder.length, attempts.length),
         completed: attempts.length,
         correct,
         accuracy: attempts.length ? correct / attempts.length : null,
@@ -27,7 +27,7 @@ export function ProgressPage({ lab }: { lab: LabState }) {
         elapsedMs: attempts.reduce((sum, attempt) => sum + (attempt.elapsedMs ?? 0), 0),
       };
     })
-    .sort((a, b) => a.date.localeCompare(b.date)), [lab.allAttempts, lab.plans]);
+    .sort((a, b) => a.date.localeCompare(b.date)), [lab.allAttempts, lab.plans, lab.activeWordOrder, lab.trainingDate]);
   const chartDays = days.slice(-14);
   const points = chartDays.map((day, index) => {
     const x = chartDays.length <= 1 ? 50 : index / (chartDays.length - 1) * 100;
@@ -58,7 +58,7 @@ export function ProgressPage({ lab }: { lab: LabState }) {
 
       <section className="stats-grid" style={{ marginTop: 0 }}>
         <article className="stat-card card"><div className="stat-top"><span className="stat-icon"><Target size={18} /></span></div><p className="stat-value">{percent(totalAttempts ? totalCorrect / totalAttempts : null)}</p><p className="stat-label">Historical first-attempt accuracy</p></article>
-        <article className="stat-card card"><div className="stat-top"><span className="stat-icon"><CheckCircle2 size={18} /></span></div><p className="stat-value">{179 - lab.wordProgress.filter((item) => item.risk.level === "untested").length}/179</p><p className="stat-label">Core vocabulary coverage</p></article>
+        <article className="stat-card card"><div className="stat-top"><span className="stat-icon"><CheckCircle2 size={18} /></span></div><p className="stat-value">{lab.coreVocabulary.length - lab.wordProgress.filter((item) => item.risk.level === "untested").length}/{lab.coreVocabulary.length}</p><p className="stat-label">Vocabulary coverage</p></article>
         <article className="stat-card card"><div className="stat-top"><span className="stat-icon"><CalendarDays size={18} /></span></div><p className="stat-value">{streak}</p><p className="stat-label">Full-training day streak</p></article>
         <article className="stat-card card"><div className="stat-top"><span className="stat-icon"><Clock3 size={18} /></span></div><p className="stat-value">{Math.round(totalElapsed / 60_000)}m</p><p className="stat-label">Recorded active training time</p></article>
       </section>
@@ -77,7 +77,7 @@ export function ProgressPage({ lab }: { lab: LabState }) {
         </article>
 
         <article className="card card-pad">
-          <div className="card-title-row"><div><h2 className="card-title">Current risk distribution</h2><span className="card-kicker">All 179 core entries</span></div></div>
+          <div className="card-title-row"><div><h2 className="card-title">Current risk distribution</h2><span className="card-kicker">All training words</span></div></div>
           <div style={{ display: "grid", gap: 14 }}>
             {riskCounts.map(({ level, count }) => <div key={level}><div style={{ display: "flex", justifyContent: "space-between", fontSize: ".78rem", marginBottom: 6 }}><span style={{ textTransform: "capitalize" }}>{level === "high" ? "High risk" : level}</span><strong>{count}</strong></div><div className="progress-line" style={{ marginTop: 0, height: 8 }}><span style={{ width: `${count / maxRisk * 100}%`, background: level === "critical" ? "var(--red)" : level === "high" ? "var(--amber)" : level === "stable" ? "var(--forest-2)" : undefined }} /></div></div>)}
           </div>

@@ -46,6 +46,7 @@ $ipaOverrides = @{
   'core-030' = 'ˈstætʃ.uː'
   'core-085' = 'ˈʃɔː.tən'
   'core-103' = 'ˈæn.ju.əl'
+  'core-107' = 'ˈɛn.trəns'
   'core-109' = 'bɪˈləʊ'
   'core-137' = 'juːθ'
   'core-155' = 'ˈæk.jə.rət.li'

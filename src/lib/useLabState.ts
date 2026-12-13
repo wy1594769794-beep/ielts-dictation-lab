@@ -1,3 +1,4 @@
+import { completeWord, personalEntry } from "./personal";
 import { liveQuery } from "dexie";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import vocabularyJson from "../data/vocabulary.json";
@@ -15,7 +16,7 @@ import {
   createUuid,
   db,
   getOrCreateDailyPlan,
-  ownerKeyFor,
+  ownerKeyFor, normalizeTerm,
   putSetting,
   recordAttempt,
   selectCanonicalAttempts,
@@ -32,6 +33,7 @@ import type { PersonalWordImportRow } from "./backup";
 
 const vocabularyDocument = vocabularyJson as VocabularyDocument;
 export const coreVocabulary = vocabularyDocument.coreVocabulary;
+const builtIn = coreVocabulary;
 
 const syncEngine = pairSync;
 
@@ -154,6 +156,19 @@ export function useLabState() {
   }, [ownerKey]);
 
   const trainingDate = localDateKey(timeZone);
+  const personalWords = useMemo(() => {
+    const seen = new Set(builtIn.map(word=>word.term.toLowerCase()));
+    return snapshot.personalWords.filter(word => {
+      if (word.deletedAt || seen.has(word.normalizedTerm)) return false;
+      seen.add(word.normalizedTerm);
+      return true;
+    });
+  }, [snapshot.personalWords]);
+  const coreVocabulary = useMemo(() => [...builtIn,...personalWords.filter(w=>w.ipa && w.chineseDefinition).map(personalEntry)], [personalWords]);
+  const attempts = useMemo(() => {
+    const corrections = new Set(snapshot.settings.filter(s=>s.key.startsWith("mistake:") && s.value).map(s=>s.key.slice(8)));
+    return snapshot.attempts.map(a=>a.uncertain || corrections.has(a.id) ? {...a,outcome:"incorrect" as const,acceptedVariant:null} : a);
+  },[snapshot.attempts,snapshot.settings]);
   const pendingWordId = localStorage.getItem(`ielts-dictation-pending:${userId ?? "local"}:${trainingDate}`);
   const masteredIds = useMemo(
     () => new Set(snapshot.masteryStates.filter((state) => state.isMastered).map((state) => state.wordId)),
@@ -169,7 +184,7 @@ export function useLabState() {
   ), [snapshot.settings]);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || snapshot.plans.some(plan=>plan.trainingDate===trainingDate && plan.ownerKey===ownerKey)) return;
     const generated = createDailyPlan({
       trainingDate,
       timeZone,
@@ -177,7 +192,7 @@ export function useLabState() {
       vocabulary: coreVocabulary.map((entry) => ({
         id: entry.id,
         term: entry.term,
-        category: "core" as const,
+        category: entry.entryType,
         coreNumber: entry.originalNumber,
         acceptedVariants: entry.acceptedSpellings,
       })),
@@ -191,7 +206,7 @@ export function useLabState() {
     }).then(() => {
       if (userId) void syncEngine.synchronize(userId);
     });
-  }, [masteredIds, ready, timeZone, trainingDate, userId]);
+  }, [masteredIds, ready, timeZone, trainingDate, userId, coreVocabulary, snapshot.plans, ownerKey]);
 
   useEffect(() => {
     const online = () => {
@@ -205,10 +220,19 @@ export function useLabState() {
 
   const todayPlan = snapshot.plans.find((plan) => plan.trainingDate === trainingDate) ?? null;
   const activeWordOrder = useMemo(
-    () => (todayPlan?.wordOrder ?? []).filter((wordId) => !masteredIds.has(wordId)),
-    [todayPlan, masteredIds],
+    () => {
+      if (!todayPlan) return [];
+      const available = new Set(coreVocabulary.map(w=>w.id));
+      const done = new Set(attempts.filter(a=>a.phase==="daily" && a.trainingDate===trainingDate).map(a=>a.wordId));
+      const order = todayPlan.wordOrder.filter(id=>available.has(id));
+      const included = new Set(order);
+      for (const w of coreVocabulary) {
+        if (!included.has(w.id) && (!masteredIds.has(w.id) || done.has(w.id))) order.push(w.id);
+      }
+      return order.filter(id=>!masteredIds.has(id) || done.has(id));
+    }, [todayPlan, masteredIds, coreVocabulary, attempts, trainingDate],
   );
-  const domainAttempts = useMemo(() => snapshot.attempts.map(toDomainAttempt), [snapshot.attempts]);
+  const domainAttempts = useMemo(() => attempts.map(toDomainAttempt), [attempts]);
   const todayMetrics: DailyMetrics = useMemo(
     () => calculateDailyMetrics({ trainingDate, plannedWordIds: activeWordOrder, attempts: domainAttempts }),
     [trainingDate, activeWordOrder, domainAttempts],
@@ -244,11 +268,11 @@ export function useLabState() {
       accuracy: first.length ? correct / first.length : null,
       lastErrorDate: recent.find((attempt) => attempt.result !== "correct")?.trainingDate ?? null,
       recent,
-      errorSpellings: snapshot.attempts
+      errorSpellings: attempts
         .filter((attempt) => attempt.wordId === word.id && attempt.outcome === "incorrect" && attempt.answer)
         .map((attempt) => attempt.answer),
     };
-  }), [domainAttempts, masteredIds, snapshot.attempts, unfamiliarIds]);
+  }), [domainAttempts, masteredIds, attempts, unfamiliarIds, coreVocabulary]);
 
   const dayNumber = Math.max(1, new Set(snapshot.plans.map((plan) => plan.trainingDate)).size);
   const referenceCount = useMemo(
@@ -262,7 +286,7 @@ export function useLabState() {
       userId,
       planId: todayPlan.id,
       wordId: input.word.id,
-      vocabularyKind: "core",
+      vocabularyKind: input.word.entryType,
       trainingDate,
       phase: input.phase ?? "daily",
       isFirstAttempt: (input.phase ?? "daily") === "daily",
@@ -275,9 +299,12 @@ export function useLabState() {
       deviceId: getDeviceId(),
       clientCreatedAt: new Date().toISOString(),
     });
+    if (input.masteredRequested && input.outcome==="correct" && unfamiliarIds.has(input.word.id)) {
+      await putSetting("unfamiliar:"+input.word.id,false,userId);
+    }
     if (userId) void syncEngine.synchronize(userId);
     return result;
-  }, [todayPlan, trainingDate, userId]);
+  }, [todayPlan, trainingDate, userId, unfamiliarIds]);
 
   const restoreWord = useCallback(async (wordId: string) => {
     const state = snapshot.masteryStates.find((item) => item.wordId === wordId);
@@ -291,38 +318,50 @@ export function useLabState() {
     if (userId) void syncEngine.synchronize(userId);
   }, [snapshot.masteryStates, userId]);
 
-  const addPersonalWord = useCallback(async (term: string, notes?: string) => {
-    const value = term.trim();
-    if (!value) return;
-    await upsertPersonalWord({ userId, term: value, notes: notes ?? null });
+  const addPersonalWord = useCallback(async (term:string, fields:Partial<PersonalWord> = {}) => {
+    const key = normalizeTerm(term);
+    if (!key || builtIn.some(w=>w.term.toLowerCase()===key)) return;
+    const prior = await db.personalWords.where("[ownerKey+normalizedTerm]").equals([ownerKey,key]).first();
+    if (prior?.ipa && prior.chineseDefinition && !prior.deletedAt) return;
+    const details = await completeWord(term.trim(), {...prior,...fields});
+    await upsertPersonalWord({...details,id:prior?.id,userId,deletedAt:null,updatedAt: new Date().toISOString()});
     if (userId) void syncEngine.synchronize(userId);
-  }, [userId]);
+  }, [userId, ownerKey]);
 
   const importPersonalWords = useCallback(async (rows: PersonalWordImportRow[]) => {
-    for (const row of rows) {
-      await upsertPersonalWord({
-        userId,
-        term: row.term,
-        ipa: row.ipa,
-        partOfSpeech: row.partOfSpeech,
-        englishDefinition: row.englishDefinition,
-        chineseDefinition: row.chineseDefinition,
-        acceptedVariants: row.acceptedVariants,
-        notes: row.notes,
-      });
-    }
-    if (userId) void syncEngine.synchronize(userId);
-  }, [userId]);
+    for (const row of rows) await addPersonalWord(row.term,row);
+  }, [addPersonalWord]);
+
+  useEffect(() => {
+    if (!ready) return;
+    let cancelled = false;
+    void (async () => {
+      for (const word of personalWords) {
+        if (cancelled) break;
+        if ((!word.ipa || !word.chineseDefinition) && word.ownerKey === ownerKey)
+          await addPersonalWord(word.term).catch(()=>undefined);
+      }
+    })();
+    return () => {cancelled=true;};
+  }, [personalWords, ownerKey, ready, addPersonalWord]);
 
   const changeTimeZone = useCallback((value: string) => {
     localStorage.setItem("ielts-timezone", value);
     setTimeZone(value);
   }, []);
 
+  const todayReviewWords = coreVocabulary.filter(w=>!masteredIds.has(w.id) && (
+    attempts.some(a=>a.wordId===w.id && a.trainingDate===trainingDate && a.outcome!=="correct")));
+
   const setUnfamiliar = useCallback(async (wordId: string, value: boolean) => {
-    await putSetting(`unfamiliar:${wordId}`, value, userId);
+    const daily = snapshot.attempts.find(a=>a.trainingDate===trainingDate && a.wordId===wordId && a.phase==="daily");
+    const target = daily ?? snapshot.attempts.filter(a=>a.trainingDate===trainingDate && a.wordId===wordId)
+      .sort((a,b)=>b.clientCreatedAt.localeCompare(a.clientCreatedAt))[0];
+    if (target) await putSetting("mistake:"+target.id,value,userId);
+    if (value && masteredIds.has(wordId)) await restoreWord(wordId);
+    await putSetting("unfamiliar:"+wordId, value, userId);
     if (userId) void syncEngine.synchronize(userId);
-  }, [userId]);
+  }, [userId,snapshot.attempts,trainingDate,masteredIds,restoreWord]);
 
   const setFavorite = useCallback(async (wordId: string, value: boolean) => {
     await putSetting(`favorite:${wordId}`, value, userId);
@@ -362,8 +401,9 @@ export function useLabState() {
     setFavorite,
     wordProgress,
     referenceCount,
-    personalWords: snapshot.personalWords.filter((word) => !word.deletedAt),
-    allAttempts: snapshot.attempts,
+    personalWords,
+    allAttempts: attempts,
+    todayReviewWords,
     plans: snapshot.plans,
     submitAnswer,
     restoreWord,

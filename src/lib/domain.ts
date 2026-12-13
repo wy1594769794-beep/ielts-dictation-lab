@@ -287,8 +287,8 @@ function asReadonlySet(values: ReadonlySet<string> | readonly string[]): Readonl
 }
 
 /**
- * Creates a stable shuffled plan containing every unmastered core word exactly
- * once. Reference and personal vocabulary can never leak into this plan.
+ * Creates a stable shuffled plan containing each unmastered core or
+ * personal word once. Reference entries remain excluded.
  */
 export function createDailyPlan({
   trainingDate,
@@ -300,7 +300,7 @@ export function createDailyPlan({
   const uniqueCore = new Map<string, VocabularyItem>();
 
   for (const item of vocabulary) {
-    if (item.category === "core" && !mastered.has(item.id) && !uniqueCore.has(item.id)) {
+    if (item.category !== "reference" && !mastered.has(item.id) && !uniqueCore.has(item.id)) {
       uniqueCore.set(item.id, item);
     }
   }

@@ -626,6 +626,7 @@ export interface ClaimLocalDataReport {
 export async function claimLocalDataForUser(
   userId: string,
   database: DictationDatabase = db,
+  sourceOwner = LOCAL_OWNER_KEY,
 ): Promise<ClaimLocalDataReport> {
   if (!userId) throw new Error("A user id is required to claim local data.");
   const report: ClaimLocalDataReport = {
@@ -647,10 +648,12 @@ export async function claimLocalDataForUser(
       database.outbox,
     ],
     async () => {
+      if (sourceOwner === userId) return;
+      if (sourceOwner !== LOCAL_OWNER_KEY) await database.outbox.where("ownerKey").equals(sourceOwner).delete();
       const planIdMap = new Map<string, string>();
       const localPlans = await database.dailyPlans
         .where("ownerKey")
-        .equals(LOCAL_OWNER_KEY)
+        .equals(sourceOwner)
         .toArray();
       for (const plan of localPlans) {
         const targetId = dailyPlanId(userId, plan.trainingDate);
@@ -681,7 +684,7 @@ export async function claimLocalDataForUser(
 
       const localAttempts = await database.attempts
         .where("ownerKey")
-        .equals(LOCAL_OWNER_KEY)
+        .equals(sourceOwner)
         .toArray();
       for (const attempt of localAttempts) {
         const planId = attempt.planId
@@ -714,7 +717,7 @@ export async function claimLocalDataForUser(
 
       const localMastery = await database.masteryEvents
         .where("ownerKey")
-        .equals(LOCAL_OWNER_KEY)
+        .equals(sourceOwner)
         .toArray();
       for (const event of localMastery) {
         const claimed: MasteryEvent = {
@@ -735,7 +738,7 @@ export async function claimLocalDataForUser(
       }
       await database.masteryStates
         .where("ownerKey")
-        .equals(LOCAL_OWNER_KEY)
+        .equals(sourceOwner)
         .delete();
       if (localMastery.length) {
         const userEvents = await database.masteryEvents
@@ -749,7 +752,7 @@ export async function claimLocalDataForUser(
 
       const localWords = await database.personalWords
         .where("ownerKey")
-        .equals(LOCAL_OWNER_KEY)
+        .equals(sourceOwner)
         .toArray();
       for (const word of localWords) {
         const claimed: PersonalWord = { ...word, userId, ownerKey: userId };
@@ -767,7 +770,7 @@ export async function claimLocalDataForUser(
 
       const localSettings = await database.settings
         .where("ownerKey")
-        .equals(LOCAL_OWNER_KEY)
+        .equals(sourceOwner)
         .toArray();
       for (const setting of localSettings) {
         const claimed: UserSetting = {

@@ -19,6 +19,14 @@ export function pairedDevice(): Credentials | null {
 }
 
 function saveDevice(credentials: Credentials) {
+  const prefix = pairedDevice()?.groupId ?? "local";
+  if (prefix !== credentials.groupId) {
+    for (const key of Object.keys(localStorage)) {
+      if (/^ielts-dictation-(pending|draft|review|previous):/.test(key) && key.includes(":" + prefix + ":")) {
+        localStorage.setItem(key.replace(":" + prefix + ":", ":" + credentials.groupId + ":"), localStorage.getItem(key)!);
+      }
+    }
+  }
   localStorage.setItem(STORAGE_KEY, JSON.stringify(credentials));
 }
 
@@ -58,22 +66,23 @@ export class PairSyncEngine {
     const device = pairedDevice();
     if (device) return api("/pair/invite", "POST", {});
     const result = await api<Credentials & { code: string; expiresAt: string }>("/pair/start", "POST", {}, null);
-    saveDevice(result);
     await claimLocalDataForUser(result.groupId);
+    saveDevice({groupId: result.groupId, token: result.token});
     this.update({ status: "idle" });
     await this.synchronize(result.groupId);
     return { code: result.code, expiresAt: result.expiresAt };
   }
 
   async joinCode(code: string): Promise<string> {
-    if (pairedDevice()) throw new Error("This device is already paired.");
+    const previous = pairedDevice();
+    if (this.running) await this.running;
     const result = await api<Credentials>("/pair/join", "POST", { code }, null);
+    await this.pull(result.groupId, result);
+    if (previous?.groupId !== result.groupId) {
+      await claimLocalDataForUser(result.groupId, db, previous?.groupId);
+    }
     saveDevice(result);
     this.update({ status: "idle" });
-    // Pull the shared data before claiming this device's local records. This
-    // preserves the first device's daily plan for the same date.
-    await this.pull(result.groupId);
-    await claimLocalDataForUser(result.groupId);
     await this.synchronize(result.groupId);
     return result.groupId;
   }
@@ -98,11 +107,18 @@ export class PairSyncEngine {
       const queued = await db.outbox.where("ownerKey").equals(groupId).sortBy("createdAt");
       for (let index = 0; index < queued.length; index += 100) {
         const batch = queued.slice(index, index + 100);
-        const result = await api<{ accepted: string[] }>("/sync", "POST", { items: batch });
-        await db.outbox.bulkDelete(result.accepted);
+        const result = await api<{ accepted: string[] }>("/sync", "POST", { items: batch }, credentials);
+        await db.transaction("rw", db.outbox, async () => {
+          for (const item of batch) {
+            const latest = await db.outbox.get(item.id);
+            if (result.accepted.includes(item.id) && latest && JSON.stringify(latest.payload) === JSON.stringify(item.payload)) {
+              await db.outbox.delete(item.id);
+            }
+          }
+        });
         pushed += result.accepted.length;
       }
-      const pulled = await this.pull(groupId);
+      const pulled = await this.pull(groupId, credentials);
       const pending = await db.outbox.where("ownerKey").equals(groupId).count();
       const completedAt = new Date().toISOString();
       this.update({ status: "synced", pending, lastSyncedAt: completedAt, message: null });
@@ -114,7 +130,7 @@ export class PairSyncEngine {
     }
   }
 
-  private async pull(groupId: string): Promise<number> {
+  private async pull(groupId: string, credentials = pairedDevice()): Promise<number> {
     let cursor = (await db.syncCursors.get(groupId))?.lastPulledAt ?? null;
     let pulled = 0;
     // Event keys contain millisecond server timestamps. Re-read a short
@@ -130,7 +146,7 @@ export class PairSyncEngine {
     }
     for (;;) {
       const path = `/sync${cursor ? `?after=${encodeURIComponent(cursor)}` : ""}`;
-      const page = await api<{ items: RemoteEvent[]; nextCursor: string | null; hasMore: boolean }>(path, "GET");
+      const page = await api<{ items: RemoteEvent[]; nextCursor: string | null; hasMore: boolean }>(path, "GET", undefined, credentials);
       if (page.items.length) await this.merge(groupId, page.items);
       pulled += page.items.length;
       cursor = page.nextCursor;
