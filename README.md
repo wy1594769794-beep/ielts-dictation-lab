@@ -1,5 +1,7 @@
 # IELTS Dictation Lab
 
+公网网址：<https://ielts-dictation-lab.glitteringbream2.chatgpt.site/>
+
 独立运行的雅思听力词汇听写网页。内置来源 PDF 的 179 个编号词条、离线美音音频、每日听写与复习、风险词表、进度统计、个人词导入和本地备份。核心功能无需账号或云服务；数据保存在当前浏览器的 IndexedDB 中。
 
 ## 运行

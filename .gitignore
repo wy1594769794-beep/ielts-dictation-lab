@@ -10,3 +10,4 @@ desktop-launcher/node.exe
 desktop-launcher/icon.png
 vite.config.js
 vite.config.d.ts
+sites/
