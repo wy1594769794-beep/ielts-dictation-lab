@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+tmp/
+coverage/
+desktop-launcher/node.exe
+desktop-launcher/icon.png
+vite.config.js
+vite.config.d.ts

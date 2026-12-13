@@ -1,0 +1,47 @@
+import { defineConfig } from "vitest/config";
+import react from "@vitejs/plugin-react";
+import { VitePWA } from "vite-plugin-pwa";
+
+export default defineConfig({
+  base: "./",
+  plugins: [
+    react(),
+    VitePWA({
+      registerType: "autoUpdate",
+      includeAssets: ["app-icon.svg", "maskable-icon.svg"],
+      manifest: {
+        name: "IELTS Dictation Lab",
+        short_name: "Dictation Lab",
+        description: "Offline-first daily IELTS listening dictation.",
+        theme_color: "#173f35",
+        background_color: "#f4f6f1",
+        display: "standalone",
+        start_url: "./",
+        icons: [
+          { src: "app-icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
+          { src: "maskable-icon.svg", sizes: "any", type: "image/svg+xml", purpose: "maskable" }
+        ]
+      },
+      workbox: {
+        navigateFallback: "index.html",
+        globPatterns: ["**/*.{js,css,html,svg,json,mp3,ogg,wav}"],
+        maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.includes("/audio/"),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "dictation-audio-v1",
+              expiration: { maxEntries: 500, maxAgeSeconds: 60 * 60 * 24 * 365 }
+            }
+          }
+        ]
+      }
+    })
+  ],
+  test: {
+    environment: "jsdom",
+    setupFiles: ["./src/test/setup.ts"],
+    coverage: { reporter: ["text", "json", "html"] }
+  }
+});
