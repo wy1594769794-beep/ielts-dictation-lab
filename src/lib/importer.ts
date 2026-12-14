@@ -18,14 +18,14 @@ export function extract(text:string,source="Paste",confidence?:number):ImportRow
    const tokens=clean.match(/[a-z]+(?:['’\-][a-z]+)*/ig)??[];
    const split:string[]=[];
    for(let i=0;i<tokens.length;){
-    let n=tokens.length-i;
+    let n=source==="Manual"?tokens.length-i:Math.min(tokens.length-i,7);
     while(n>1 && source!=="Manual" && !phrases.has(identity(tokens.slice(i,i+n).join(" "))) &&
       !/^(in|on|from|to|for|out|take|look|at|by|with|as|of|go|make|come|get|put|up|be|have)\b/i.test(tokens[i]) &&
       !/^(as|on|in|out|to|of|for|up|with|about|from|by|off)$/i.test(tokens[i+1]))n--;
     split.push(tokens.slice(i,i+n).join(" "));i+=n;
    }
    for(const term of split){
-    const needs=(confidence??100)<80||/[a-z][0-9]|[0-9][a-z]|\?|…|�|□|\.{2,}|[_#]/i.test(part)||source==="Image"&&term.length===1;
+    const needs=term.length>110||tokens.length>7||(confidence??100)<80||/[a-z][0-9]|[0-9][a-z]|\?|…|�|□|\.{2,}|[_#]/i.test(part)||source==="Image"&&term.length===1;
     group.push({term,raw,source,star:/[★⭐🌟*☆]/u.test(part),confidence,needs,
       notes:note,partOfSpeech:unique(pos).join(" / ")||undefined});
    }

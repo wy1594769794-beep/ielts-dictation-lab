@@ -32,7 +32,7 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: "index.html",
-        importScripts: ["./audio-range.js"],
+        importScripts: ["./audio-range.js?v=13"],
         globIgnores: ["**/engine/ort*", "**/audio/v11/*.mp3", "**/audio/us/**", "**/audio/uk/**"],
         globPatterns: ["**/*.{js,mjs,css,html,svg,json,mp3,ogg,wav,bin,gz,wasm}"],
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,

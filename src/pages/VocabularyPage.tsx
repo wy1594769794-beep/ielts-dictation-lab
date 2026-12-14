@@ -17,6 +17,22 @@ export function VocabularyPage({ lab }: { lab: LabState }) {
   const [selectedCore, setSelectedCore] = useState<CoreVocabularyEntry | null>(null);
   const [editing,edit]=useState<PersonalWord|null>(null);
   const [showAdd,setShowAdd]=useState(false);
+  const [incoming,setIncoming]=useState<File[]>([]);
+  const [dragging,setDragging]=useState(false);
+  function start(files:File[]=[]){setIncoming(files);setShowAdd(true)}
+  useEffect(()=>{
+    const over=(e:DragEvent)=>{
+      if(!e.dataTransfer?.types.includes("Files"))return;
+      e.preventDefault();setDragging(!showAdd&&!selectedCore);
+    };
+    const leave=(e:DragEvent)=>{if(!e.relatedTarget)setDragging(false)};
+    const drop=(e:DragEvent)=>{
+      e.preventDefault();setDragging(false);
+      if(!showAdd&&!selectedCore&&e.dataTransfer?.files.length)start(Array.from(e.dataTransfer.files));
+    };
+    window.addEventListener("dragover",over);window.addEventListener("dragleave",leave);window.addEventListener("drop",drop);
+    return ()=>{window.removeEventListener("dragover",over);window.removeEventListener("dragleave",leave);window.removeEventListener("drop",drop)};
+  },[showAdd,selectedCore]);
   const [message,setMessage]=useState<string|null>(null);
   const audio=useMemo(()=>new AudioController(),[]);
   useEffect(()=>()=>audio.stop(),[audio]);
@@ -33,19 +49,21 @@ export function VocabularyPage({ lab }: { lab: LabState }) {
   const personal=lab.personalWords.find(w=>w.id===selected?.id);
   const stats=selected&&progress.get(selected.id);
   const options={all:"All Words",core:"Core Vocabulary",personal:"Personal Vocabulary",reference:"Reference Vocabulary",active:"Active words",mastered:"Mastered",critical:"Critical",high:"High Risk",unstable:"Unstable",stable:"Stable",untested:"Untested",issues:"Audio Issues",pending:"Audio Pending"};
-  const saved=(msg:string)=>{setMessage(msg);setShowAdd(false);setFilter("personal");setQuery("")};
+  const saved=(msg:string)=>{setMessage(msg);setIncoming([]);setShowAdd(false);setFilter("personal");setQuery("")};
   const close=()=>{audio.stop();setSelectedCore(null);edit(null)};
   const alternate:Record<string,string>={export:"noun",transfer:"noun",produce:"noun",entrance:"verb",discount:"verb",decrease:"noun",update:"noun",transport:"verb",associate:"noun"};
   return (
     <div className="page">
-      <header className="page-header">
-        <div><p className="eyebrow">Vocabulary library</p><h1 className="page-title">The source, kept intact.</h1><p className="page-subtitle">179 个核心词与个人词一起参加每日训练。参考词仅供查阅。</p><a href={`${import.meta.env.BASE_URL}audio/ATTRIBUTIONS.html`} target="_blank" rel="noopener noreferrer">音频来源与授权 · 发音审核</a></div>
-        <div className="row-wrap add-actions">
-          <button className="primary-button" onClick={()=>setShowAdd(true)}><Plus size={18}/> Add Words</button>
-          <a className="secondary-button" target="_blank" rel="noopener" href={import.meta.env.BASE_URL+"audio/ATTRIBUTIONS.html"}>逐词试听</a>
+      <header className="library-head">
+        <div className="library-title"><div><p className="eyebrow">Vocabulary library · v13</p><h1 className="page-title">Words</h1></div>
+          <a className="secondary-button" target="_blank" rel="noopener" href={import.meta.env.BASE_URL+"audio/ATTRIBUTIONS.html"}>逐词试听与授权</a>
+        </div>
+        <div className="word-entry">
+          <button className="primary-button" onClick={()=>start()}><Plus size={18}/> Add Words</button>
+          <span>手动输入、批量粘贴，或选择 PDF、Word 和图片。也可直接拖到此页。</span>
         </div>
       </header>
-
+      {dragging&&<div className="file-hover">松开文件，识别词汇</div>}
       <section className="stats-grid" style={{ marginTop: 0, marginBottom: 16 }}>
         <article className="stat-card card"><p className="stat-value">179</p><p className="stat-label">Numbered core words</p></article>
         <article className="stat-card card"><p className="stat-value">{lab.referenceCount}</p><p className="stat-label">Deduplicated reference terms</p></article>
@@ -74,7 +92,7 @@ export function VocabularyPage({ lab }: { lab: LabState }) {
           ))}
         </section>
 
-      {showAdd&&<ImportPanel lab={lab} close={()=>setShowAdd(false)} done={saved}/>}
+      {showAdd&&<ImportPanel lab={lab} files={incoming} close={()=>{setShowAdd(false);setIncoming([])}} done={saved}/>}
       {selected && <div className="previous-overlay">
         <div className="previous-card card word-modal" role="dialog" aria-label={selected.term+" details"}>
          <div className="row-wrap" style={{float:"right"}}>

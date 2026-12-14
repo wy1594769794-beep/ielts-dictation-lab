@@ -1,3 +1,49 @@
+// Legacy tabs set a one-shot session flag on first installation, then ignore
+// the next controller change. Only navigate a stale tab, never a live import
+// on a client that already handles the update protocol.
+self.addEventListener("activate",event=>{
+  event.waitUntil((async()=>{
+    const tabs=await self.clients.matchAll({type:"window",includeUncontrolled:true});
+    await Promise.all(tabs.map(async tab=>{
+      const url=new URL(tab.url);
+      const root=new URL(self.registration.scope);
+      if(url.origin!==root.origin||![root.pathname,root.pathname+"index.html"].includes(url.pathname))return;
+      if(/dictation|review/.test(url.hash))return;
+      const channel=new MessageChannel();
+      const current=await new Promise(resolve=>{
+        const timer=setTimeout(()=>resolve(false),1200);
+        channel.port1.onmessage=()=>{clearTimeout(timer);resolve(true)};
+        tab.postMessage({kind:"lab-update-check"},[channel.port2]);
+      });
+      channel.port1.close();
+      if(!current){
+        if(url.searchParams.get("v")==="13")url.hash="vocabulary";
+        url.searchParams.set("labRev","13");
+        // Do not request a navigation until the worker has finished activating.
+        const navigate=()=>tab.navigate(url.href).catch(()=>{});
+        setTimeout(navigate,200);
+      }
+    }));
+  })());
+});
+// Fetch the current app shell when online. Workbox still supplies the last
+// installed shell without a connection. Never intercept document assets.
+self.addEventListener("fetch",event=>{
+  const req=event.request,url=new URL(req.url),root=new URL(self.registration.scope);
+  if(req.mode!=="navigate"||url.origin!==root.origin||
+    ![root.pathname,root.pathname+"index.html"].includes(url.pathname))return;
+  event.stopImmediatePropagation();
+  event.respondWith((async()=>{
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),4500);
+    try{
+      const fresh=await fetch(req,{cache:"no-store",signal:controller.signal});
+      if(fresh.ok&&fresh.headers.get("content-type")?.includes("text/html"))return fresh;
+    }catch{}finally{clearTimeout(timer)}
+    const saved=await caches.match(new URL("index.html",root).href,{ignoreSearch:true});
+    return saved||fetch(req);
+  })());
+});
 // Cache one lossless container once. The media element still receives the
 // exact original MP3 and Safari can request an arbitrary byte range.
 let voiceBank;
