@@ -7,7 +7,7 @@ import "./styles.css";
 // installed service worker takes control so the visible UI matches the release.
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    const key = "ielts-worker-reload-v11";
+    const key = "ielts-worker-reload-v12";
     if (sessionStorage.getItem(key)) return;
     sessionStorage.setItem(key, "1");
     window.location.reload();

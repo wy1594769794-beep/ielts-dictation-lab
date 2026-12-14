@@ -1,24 +1,36 @@
-// Safari sends range requests for native media. Serve the requested slice
-// from Workbox's complete precached file even when the device is offline.
+// Cache one lossless container once. The media element still receives the
+// exact original MP3 and Safari can request an arbitrary byte range.
+let voiceBank;
+async function readBank(){
+  const name=(await caches.keys()).find(k=>k.includes("precache")&&k.endsWith(self.registration.scope));
+  if(!name)throw Error("Cache unavailable");
+  const url=new URL("audio/voices-11.bin",self.registration.scope);
+  const res=await (await caches.open(name)).match(url.href,{ignoreSearch:true});
+  if(!res||!res.ok)throw Error("Voice bank unavailable");
+  const file=await res.blob();
+  const size=new DataView(await file.slice(0,4).arrayBuffer()).getUint32(0,true);
+  const index=JSON.parse(await file.slice(4,4+size).text());
+  return {file,index,base:4+size};
+}
 self.addEventListener("fetch", event => {
-  const req = event.request;
-  const url = new URL(req.url);
-  const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get("range") || "");
-  if (!range || req.method !== "GET" || url.origin !== self.location.origin ||
-      !/\/audio\/(us|uk|au|v11)\/[\w-]+\.(mp3|wav)$/.test(url.pathname)) return;
+  const req=event.request;
+  const url=new URL(req.url);
+  const match=/\/audio\/v11\/([\w-]+\.mp3)$/.exec(url.pathname);
+  if(!match||req.method!=="GET"||url.origin!==self.location.origin)return;
   event.stopImmediatePropagation();
-  event.respondWith((async () => {
-    const name = (await caches.keys()).find(key => key.includes("precache") && key.endsWith(self.registration.scope));
-    if (!name) return fetch(req);
-    const response = await (await caches.open(name)).match(req.url, {ignoreSearch:true});
-    if (!response || response.status !== 200) return fetch(req);
-    const file = await response.blob();
-    const start = Number(range[1]);
-    const end = range[2] ? Math.min(Number(range[2]),file.size-1) : file.size-1;
-    if (start > end) return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+file.size}});
-    return new Response(file.slice(start,end+1),{status:206,headers:{
-      "Accept-Ranges":"bytes", "Content-Range":"bytes "+start+"-"+end+"/"+file.size,
-      "Content-Length":String(end-start+1), "Content-Type":url.pathname.endsWith(".mp3")?"audio/mpeg":"audio/wav"
-    }});
+  event.respondWith((async()=>{
+    try{
+      const {file,index,base}=await (voiceBank??=readBank());
+      const part=index[match[1]];
+      if(!part)return fetch(req);
+      const [offset,length]=part;
+      const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.get("range")||"");
+      const start=range?Number(range[1]):0;
+      const end=range?.[2]?Math.min(Number(range[2]),length-1):length-1;
+      if(start>end)return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+length}});
+      const headers={"Accept-Ranges":"bytes","Content-Type":"audio/mpeg","Content-Length":String(end-start+1)};
+      if(range)headers["Content-Range"]="bytes "+start+"-"+end+"/"+length;
+      return new Response(file.slice(base+offset+start,base+offset+end+1),{status:range?206:200,headers});
+    }catch{voiceBank=undefined;return fetch(req)}
   })());
 });

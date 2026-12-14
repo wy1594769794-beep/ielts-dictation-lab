@@ -1,3 +1,4 @@
+import {buildBank} from "./scripts/build-bank.mjs";
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
@@ -6,6 +7,13 @@ export default defineConfig({
   base: "./",
   plugins: [
     react(),
+    {
+      name:"offline-voice-bank",
+      apply:"build",
+      buildStart(){
+        this.emitFile({type:"asset",fileName:"audio/voices-11.bin",source:buildBank()});
+      }
+    },
     VitePWA({
       registerType: "autoUpdate",
       includeAssets: ["app-icon.svg", "maskable-icon.svg"],
@@ -25,7 +33,7 @@ export default defineConfig({
       workbox: {
         navigateFallback: "index.html",
         importScripts: ["./audio-range.js"],
-        globIgnores: ["**/engine/ort*", "**/audio/us/**", "**/audio/uk/**"],
+        globIgnores: ["**/engine/ort*", "**/audio/v11/*.mp3", "**/audio/us/**", "**/audio/uk/**"],
         globPatterns: ["**/*.{js,mjs,css,html,svg,json,mp3,ogg,wav,bin,gz,wasm}"],
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
         runtimeCaching: [
