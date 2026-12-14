@@ -43,13 +43,13 @@ if (Array.isArray(entries)) {
     assert(entry.audio?.preferredAccent === (entry.audio?.assets?.["en-US"] ? "en-US" : "en-GB"), `${entry.id} must prefer available US audio`);
     const ukAsset = entry.audio?.assets?.["en-GB"];
     const ukLocalPath = ukAsset?.fallbackPath ?? ukAsset?.path;
-    assert(typeof ukLocalPath === "string" && ukLocalPath.startsWith("audio/uk/"), `${entry.id} must declare local UK audio`);
+    assert(typeof ukLocalPath === "string" && ukLocalPath.startsWith("audio/v11/uk-"), `${entry.id} must declare local UK audio`);
     if (typeof ukLocalPath === "string") {
       try { await access(path.resolve(here, "../public", ukLocalPath)); }
       catch { errors.push(`${entry.id} UK asset is missing: ${ukLocalPath}`); }
     }
     const usAsset = entry.audio?.assets?.["en-US"];
-    assert(usAsset?.path === `audio/us/${entry.id}.mp3`, `${entry.id} missing packaged US audio`);
+    assert(usAsset?.path === `audio/v11/us-${entry.id}.mp3`, `${entry.id} missing packaged US audio`);
     if (usAsset) {
       try { await access(path.resolve(here, "../public", usAsset.path)); }
       catch { errors.push(`${entry.id} local US asset is missing: ${usAsset.path}`); }

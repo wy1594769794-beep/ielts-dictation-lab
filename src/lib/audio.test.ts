@@ -8,7 +8,7 @@ const audio:WordAudio = {
     "en-GB":{path:"https://example.org/sample.mp3",fallbackPath:"audio/uk/core-109.wav",kind:"recording",label:"UK",voice:"human"}
   }
 };
-const request = {term:"below",accent:"en-US" as const,audio};
+const request = {allowFallback:true,term:"below",accent:"en-US" as const,audio};
 afterEach(()=>{vi.restoreAllMocks();vi.useRealTimers();});
 
 it("falls back to local UK without making it the next default",async()=>{

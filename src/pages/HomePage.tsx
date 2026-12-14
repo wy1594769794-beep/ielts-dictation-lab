@@ -32,7 +32,7 @@ export function HomePage({ lab, onNavigate, onStartReview, resumeReview }: { res
   const today = lab.todayReviewWords;
   const metrics = lab.todayMetrics;
   const completedCount = Math.max(0, metrics.completedCount - (lab.pendingWordId ? 1 : 0));
-  const trainingFinished = metrics.dailyTrainingCompleted && !lab.pendingWordId;
+  const trainingFinished = !!lab.todayPlan && metrics.dailyTrainingCompleted && !lab.pendingWordId;
   const progress = metrics.plannedCount ? completedCount / metrics.plannedCount : 1;
   const riskRank = { critical: 0, high: 1, unstable: 2, untested: 3, stable: 4, mastered: 5 } as const;
   const risky = [...lab.wordProgress]
@@ -79,15 +79,15 @@ export function HomePage({ lab, onNavigate, onStartReview, resumeReview }: { res
           </h2>
           <p className="hero-text">
             {trainingFinished
-              ? "You covered every active core word today. Review the difficult ones, or finish with confidence."
+              ? "You covered every active word today. Review the difficult ones, or finish with confidence."
               : `${metrics.plannedCount - completedCount} of ${metrics.plannedCount} active words remain in today’s shuffled full-coverage plan.`}
           </p>
-          <button className="primary-button" onClick={() => trainingFinished && resumeReview ? resumeReview.resume() : trainingFinished && today.length ? onStartReview(today, "今日复习") : onNavigate("dictation")}>
+          <button className="primary-button" disabled={!lab.todayPlan || (trainingFinished && !today.length && resumeReview?.title!=="今日复习")}
+            onClick={() => !trainingFinished ? onNavigate("dictation") : resumeReview?.title==="今日复习" ? resumeReview.resume() : onStartReview(today,"今日复习")}>
             {metrics.completedCount ? <Headphones size={17} /> : <Sparkles size={17} />}
-            {trainingFinished ? resumeReview ? "继续复习" : today.length ? "Review today" : "查看今日总结" : metrics.completedCount ? "Continue dictation" : "Start dictation"}
+            {trainingFinished ? "Review today’s mistakes" : "Start dictation"}
           </button>
-          {!trainingFinished && resumeReview && <button className="secondary-button" onClick={resumeReview.resume}>继续复习 · {resumeReview.title} {resumeReview.index}/{resumeReview.total}</button>}
-          {!trainingFinished && !resumeReview && today.length > 0 && <button className="secondary-button" onClick={()=>onStartReview(today,"今日复习")}>Review today · {today.length}</button>}
+          {trainingFinished && <p className="hero-text">{resumeReview?.title==="今日复习" ? "继续复习 · "+resumeReview.index+"/"+resumeReview.total : today.length ? today.length+" 个错词" : "今日没有需要复习的错词"} · <button className="summary-link" onClick={()=>onNavigate("dictation")}>今日总结</button></p>}
           <div className="hero-meta">
             <span><Clock3 size={14} /> {formatDuration(metrics.elapsedMs)} active time</span>
             <span><Target size={14} /> {percent(metrics.firstAttemptAccuracy)} first-attempt accuracy</span>
@@ -130,7 +130,7 @@ export function HomePage({ lab, onNavigate, onStartReview, resumeReview }: { res
         </article>
         <article className="stat-card card">
           <div className="stat-top"><span className="stat-icon"><BookOpenCheck size={18} /></span><span className="trend">of 179</span></div>
-          <p className="stat-value">{lab.masteredIds.size}</p>
+          <p className="stat-value">{lab.coreMastered}</p>
           <p className="stat-label">Manually mastered</p>
         </article>
         <article className="stat-card card">

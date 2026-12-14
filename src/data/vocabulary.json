@@ -31,12 +31,8 @@
   "audioDefaults": {
     "preferredAccent": "en-US",
     "status": "packaged",
-    "fallback": "Web Speech API",
-    "provenance": {
-      "en-US": "Kokoro v1.0 af_heart",
-      "en-GB": "Microsoft Hazel, Kokoro bf_emma and selected Wikimedia Commons recordings"
-    },
-    "note": "All core words include packaged US and UK pronunciations."
+    "provenance": "audio/ATTRIBUTIONS.json",
+    "version": 11
   },
   "spellingSplitType": "grapheme",
   "coreVocabulary": [
@@ -68,24 +64,21 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-001.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-001.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-001.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-001.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
-      "ipaUs": "/rɪˈzɝv/"
+      "ipaUs": "/rɪˈzɝːv/",
+      "ipaUk": "/rɪˈzɜːv/"
     },
     {
       "id": "core-002",
@@ -122,22 +115,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-002.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-002.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-002.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-002.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ɪn ədˈvæns/"
@@ -176,25 +165,21 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-003.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-003.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-003.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-003.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
-      "ipaUs": "/hæv tə/"
+      "ipaUs": "/ˈhæf tə/"
     },
     {
       "id": "core-004",
@@ -227,22 +212,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-004.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-004.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-004.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-004.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/əˈdʒʌst/"
@@ -278,21 +259,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-005.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-005.mp3",
+            "label": "US",
+            "voice": "af_heart",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-005.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-005.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ænd/"
@@ -327,24 +304,26 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-006.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-006.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-006.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-006.mp3",
+            "label": "UK",
+            "voice": "bm_george",
+            "kind": "packaged-neural"
+          },
+          "en-AU": {
+            "path": "audio/v11/au-core-006.mp3",
+            "label": "AU",
+            "voice": "Commander Keane",
+            "kind": "recording"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
-      "ipaUs": "/bət/"
+      "ipaUs": "/bʌt/"
     },
     {
       "id": "core-007",
@@ -377,21 +356,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-007.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-007.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-007.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-007.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/bɪˈkəz/"
@@ -427,23 +402,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/En-uk-diversity.ogg/En-uk-diversity.ogg.mp3",
-            "fallbackPath": "audio/uk/core-008.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
-          },
           "en-US": {
-            "path": "audio/us/core-008.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-008.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-008.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/daɪˈvɝsɪti/"
@@ -483,21 +453,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-009.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-009.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-009.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-009.mp3",
+            "label": "UK",
+            "voice": "bf_isabella",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/fiː/",
@@ -535,21 +501,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-010.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-010.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-010.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-010.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ɪˈstæblɪʃ/"
@@ -583,25 +545,21 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-011.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-011.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8e/LL-Q1860_%28eng%29-Vealhurl-transfer_%28verb%29.wav/LL-Q1860_%28eng%29-Vealhurl-transfer_%28verb%29.wav.mp3",
-            "fallbackPath": "audio/uk/core-011.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
+            "path": "audio/v11/uk-core-011.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
-      "ipaUs": "/trænsˈfɝ/"
+      "ipaUs": "/trænsˈfɝː/",
+      "ipaUk": "/trænsˈfɜː/"
     },
     {
       "id": "core-012",
@@ -631,22 +589,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-012.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-012.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-012.mp3",
+            "label": "US",
+            "voice": "af_heart",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-012.mp3",
+            "label": "UK",
+            "voice": "bm_george",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈhæb.ɪ.tæt/",
@@ -689,24 +643,21 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-013.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-013.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-013.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-013.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
-      "ipaUs": "/ˌɪnɝˈnæʃənəl/"
+      "ipaUs": "/ˌɪntɚˈnæʃənəl/",
+      "ipaUk": "/ˌɪntəˈnæʃənəl/"
     },
     {
       "id": "core-014",
@@ -736,25 +687,21 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-014.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-014.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-014.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-014.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
-      "ipaUs": "/ˈek.spɔːrt/",
+      "ipaUs": "/ɪkˈspɔːrt/",
       "ipaUk": "/ɪkˈspɔːt/"
     },
     {
@@ -788,24 +735,21 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-015.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-015.mp3",
+            "label": "US",
+            "voice": "Neskaya",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-015.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-015.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
-      "ipaUs": "/ˌvɛdʒəˈteɪʃən/"
+      "ipaUs": "/ˌvɛdʒəˈteɪʃən/",
+      "ipaUk": "/ˌvedʒɪˈteɪʃən/"
     },
     {
       "id": "core-016",
@@ -838,21 +782,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-016.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-016.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-016.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-016.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈænəməl/"
@@ -894,21 +834,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-017.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-017.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-017.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-017.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈfitʃɝ/"
@@ -941,22 +877,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-018.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-018.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-018.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-018.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈɛməˌɡreɪt/"
@@ -989,23 +921,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/64/En-uk-food.ogg/En-uk-food.ogg.mp3",
-            "fallbackPath": "audio/uk/core-019.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
-          },
           "en-US": {
-            "path": "audio/us/core-019.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-019.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-019.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/fuːd/"
@@ -1039,22 +966,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-020.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-020.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-020.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-020.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/əˈlɝdʒɪk/"
@@ -1091,24 +1014,21 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-021.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-021.mp3",
+            "label": "US",
+            "voice": "Neskaya",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-021.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-021.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
-      "ipaUs": "/ˈfɪtnəs/"
+      "ipaUs": "/ˈfɪtnəs/",
+      "ipaUk": "/ˈfɪtnəs/"
     },
     {
       "id": "core-022",
@@ -1141,21 +1061,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-022.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-022.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-022.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-022.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/trəˈdɪʃən/"
@@ -1189,24 +1105,20 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-023.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-023.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-023.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-023.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
-      "ipaUs": "/ˌɛnɝˈteɪnmənt/"
+      "ipaUs": "/ˌentɚˈteɪnmənt/"
     },
     {
       "id": "core-024",
@@ -1239,22 +1151,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-024.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-024.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/65/En-uk-press.ogg/En-uk-press.ogg.mp3",
-            "fallbackPath": "audio/uk/core-024.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
+            "path": "audio/v11/uk-core-024.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈprɛs/"
@@ -1287,22 +1194,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-025.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-025.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-025.mp3",
+            "label": "US",
+            "voice": "af_heart",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-025.mp3",
+            "label": "UK",
+            "voice": "bm_george",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈɑːn.laɪn/"
@@ -1337,22 +1240,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-026.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-026.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-026.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-026.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/pəˈblɪsəti/"
@@ -1388,21 +1287,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-027.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-027.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-027.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-027.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈpɪktʃɝ/"
@@ -1443,22 +1338,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-028.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-028.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-028.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-028.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈdʒuəlri/"
@@ -1492,22 +1383,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-029.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-029.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-029.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-029.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈɑːrt.wɝːk/",
@@ -1542,21 +1429,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-030.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-030.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-030.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-030.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈstætʃ.uː/",
@@ -1592,21 +1475,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-031.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-031.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-031.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-031.mp3",
+            "label": "UK",
+            "voice": "bm_george",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈmuː.vi/"
@@ -1642,21 +1521,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-032.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-032.mp3",
+            "label": "US",
+            "voice": "af_heart",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-032.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-032.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/dʒiˈɑlədʒi/"
@@ -1690,23 +1565,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/04/En-uk-countryside.ogg/En-uk-countryside.ogg.mp3",
-            "fallbackPath": "audio/uk/core-033.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
-          },
           "en-US": {
-            "path": "audio/us/core-033.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-033.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-033.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈkʌn.tri.saɪd/"
@@ -1739,22 +1609,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-034.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-034.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-034.mp3",
+            "label": "US",
+            "voice": "af_heart",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-034.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈɝbən/"
@@ -1787,22 +1653,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-035.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-035.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-035.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-035.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈkoʊstˌlaɪn/"
@@ -1836,22 +1698,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-036.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-036.mp3",
+            "label": "US",
+            "voice": "Neskaya",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a7/En-uk-environment.ogg/En-uk-environment.ogg.mp3",
-            "fallbackPath": "audio/uk/core-036.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
+            "path": "audio/v11/uk-core-036.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ɪnˈvaɪrənmənt/"
@@ -1885,21 +1742,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-037.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-037.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-037.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-037.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈnɔɪzi/"
@@ -1935,21 +1788,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-038.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-038.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-038.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-038.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/kəˈpæsəti/"
@@ -1985,22 +1834,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-039.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-039.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-039.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-039.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈaʊtˌdɔr/"
@@ -2034,26 +1879,22 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2b/LL-Q1860_%28eng%29-Vealhurl-accommodation.wav/LL-Q1860_%28eng%29-Vealhurl-accommodation.wav.mp3",
-            "fallbackPath": "audio/uk/core-040.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
-          },
           "en-US": {
-            "path": "audio/us/core-040.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-040.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-040.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
-      "ipaUs": "/əˌkɑməˈdeɪʃən/"
+      "ipaUs": "/əˌkɑməˈdeɪʃən/",
+      "ipaUk": "/əˌkɒməˈdeɪʃən/"
     },
     {
       "id": "core-041",
@@ -2086,22 +1927,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-041.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-041.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e5/En-uk-to_place.ogg/En-uk-to_place.ogg.mp3",
-            "fallbackPath": "audio/uk/core-041.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
+            "path": "audio/v11/uk-core-041.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈpleɪs/"
@@ -2136,22 +1972,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-042.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-042.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5d/En-uk-near.ogg/En-uk-near.ogg.mp3",
-            "fallbackPath": "audio/uk/core-042.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
+            "path": "audio/v11/uk-core-042.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈnɪr/"
@@ -2185,21 +2016,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-043.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-043.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-043.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-043.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/rɪˈmoʊt/",
@@ -2243,21 +2070,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-044.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-044.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-044.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-044.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ædˈvæntɪdʒ/"
@@ -2292,22 +2115,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-045.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-045.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-045.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-045.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˌdɪs.ədˈvæn.tɪdʒ/"
@@ -2342,22 +2161,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-046.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-046.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/93/En-uk-education.ogg/En-uk-education.ogg.mp3",
-            "fallbackPath": "audio/uk/core-046.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
+            "path": "audio/v11/uk-core-046.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˌɛdʒəˈkeɪʃən/"
@@ -2394,22 +2208,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-047.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-047.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-047.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-047.mp3",
+            "label": "UK",
+            "voice": "bm_george",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈɔrdəˌnɛri ˈpipəl/"
@@ -2444,22 +2254,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-048.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-048.mp3",
+            "label": "US",
+            "voice": "af_heart",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c8/En-uk-student.ogg/En-uk-student.ogg.mp3",
-            "fallbackPath": "audio/uk/core-048.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
+            "path": "audio/v11/uk-core-048.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈstudənt/"
@@ -2495,21 +2300,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-049.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-049.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-049.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-049.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈpɝpəs/"
@@ -2544,21 +2345,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-050.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-050.mp3",
+            "label": "US",
+            "voice": "af_heart",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-050.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-050.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈlɝn/"
@@ -2592,21 +2389,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-051.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-051.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-051.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-051.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈstrʌk.tʃɚ/"
@@ -2640,22 +2433,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-052.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-052.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-052.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-052.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈrɛfɚəns məˈtɪriəlz/"
@@ -2692,21 +2481,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-053.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-053.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-053.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-053.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ɪkˈstɛnsɪv/"
@@ -2739,25 +2524,22 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-054.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-054.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-054.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-054.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
-      "ipaUs": "/ˌɛkspɝˈtiz/"
+      "ipaUs": "/ˌekspɚˈtiːz/",
+      "ipaUk": "/ˌekspəˈtiːz/"
     },
     {
       "id": "core-055",
@@ -2786,22 +2568,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-055.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-055.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-055.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-055.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈɡrup/"
@@ -2835,22 +2613,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-056.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-056.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-056.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-056.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/əˈsoʊsieɪt/"
@@ -2885,21 +2659,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-057.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-057.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-057.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-057.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/əˈproʊtʃ/"
@@ -2935,22 +2705,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-058.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-058.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-058.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-058.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈmoʊtəˌveɪt/"
@@ -2984,21 +2750,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-059.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-059.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-059.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-059.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ɪmˈpruːv/"
@@ -3034,21 +2796,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-060.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-060.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-060.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-060.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˌoʊvɚˈlʊk/"
@@ -3082,21 +2840,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-061.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-061.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-061.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-061.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/oʊˈmɪt/"
@@ -3133,22 +2887,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-062.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-062.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d2/En-uk-to_find.ogg/En-uk-to_find.ogg.mp3",
-            "fallbackPath": "audio/uk/core-062.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
+            "path": "audio/v11/uk-core-062.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈfaɪnd/"
@@ -3183,21 +2932,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-063.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-063.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-063.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-063.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˌɑpɝˈtunəti/"
@@ -3235,22 +2980,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-064.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-064.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/61/En-uk-difficult.ogg/En-uk-difficult.ogg.mp3",
-            "fallbackPath": "audio/uk/core-064.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
+            "path": "audio/v11/uk-core-064.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈdɪf.ɪ.kəlt/"
@@ -3289,21 +3029,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-065.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-065.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-065.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-065.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/priˈvɛnt/"
@@ -3338,22 +3074,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-066.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-066.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-066.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-066.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˌmɪsəndɝˈstænd/"
@@ -3388,22 +3120,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-067.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-067.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-067.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-067.mp3",
+            "label": "UK",
+            "voice": "bm_george",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/traɪ hɑrd/"
@@ -3437,22 +3165,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-068.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-068.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-068.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-068.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈfiːd.bæk/"
@@ -3488,22 +3212,24 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-069.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-069.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-069.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-069.mp3",
+            "label": "UK",
+            "voice": "bf_isabella",
+            "kind": "packaged-neural"
+          },
+          "en-AU": {
+            "path": "audio/v11/au-core-069.mp3",
+            "label": "AU",
+            "voice": "Commander Keane",
+            "kind": "recording"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/əˈfɛkt/"
@@ -3541,21 +3267,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-070.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-070.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-070.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-070.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/əˈnæl.ɪ.sɪs/"
@@ -3590,21 +3312,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-071.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-071.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-071.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-071.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/rɪˈzʌlt/"
@@ -3641,21 +3359,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-072.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-072.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-072.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-072.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈhændəl/"
@@ -3693,21 +3407,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-073.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-073.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-073.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-073.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/səˈpɔrt/"
@@ -3740,21 +3450,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-074.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-074.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-074.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-074.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/aɪˈdiː.əl/"
@@ -3788,21 +3494,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-075.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-075.mp3",
+            "label": "US",
+            "voice": "Sylvanmoon",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-075.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-075.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈrɪɡɝəs/"
@@ -3835,22 +3537,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-076.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-076.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-076.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-076.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/riˈstrɪkt/"
@@ -3884,21 +3582,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-077.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-077.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-077.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-077.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈsɪməlɝ/"
@@ -3940,24 +3634,20 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-078.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-078.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-078.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-078.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
-      "ipaUs": "/ˌpɑˈtɪkjəlɝ/"
+      "ipaUs": "/pɚˈtɪkjəlɚ/"
     },
     {
       "id": "core-079",
@@ -3988,21 +3678,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-079.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-079.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-079.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-079.mp3",
+            "label": "UK",
+            "voice": "bm_george",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈkɑpi/"
@@ -4036,21 +3722,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-080.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-080.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-080.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-080.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/stəˈtɪstɪks/"
@@ -4083,22 +3765,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-081.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-081.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-081.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-081.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈmæksəməm/"
@@ -4133,21 +3811,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-082.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-082.mp3",
+            "label": "US",
+            "voice": "Neskaya",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-082.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-082.mp3",
+            "label": "UK",
+            "voice": "bm_george",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈmɪnəməm/"
@@ -4184,21 +3858,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-083.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-083.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-083.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-083.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ɪˈnɪʃəl/"
@@ -4236,21 +3906,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-084.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-084.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-084.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-084.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈlɪm.ɪ.tɪd/"
@@ -4282,23 +3948,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5a/LL-Q1860_%28eng%29-Vealhurl-shorten.wav/LL-Q1860_%28eng%29-Vealhurl-shorten.wav.mp3",
-            "fallbackPath": "audio/uk/core-085.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
-          },
           "en-US": {
-            "path": "audio/us/core-085.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-085.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-085.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈʃɔːr.tən/",
@@ -4338,22 +3999,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-086.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-086.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-086.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-086.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/dɪˈkris/"
@@ -4389,21 +4046,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-087.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-087.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-087.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-087.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈlæk/"
@@ -4436,23 +4089,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b1/En-uk-large.ogg/En-uk-large.ogg.mp3",
-            "fallbackPath": "audio/uk/core-088.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
-          },
           "en-US": {
-            "path": "audio/us/core-088.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-088.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-088.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈlɑrdʒ/"
@@ -4486,22 +4134,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-089.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-089.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-089.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-089.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/əˈmaʊnt əv/"
@@ -4534,21 +4178,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-090.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-090.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-090.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-090.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/məˈdʒɔrəti/"
@@ -4581,21 +4221,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-091.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-091.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-091.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-091.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈdʌb.əl/"
@@ -4630,22 +4266,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-092.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-092.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-092.mp3",
+            "label": "US",
+            "voice": "af_heart",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-092.mp3",
+            "label": "UK",
+            "voice": "bm_george",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/mɔr ðæn/"
@@ -4682,22 +4314,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-093.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-093.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-093.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-093.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/æt ˈprɛzənt/"
@@ -4732,22 +4360,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-094.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-094.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-094.mp3",
+            "label": "US",
+            "voice": "af_heart",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-094.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/əpˈdeɪt/"
@@ -4779,22 +4403,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-095.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-095.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-095.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-095.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈnuː.ɪst/"
@@ -4830,21 +4450,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-096.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-096.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-096.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-096.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈsun/"
@@ -4876,22 +4492,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-097.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-097.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-097.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-097.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/aʊt əv deɪt/"
@@ -4932,21 +4544,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-098.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-098.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-098.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-098.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈeɪnʃənt/"
@@ -4979,21 +4587,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-099.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-099.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-099.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-099.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈtɛmpɝˌɛri/"
@@ -5028,23 +4632,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a9/LL-Q1860_%28eng%29-Back_ache-deadline.wav/LL-Q1860_%28eng%29-Back_ache-deadline.wav.mp3",
-            "fallbackPath": "audio/uk/core-100.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
-          },
           "en-US": {
-            "path": "audio/us/core-100.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-100.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-100.mp3",
+            "label": "UK",
+            "voice": "bm_george",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈdɛdˌlaɪn/"
@@ -5077,21 +4676,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-101.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-101.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-101.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-101.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈpɝmənənt/"
@@ -5123,22 +4718,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-102.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-102.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-102.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-102.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/mɔr ˈɔfən/"
@@ -5171,21 +4762,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-103.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-103.mp3",
+            "label": "US",
+            "voice": "af_heart",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-103.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-103.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈæn.ju.əl/",
@@ -5219,22 +4806,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-104.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-104.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-104.mp3",
+            "label": "US",
+            "voice": "af_kore",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-104.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈɛvri mʌnθ/"
@@ -5266,22 +4849,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-105.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-105.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-105.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-105.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈɛvri deɪ/"
@@ -5316,22 +4895,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-106.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-106.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-106.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-106.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈklæsəˌfaɪ/"
@@ -5365,23 +4940,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/16/LL-Q1860_%28eng%29-Vealhurl-entrance.wav/LL-Q1860_%28eng%29-Vealhurl-entrance.wav.mp3",
-            "fallbackPath": "audio/uk/core-107.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
-          },
           "en-US": {
-            "path": "audio/us/core-107.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-107.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-107.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈɛntrəns/",
@@ -5416,22 +4986,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-108.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-108.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/06/En-uk-behind.ogg/En-uk-behind.ogg.mp3",
-            "fallbackPath": "audio/uk/core-108.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
+            "path": "audio/v11/uk-core-108.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/bɪˈhaɪnd/"
@@ -5464,21 +5029,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-109.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-109.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-109.wav",
-            "label": "UK · 英音",
-            "voice": "Kokoro bf_emma",
+            "path": "audio/v11/uk-core-109.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/bɪˈloʊ/",
@@ -5514,21 +5075,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-110.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-110.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-110.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-110.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/bɪˈsaɪd/"
@@ -5566,21 +5123,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-111.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-111.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-111.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-111.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/əˈveɪləbəl/"
@@ -5614,21 +5167,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-112.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-112.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-112.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-112.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈbɔrɪŋ/"
@@ -5662,23 +5211,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/25/LL-Q1860_%28eng%29-I_learned_some_phrases-trend.wav/LL-Q1860_%28eng%29-I_learned_some_phrases-trend.wav.mp3",
-            "fallbackPath": "audio/uk/core-113.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
-          },
           "en-US": {
-            "path": "audio/us/core-113.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-113.mp3",
+            "label": "US",
+            "voice": "af_heart",
             "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-113.mp3",
+            "label": "UK",
+            "voice": "Speaker: I learned some phrases Recorder: I learned some phrases",
+            "kind": "recording"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈtrɛnd/"
@@ -5712,22 +5256,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-114.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-114.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-114.mp3",
+            "label": "US",
+            "voice": "af_heart",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-114.mp3",
+            "label": "UK",
+            "voice": "bf_isabella",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈrɪski/"
@@ -5760,22 +5300,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-115.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-115.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-115.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-115.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈpɔɪzənəs/"
@@ -5809,21 +5345,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-116.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-116.mp3",
+            "label": "US",
+            "voice": "af_heart",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-116.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-116.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈwɔrnɪŋ/"
@@ -5856,21 +5388,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-117.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-117.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-117.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-117.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈkɛr/"
@@ -5903,21 +5431,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-118.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-118.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-118.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-118.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈstil/"
@@ -5952,21 +5476,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-119.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-119.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-119.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-119.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/prəˈtɛkt/"
@@ -6005,21 +5525,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-120.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-120.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-120.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-120.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈɪndʒɝi/"
@@ -6054,21 +5570,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-121.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-121.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-121.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-121.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈmɪləˌtɛri/"
@@ -6101,22 +5613,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-122.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-122.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-122.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-122.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈtæktɪks/"
@@ -6149,22 +5657,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-123.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-123.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-123.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-123.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/rɪˈlaɪ ɑn/"
@@ -6200,21 +5704,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-124.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-124.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-124.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-124.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈtrævəl/"
@@ -6248,22 +5748,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-125.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-125.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-125.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-125.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/speɪs ˈtrævəl/"
@@ -6301,22 +5797,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-126.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-126.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-126.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-126.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈtrænspɔrt/"
@@ -6351,21 +5843,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-127.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-127.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-127.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-127.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/spəˈsɪfɪk/"
@@ -6401,21 +5889,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-128.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-128.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-128.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-128.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/riˈkwɛst/"
@@ -6450,21 +5934,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-129.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-129.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-129.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-129.mp3",
+            "label": "UK",
+            "voice": "bm_george",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈklɪr/"
@@ -6502,21 +5982,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-130.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-130.mp3",
+            "label": "US",
+            "voice": "Sylvanmoon",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-130.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-130.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈfriz/"
@@ -6554,21 +6030,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-131.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-131.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-131.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-131.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˌɔrɡənəˈzeɪʃən/"
@@ -6602,22 +6074,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-132.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-132.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-132.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-132.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈɔrɡəˌnaɪz/"
@@ -6651,24 +6119,27 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-133.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-133.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-133.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-133.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
+          },
+          "en-AU": {
+            "path": "audio/v11/au-core-133.mp3",
+            "label": "AU",
+            "voice": "Commander Keane",
+            "kind": "recording"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
-      "ipaUs": "/prəˈdus/"
+      "ipaUs": "/prəˈduːs/",
+      "ipaUk": "/prəˈdjuːs/"
     },
     {
       "id": "core-134",
@@ -6698,21 +6169,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-134.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-134.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-134.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-134.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ədˈmɪnəstɝ/"
@@ -6746,21 +6213,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-135.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-135.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-135.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-135.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˌɑkjəˈpeɪʃən/"
@@ -6792,22 +6255,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-136.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-136.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-136.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-136.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ɔl ˈeɪdʒɪz/"
@@ -6843,21 +6302,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-137.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-137.mp3",
+            "label": "US",
+            "voice": "af_kore",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-137.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-137.mp3",
+            "label": "UK",
+            "voice": "bm_george",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/juːθ/",
@@ -6892,21 +6347,23 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-138.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-138.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-138.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-138.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
+            "kind": "packaged-neural"
+          },
+          "en-AU": {
+            "path": "audio/v11/au-core-138.mp3",
+            "label": "AU",
+            "voice": "Commander Keane",
+            "kind": "recording"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈmeɪt/"
@@ -6950,21 +6407,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-139.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-139.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-139.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-139.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈstæf/"
@@ -6999,21 +6452,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-140.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-140.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-140.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-140.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈseɪl/"
@@ -7045,23 +6494,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1d/En-uk-cheap.ogg/En-uk-cheap.ogg.mp3",
-            "fallbackPath": "audio/uk/core-141.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
-          },
           "en-US": {
-            "path": "audio/us/core-141.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-141.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-141.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈtʃip/"
@@ -7094,22 +6538,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-142.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-142.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-142.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-142.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈdɪskaʊnt/"
@@ -7143,21 +6583,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-143.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-143.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-143.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-143.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈraʊnd/"
@@ -7190,21 +6626,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-144.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-144.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-144.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-144.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈɔrdɝ/"
@@ -7237,22 +6669,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-145.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-145.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-145.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-145.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈrɛnəˌveɪt/"
@@ -7286,22 +6714,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-146.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-146.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6b/En-uk-alone.ogg/En-uk-alone.ogg.mp3",
-            "fallbackPath": "audio/uk/core-146.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
+            "path": "audio/v11/uk-core-146.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/əˈloʊn/"
@@ -7337,21 +6760,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-147.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-147.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-147.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-147.mp3",
+            "label": "UK",
+            "voice": "bf_isabella",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˌhɑspəˈtæləti/"
@@ -7386,22 +6805,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-148.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-148.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-148.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-148.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ʃeɪp laɪk/"
@@ -7436,22 +6851,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-149.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-149.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-149.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-149.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/dɪˈprɛs/"
@@ -7486,22 +6897,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-150.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-150.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-150.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-150.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˌwɛlˈnoʊn/"
@@ -7536,22 +6943,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-151.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-151.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-151.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-151.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈspɛʃəlaɪz ɪn/"
@@ -7589,21 +6992,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-152.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-152.mp3",
+            "label": "US",
+            "voice": "af_heart",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-152.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-152.mp3",
+            "label": "UK",
+            "voice": "bm_george",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈpɑrt/"
@@ -7638,21 +7037,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-153.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-153.mp3",
+            "label": "US",
+            "voice": "Neskaya",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-153.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-153.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈtɪpəkəl/"
@@ -7687,22 +7082,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-154.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-154.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-154.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-154.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ənˈkɑmən/"
@@ -7734,22 +7125,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-155.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-155.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-155.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-155.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈæk.jɚ.ət.li/",
@@ -7786,23 +7173,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9d/LL-Q1860_%28eng%29-Vealhurl-expand.wav/LL-Q1860_%28eng%29-Vealhurl-expand.wav.mp3",
-            "fallbackPath": "audio/uk/core-156.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
-          },
           "en-US": {
-            "path": "audio/us/core-156.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-156.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-156.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ɪkˈspænd/"
@@ -7836,21 +7218,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-157.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-157.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-157.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-157.mp3",
+            "label": "UK",
+            "voice": "bm_george",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈklaɪm/"
@@ -7883,22 +7261,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-158.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-158.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-158.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-158.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ɛnˈhæns/"
@@ -7932,21 +7306,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-159.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-159.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-159.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-159.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈpaʊɝ/"
@@ -7981,22 +7351,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-160.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-160.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-160.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-160.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈfjuː.əl/",
@@ -8030,21 +7396,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-161.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-161.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-161.wav",
-            "label": "UK · 英音",
-            "voice": "Kokoro bf_emma",
+            "path": "audio/v11/uk-core-161.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˌriːˈfɝː.bɪʃ/",
@@ -8079,21 +7441,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-162.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-162.mp3",
+            "label": "US",
+            "voice": "Sylvanmoon",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-162.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-162.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈprɛfɝəns/"
@@ -8129,24 +7487,20 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-163.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-163.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-163.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-163.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
-      "ipaUs": "/ˈtrəst/"
+      "ipaUs": "/trʌst/"
     },
     {
       "id": "core-164",
@@ -8176,22 +7530,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-164.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-164.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5c/En-uk-computer.ogg/En-uk-computer.ogg.mp3",
-            "fallbackPath": "audio/uk/core-164.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
+            "path": "audio/v11/uk-core-164.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/kəmˈpjutɝ/"
@@ -8224,21 +7573,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-165.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-165.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-165.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-165.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈhændi/"
@@ -8275,21 +7620,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-166.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-166.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-166.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-166.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈdɛm.ən.streɪt/"
@@ -8325,21 +7666,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-167.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-167.mp3",
+            "label": "US",
+            "voice": "Dvortygirl",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-167.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-167.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˌɪmˈpɔrtənt/"
@@ -8375,22 +7712,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-168.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-168.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-168.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-168.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˌstreɪtˈfɔːr.wɚd/",
@@ -8424,25 +7757,21 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-169.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-169.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-169.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-169.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
-      "ipaUs": "/dɪsˈjuzd/"
+      "ipaUs": "/dɪsˈjuːst/"
     },
     {
       "id": "core-170",
@@ -8474,22 +7803,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-170.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-170.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-170.mp3",
+            "label": "US",
+            "voice": "af_heart",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-170.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈdoʊ.neɪt/"
@@ -8521,23 +7846,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/ff/En-uk-work.ogg/En-uk-work.ogg.mp3",
-            "fallbackPath": "audio/uk/core-171.wav",
-            "label": "UK · 真人录音",
-            "voice": "Wikimedia Commons recording",
-            "kind": "recording"
-          },
           "en-US": {
-            "path": "audio/us/core-171.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-171.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-171.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈwɝk/"
@@ -8570,21 +7890,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-172.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-172.mp3",
+            "label": "US",
+            "voice": "af_heart",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-172.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-172.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈtɝn/"
@@ -8620,21 +7936,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-173.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-173.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-173.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-173.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˌɪnfɝˈmeɪʃən/"
@@ -8667,22 +7979,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-174.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-174.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-174.mp3",
+            "label": "US",
+            "voice": "af_heart",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-174.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈvɪʒ.u.əl.aɪz/"
@@ -8715,21 +8023,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-175.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
-            "kind": "packaged-neural"
+            "path": "audio/v11/us-core-175.mp3",
+            "label": "US",
+            "voice": "Neskaya",
+            "kind": "recording"
           },
           "en-GB": {
-            "path": "audio/uk/core-175.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-175.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˌrɛpəˈtɪʃən/"
@@ -8762,21 +8066,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-176.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-176.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-176.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-176.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈpur/"
@@ -8811,22 +8111,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-177.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-177.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-177.mp3",
+            "label": "US",
+            "voice": "af_heart",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-177.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/ˈdʊrəbəl/"
@@ -8858,22 +8154,18 @@
       "audio": {
         "preferredAccent": "en-US",
         "assets": {
-          "en-GB": {
-            "path": "audio/uk/core-178.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
-          },
           "en-US": {
-            "path": "audio/us/core-178.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-178.mp3",
+            "label": "US",
+            "voice": "af_sarah",
+            "kind": "packaged-neural"
+          },
+          "en-GB": {
+            "path": "audio/v11/uk-core-178.mp3",
+            "label": "UK",
+            "voice": "bf_alice",
             "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/pəˈlutənt/"
@@ -8910,21 +8202,17 @@
         "preferredAccent": "en-US",
         "assets": {
           "en-US": {
-            "path": "audio/us/core-179.mp3",
-            "label": "US · 美音",
-            "voice": "Kokoro af_heart",
+            "path": "audio/v11/us-core-179.mp3",
+            "label": "US",
+            "voice": "af_sarah",
             "kind": "packaged-neural"
           },
           "en-GB": {
-            "path": "audio/uk/core-179.wav",
-            "label": "UK · 合成语音",
-            "voice": "Microsoft Hazel",
-            "kind": "packaged-system-tts"
+            "path": "audio/v11/uk-core-179.mp3",
+            "label": "UK",
+            "voice": "bf_emma",
+            "kind": "packaged-neural"
           }
-        },
-        "fallback": {
-          "kind": "web-speech",
-          "requiresInstalledVoice": true
         }
       },
       "ipaUs": "/kənˈtɪnju/"

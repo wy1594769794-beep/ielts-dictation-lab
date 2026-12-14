@@ -1,5 +1,5 @@
 import {
-  claimLocalDataForUser, db, rebuildMasteryStatesFromEvents,
+  claimLocalDataForUser, db, mergePersonal, rebuildMasteryStatesFromEvents,
   type AttemptEvent, type DailyPlan, type MasteryEvent, type OutboxItem,
   type PersonalWord, type UserSetting,
 } from "./db";
@@ -165,7 +165,10 @@ export class PairSyncEngine {
         if (!value || value.ownerKey !== groupId || typeof value.id !== "string") continue;
         if (event.entity === "daily_plan") {
           const plan = value as DailyPlan;
-          if (!await db.dailyPlans.where("[ownerKey+trainingDate]").equals([groupId, plan.trainingDate]).first()) await db.dailyPlans.put(plan);
+          const local=await db.dailyPlans.where("[ownerKey+trainingDate]").equals([groupId, plan.trainingDate]).first();
+          const base=!local || plan.createdAt < local.createdAt || plan.createdAt===local.createdAt && plan.seed<local.seed ? plan : local;
+          const wordOrder=Array.from(new Set([...base.wordOrder,...[...plan.wordOrder,...local?.wordOrder??[]].filter(id=>!base.wordOrder.includes(id)).sort()]));
+          if(!local || JSON.stringify(local.wordOrder)!==JSON.stringify(wordOrder))await db.dailyPlans.put({...base,wordOrder});
         } else if (event.entity === "attempt") {
           const attempt = value as AttemptEvent;
           const existing = await db.attempts.get(attempt.id);
@@ -179,8 +182,8 @@ export class PairSyncEngine {
           }
         } else if (event.entity === "personal_word") {
           const word = value as PersonalWord;
-          const existing = await db.personalWords.get(word.id);
-          if (!existing || existing.updatedAt < word.updatedAt) await db.personalWords.put(word);
+          const current=await db.personalWords.get(word.id);
+          if(!current || JSON.stringify(current)!==JSON.stringify(word))await mergePersonal(word);
         } else if (event.entity === "setting") {
           const setting = value as UserSetting;
           const existing = await db.settings.get(setting.id);

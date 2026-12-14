@@ -8,7 +8,7 @@ import {
   type UserSetting,
   DictationDatabase,
   db,
-  rebuildMasteryStatesFromEvents,
+  rebuildMasteryStatesFromEvents, mergePersonal,
 } from "./db";
 
 export type SyncStatus = "disabled" | "offline" | "idle" | "syncing" | "synced" | "failed";
@@ -318,8 +318,8 @@ export class SupabaseSyncEngine {
         .select("*")
         .single();
       if (error) throw error;
-      await this.database.personalWords.put(
-        personalWordFromRow(requireRecord(data as unknown)),
+      await mergePersonal(
+        personalWordFromRow(requireRecord(data as unknown)), this.database,
       );
       return;
     }
@@ -469,7 +469,7 @@ export class SupabaseSyncEngine {
           const word = personalWordFromRow(requireRecord(raw));
           const existing = await this.database.personalWords.get(word.id);
           if (!existing || existing.updatedAt <= word.updatedAt) {
-            await this.database.personalWords.put(word);
+            await mergePersonal(word,this.database);
           }
           pulled += 1;
         }

@@ -1,3 +1,4 @@
+import { IssueButton } from "./IssueButton";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertCircle,
@@ -21,6 +22,7 @@ import type { useLabState } from "../lib/useLabState";
 type LabState = ReturnType<typeof useLabState>;
 
 interface Feedback {
+  attemptId:string;
   word: CoreVocabularyEntry;
   answer: string;
   outcome: "correct" | "incorrect" | "unknown";
@@ -72,11 +74,11 @@ export function DictationPage({
   const draftKey = "ielts-dictation-draft:" + (lab.userId ?? "local") + ":" + lab.trainingDate + ":" + (reviewTitle || "daily");
   const previousKey = `ielts-dictation-previous:${lab.userId ?? "local"}:${lab.trainingDate}`;
   const [reviewIndex, setReviewIndex] = useState(initialIndex);
-  const [retryWord, setRetryWord] = useState<CoreVocabularyEntry | null>(() => reviewMode ? null : lab.coreVocabulary.find((word) => word.id === localStorage.getItem(progressKey)) ?? null);
+  const [retryWord, setRetryWord] = useState<CoreVocabularyEntry | null>(() => reviewMode ? null : lab.coreVocabulary.find((word) => word.id === lab.pendingWordId) ?? null);
   const [previousWord, setPreviousWord] = useState<CoreVocabularyEntry | null>(() => lab.coreVocabulary.find((word) => word.id === localStorage.getItem(previousKey)) ?? null);
   const [previousMessage,setPreviousMessage] = useState("");
   const [showPrevious, setShowPrevious] = useState(false);
-  const sourceWord = retryWord ?? (reviewMode ? reviewWords[reviewIndex] ?? null : lab.nextWord);
+  const sourceWord = (retryWord&& (reviewMode||lab.pendingWordId) ? retryWord : null) ?? (reviewMode ? reviewWords[reviewIndex] ?? null : lab.nextWord);
   const [currentWord, setCurrentWord] = useState<CoreVocabularyEntry | null>(sourceWord);
   const [answer, setAnswer] = useState("");
   const [uncertain, setUncertain] = useState(false);
@@ -90,15 +92,17 @@ export function DictationPage({
   const [sessionStartedAt] = useState(() => Date.now());
   const wordStartedAt = useRef(Date.now());
   const inputRef = useRef<HTMLInputElement>(null);
+  const played=useRef("");
   const controller = useMemo(() => new AudioController({ onStatus: setAudioStatus }), []);
 
   useEffect(() => {
     if (reviewMode) return;
-    setRetryWord(lab.coreVocabulary.find((word) => word.id === localStorage.getItem(progressKey)) ?? null);
+    setRetryWord(lab.coreVocabulary.find((word) => word.id === lab.pendingWordId) ?? null);
     setPreviousWord(lab.coreVocabulary.find((word) => word.id === localStorage.getItem(previousKey)) ?? null);
-  }, [lab.coreVocabulary, previousKey, progressKey, reviewMode]);
+  }, [lab.coreVocabulary, previousKey, progressKey, reviewMode,lab.pendingWordId]);
 
   const resetForWord = useCallback((word: CoreVocabularyEntry | null) => {
+    played.current="";
     setCurrentWord(word);
     const draft = localStorage.getItem(draftKey);
     setAnswer(word && draft?.startsWith(word.id+":") ? draft.slice(word.id.length+1) : "");
@@ -125,8 +129,10 @@ export function DictationPage({
         term: currentWord.term,
         accent: requestedAccent,
         audio: currentWord.audio,
-        rate: speed,
+        rate: speed,allowFallback:!countReplay,
       });
+      played.current=currentWord.id;
+      setAccent(result.accent);
       if (result.accent !== requestedAccent) {
         setAudioMessage("本次已切换至本地英音，下次仍优先播放美音。");
       }
@@ -135,7 +141,7 @@ export function DictationPage({
       }
     } catch (error) {
       if (error instanceof Error && error.message === "Playback was superseded.") return;
-      setAudioMessage("请点播放按钮开始听写。");
+      setAudioMessage("这段音频尚未播放，请再点一次或选择其他口音。");
     }
   }, [controller, currentWord, speed]);
 
@@ -161,6 +167,7 @@ export function DictationPage({
   const saving = useRef(false);
   const submit = useCallback(async (unknown = false) => {
     if (!currentWord) return;
+    if(played.current!==currentWord.id){setAudioMessage("尚未成功播放，请点喇叭后再作答。");return;}
     const evaluation = unknown
       ? { isCorrect: false, matchedVariant: null }
       : evaluateAnswer(answer, currentWord.term, currentWord.acceptedSpellings.filter((item) => item !== currentWord.term));
@@ -171,7 +178,8 @@ export function DictationPage({
     const outcome = unknown ? "unknown" : evaluation.isCorrect ? "correct" : "incorrect";
     if (saving.current) return;
     saving.current = true;
-    try { await lab.submitAnswer({
+    let attemptId="";
+    try { const saved=await lab.submitAnswer({
       word: currentWord,
       answer: unknown ? "" : answer,
       outcome: uncertain && !unknown ? "incorrect" : outcome,
@@ -179,8 +187,8 @@ export function DictationPage({
       masteredRequested: evaluation.isCorrect && !uncertain && mastered,
       acceptedVariant: evaluation.matchedVariant,
       elapsedMs: Math.min(5 * 60_000, Math.max(0, Date.now() - wordStartedAt.current)),
-      phase: reviewMode || retryWord ? "review" : "daily",
-    }); } catch { setAudioMessage("保存失败，请重新提交。"); return; } finally { saving.current = false; }
+      phase: reviewMode || (retryWord && lab.completedToday.has(currentWord.id)) ? "review" : "daily",
+    }); attemptId=saved.attempt.id; } catch { setAudioMessage("保存失败，请重新提交。"); return; } finally { saving.current = false; }
     localStorage.removeItem(draftKey);
     controller.stop();
     setPreviousWord(currentWord);
@@ -194,7 +202,7 @@ export function DictationPage({
     }
     if (!reviewMode) localStorage.setItem(progressKey, currentWord.id);
     setRetryWord(currentWord);
-    setFeedback({
+    setFeedback({attemptId,
       word: currentWord,
       answer: unknown ? "I don’t know" : answer,
       outcome,
@@ -209,6 +217,7 @@ export function DictationPage({
 
   useEffect(() => {
     const keydown = (event: KeyboardEvent) => {
+      if ((event.target as HTMLElement)?.closest?.(".issue-form")) return;
       if (!showPrevious && event.key === "Enter" && feedback && !(event.target instanceof HTMLButtonElement)) {
         event.preventDefault();
         continueAfterFeedback();
@@ -340,6 +349,12 @@ export function DictationPage({
             </div>
             {!feedback.word.term.includes(" ") && <p className="dictionary-reference"><a href={`https://dictionary.cambridge.org/pronunciation/english/${encodeURIComponent(feedback.word.term.toLowerCase())}`} target="_blank" rel="noopener noreferrer">在剑桥词典核对发音</a></p>}
             {feedback.word.accent?.note && <div className="notice" style={{ marginBottom: 16 }}><ShieldCheck size={15} style={{ verticalAlign: "text-bottom", marginRight: 7 }} />{feedback.word.accent.note}</div>}
+            {feedback.word.correctionNotes.map(note=><p className="notice" key={note}>{note}</p>)}
+            {lab.notesFor(feedback.word.id)&&<p className="notice">{lab.notesFor(feedback.word.id)}</p>}
+            <IssueButton lab={lab} word={feedback.word} initial={accent} attemptId={feedback.attemptId} onInvalid={()=>{
+              if(!reviewMode)localStorage.removeItem(progressKey);
+              setRetryWord(null);setFeedback(null);resetForWord(feedback.word);
+            }}/>
             <div className="notice" style={{ marginBottom: 10 }}>已自动记录为错词，可在首页错词区查看。点右上角黄色星标可另外收藏。</div>
             <button className="primary-button" style={{ width: "100%" }} onClick={continueAfterFeedback}>重新拼写 <span aria-hidden="true">· Enter</span></button>
           </section>

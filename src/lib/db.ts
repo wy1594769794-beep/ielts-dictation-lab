@@ -1,3 +1,4 @@
+import { identity, coreByKey, combine, unique, variants, stableId } from "./identity";
 import Dexie, { type Table } from "dexie";
 
 export const LOCAL_OWNER_KEY = "local";
@@ -83,6 +84,12 @@ export interface PersonalWord {
   ownerKey: string;
   term: string;
   normalizedTerm: string;
+  canonical?: string;
+  aliases?: string[];
+  source?: string;
+  related?: string[];
+  audioKey?: string;
+  raw?: string;
   ipa: string | null;
   partOfSpeech: string | null;
   englishDefinition: string | null;
@@ -150,6 +157,23 @@ export class DictationDatabase extends Dexie {
       syncCursors: "&ownerKey, lastPulledAt, lastSyncedAt",
     });
 
+    // An unpopulated unique index lets v1 rows be folded in the same
+    // upgrade transaction. Any failure rolls the complete upgrade back.
+    this.version(2).stores({
+      personalWords: "&id, &[ownerKey+canonical], [ownerKey+normalizedTerm], ownerKey, normalizedTerm, updatedAt, deletedAt",
+      migrationBackup: "&table"
+    }).upgrade(async tx=>{
+      for(const name of ["dailyPlans","personalWords","masteryStates","masteryEvents","attempts","settings","outbox","syncCursors"]) {
+        const rows=await tx.table(name).toArray();
+        await tx.table("migrationBackup").put({table:name,rows});
+        if(name==="personalWords") for(const row of rows) {
+          const merged=await mergePersonal(row,this);
+          if(merged.id!==row.id) await tx.table(name).delete(row.id);
+        }
+        if(name==="dailyPlans") for(const row of rows) if(unique(row.wordOrder).length!==row.wordOrder.length)
+          await tx.table(name).put({...row,wordOrder:unique(row.wordOrder)});
+      }
+    });
     this.dailyPlans = this.table("dailyPlans");
     this.attempts = this.table("attempts");
     this.masteryEvents = this.table("masteryEvents");
@@ -290,7 +314,7 @@ export async function getOrCreateDailyPlan(
     trainingDate: input.trainingDate,
     timezone: input.timezone,
     seed: input.seed,
-    wordOrder: [...input.wordOrder],
+    wordOrder: unique(input.wordOrder),
     createdAt,
     updatedAt: createdAt,
   };
@@ -400,16 +424,18 @@ export async function recordAttempt(
     "rw",
     [
       database.attempts,
+      database.settings,
       database.masteryEvents,
       database.masteryStates,
       database.outbox,
     ],
     async () => {
       if (canonicalSlot) {
+        const invalid = new Set((await database.settings.where("ownerKey").equals(ownerKey).toArray()).filter(s=>s.key.startsWith("invalid:")).map(s=>s.key.slice(8)));
         const prior = await database.attempts
           .where("canonicalSlot")
           .equals(canonicalSlot)
-          .first();
+          .filter(a=>!invalid.has(a.id)).first();
         if (prior) {
           return { attempt: prior, duplicate: true, masteryEvent: null };
         }
@@ -518,7 +544,34 @@ export async function appendMasteryEvent(
   );
 }
 
+export async function mergePersonal(incoming:PersonalWord,database:DictationDatabase=db) {
+  const canonical=identity(incoming.term);
+  const existing=await database.personalWords.where("[ownerKey+canonical]").equals([incoming.ownerKey,canonical]).first();
+  const prior=existing;
+  if(prior && prior.id===incoming.id && prior.updatedAt>incoming.updatedAt && incoming.version!==1)return prior;
+  const incomingWins=!prior || prior.updatedAt < incoming.updatedAt ||
+    (prior.updatedAt === incoming.updatedAt && JSON.stringify(prior.term)<JSON.stringify(incoming.term));
+  const latest=incomingWins ? incoming : prior!;
+  const other=incomingWins ? prior : incoming;
+  const id=existing?.id ?? incoming.id;
+  const merged:PersonalWord={...latest,id,canonical,normalizedTerm:canonical,
+    acceptedVariants:unique([...variants(canonical),...latest.acceptedVariants,...other?.acceptedVariants??[]]),
+    aliases:unique([...(latest.aliases??[]),...(other?.aliases??[]),incoming.id]).filter(a=>a!==id),
+    related:unique([...(latest.related??[]),...(other?.related??[])]),
+    audioKey:latest.audioKey||other?.audioKey};
+  if(other && (other.id!==latest.id || other.createdAt!==latest.createdAt && latest.version===1)){
+    for(const k of ["notes","chineseDefinition","englishDefinition","partOfSpeech"] as const)
+      merged[k]=combine(latest[k],other[k]);
+  }
+  if(JSON.stringify(existing)!==JSON.stringify(merged))await database.personalWords.put(merged);
+  return merged;
+}
+
 export interface UpsertPersonalWordInput {
+  source?:string;
+  related?:string[];
+  raw?:string;
+  audioKey?:string;
   id?: string;
   userId?: string | null;
   term: string;
@@ -539,23 +592,31 @@ export async function upsertPersonalWord(
   const userId = input.userId ?? null;
   const ownerKey = ownerKeyFor(userId);
   const now = input.updatedAt ?? new Date().toISOString();
-  const id = input.id ?? createUuid();
+  const canonical=identity(input.term);
+  if (!canonical || coreByKey.has(canonical)) throw new Error("Already in core vocabulary");
   return database.transaction(
     "rw",
     [database.personalWords, database.outbox],
     async () => {
-      const previous = await database.personalWords.get(id);
+      const match = await database.personalWords.where("[ownerKey+canonical]").equals([ownerKey,canonical]).first();
+      const id=match?.id ?? input.id ?? stableId(userId??createUuid(),canonical);
+      if(input.id && input.id!==id) throw new Error("已存在相同词条");
+      const previous=match ?? await database.personalWords.get(id);
+      if(previous && previous.ownerKey!==ownerKey) throw new Error("Owner mismatch");
       const word: PersonalWord = {
         id,
         userId,
         ownerKey,
         term: input.term.trim(),
-        normalizedTerm: normalizeTerm(input.term),
+        normalizedTerm: canonical, canonical,
+        aliases:previous?.aliases, source:input.source??previous?.source,
+        related:input.related??previous?.related,raw:input.raw??previous?.raw,
+        audioKey:input.audioKey??previous?.audioKey,
         ipa: input.ipa ?? null,
         partOfSpeech: input.partOfSpeech ?? null,
         englishDefinition: input.englishDefinition ?? null,
         chineseDefinition: input.chineseDefinition ?? null,
-        acceptedVariants: (input.acceptedVariants ?? []).map(normalizeTerm),
+        acceptedVariants: unique([...variants(canonical),...(input.acceptedVariants ?? []).map(normalizeTerm)]),
         notes: input.notes ?? null,
         createdAt: previous?.createdAt ?? now,
         updatedAt: now,
@@ -755,8 +816,8 @@ export async function claimLocalDataForUser(
         .equals(sourceOwner)
         .toArray();
       for (const word of localWords) {
-        const claimed: PersonalWord = { ...word, userId, ownerKey: userId };
-        await database.personalWords.put(claimed);
+        const claimed = await mergePersonal({ ...word, userId, ownerKey: userId },database);
+        if(claimed.id!==word.id) await database.personalWords.delete(word.id);
         await queueIfAuthenticated(
           database,
           userId,

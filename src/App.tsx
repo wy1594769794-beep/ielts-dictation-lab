@@ -69,6 +69,7 @@ export default function App() {
     window.scrollTo({ top: 0 });
   };
 
+  if(lab.dbError)return <div className="page-narrow notice">本机学习库未能打开。请保留站点数据，关闭其他旧版标签，检查存储空间后重新打开。</div>;
   return (
     <Shell
       route={route}

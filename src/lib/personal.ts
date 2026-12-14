@@ -1,3 +1,5 @@
+import { voiceFor } from "./voice";
+import {variants,unique} from "./identity";
 import type { PersonalWord } from "./db";
 import type { CoreVocabularyEntry } from "../types";
 
@@ -17,15 +19,18 @@ async function lookup(term:string) {
 }
 
 export async function completeWord(term:string, fields:Partial<PersonalWord> = {}) {
-  const entry = fields.ipa && fields.chineseDefinition ? undefined : await lookup(term);
+  let entry=await lookup(term);
+  for(const candidate of variants(term)) if(!entry && candidate!==term.toLowerCase())entry=await lookup(candidate);
+  if(!entry && term.toLowerCase()==="serve as")entry=["/sɝːv æz/","充当，起……作用","To act as or fulfil a particular role."];
   const ipa = fields.ipa?.trim() || entry?.[0];
   const chineseDefinition = fields.chineseDefinition?.trim() || entry?.[1];
-  if (!ipa || !chineseDefinition) throw new Error("词典未收录或未加载，请补填音标和中文释义：" + term);
-  return {...fields,term,ipa,chineseDefinition,
+  const partOfSpeech=fields.partOfSpeech || [...new Set(entry?.[1].match(/\b(?:adj|adv|vt|vi|[anv]|prep|conj)\./g)??[])].join(" / ") || null;
+  return {...fields,term,ipa,chineseDefinition,partOfSpeech,
     englishDefinition: fields.englishDefinition || entry?.[2] || null};
 }
 
 export function personalEntry(word: PersonalWord, index:number): CoreVocabularyEntry {
+  const audio=voiceFor(word.term);
   const letters = Array.from(word.term);
   const repeats = [...new Set(word.term.match(/([a-z])\1/gi) || [])];
   return {
@@ -33,10 +38,9 @@ export function personalEntry(word: PersonalWord, index:number): CoreVocabularyE
     dailyTrainingEligible:true, pdfPage:0, ipaRaw:null, ipaUs:word.ipa || "",
     partOfSpeechRaw:word.partOfSpeech, chineseRaw:word.chineseDefinition || "",
     englishDefinition:word.englishDefinition || undefined,
-    references:{raw:"",parsed:[]}, acceptedSpellings:[word.term,...word.acceptedVariants],
+    references:{raw:"",parsed:[]}, acceptedSpellings:unique([word.term,...variants(word.term),...word.acceptedVariants]),
     spellingSplit:letters.join(" · "),
-    spellingNote:word.notes || (repeats.length ? "注意双写 " + repeats.join("、") : "共 " + word.term.replace(/[^a-z]/gi,"").length + " 个字母，注意结尾 " + word.term.slice(-3)),
-    audioStatus:"fallback", accent:null, correctionNotes:[],
-    audio:{preferredAccent:"en-US",assets:{},fallback:{kind:"web-speech",requiresInstalledVoice:true}}
+    spellingNote: (repeats.length ? "注意双写 " + repeats.join("、") : "共 " + word.term.replace(/[^a-z]/gi,"").length + " 个字母，注意结尾 " + word.term.slice(-3)),
+    audioStatus:audio.assets["en-US"]?"packaged":"missing", accent:null, correctionNotes:word.notes?[word.notes]:[],audio
   };
 }

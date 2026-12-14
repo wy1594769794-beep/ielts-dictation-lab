@@ -399,3 +399,37 @@ button { color: inherit; }
 .toast[role=dialog] { max-height: 85dvh; overflow:auto; }
 .dashboard-grid .risk-list { max-height: 24rem; overflow:auto; }
 @media (max-width: 960px) { .answer-row {grid-template-columns:1fr} .answer-flags {justify-content:center} }
+
+.row-wrap {display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stack {display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.import-panel,.word-modal {width:min(680px,100%);overflow-wrap:anywhere;overscroll-behavior:contain}
+.import-panel h2 {margin:0}
+.preview-item {border:1px solid var(--line);padding:14px;border-radius:16px;background:var(--surface-soft);gap:8px}
+.preview-item small,.field-grid label {color:var(--ink-muted);font-size:.875rem}
+.preview-item summary {font-size:.9rem;cursor:pointer}
+.preview-item input[type=checkbox],.issue-form input[type=checkbox] {width:20px;height:20px;accent-color:#277660}
+.term-edit {flex:1;min-width:96px;width:100px}
+.import-panel footer {position:sticky;bottom:-24px;padding:12px 0;background:var(--surface);border-top:1px solid var(--line)}
+.field-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px;margin-top:12px}
+.field-grid textarea.text-input {width:100%;height:auto;padding:10px;display:block}
+.drop-zone {border:2px dashed var(--line);border-radius:18px;display:grid;justify-items:center;gap:14px;cursor:pointer;padding:38px 14px;background:var(--surface-soft);color:var(--ink);line-height:1.6}
+.issue-form {margin:12px 0}
+.issue-form .select-input {width:100%}
+.summary-link {text-decoration:underline;color:inherit;background:none;border:none;cursor:pointer}
+.word-modal p {white-space:pre-line}
+.toast[role=status] {z-index:120;max-width:min(92vw,650px);overflow-wrap:anywhere}
+.add-actions {flex-shrink:0}
+@media(max-width:600px){
+ .import-panel,.word-modal{padding:14px;max-height:92dvh}
+ .import-panel footer{bottom:-14px}
+ .preview-item{padding:10px}
+ .preview-item .row-wrap{gap:5px}
+ .import-panel .text-input,.word-modal .text-input,.import-panel textarea{font-size:16px}
+ .add-actions{width:100%}
+ .add-actions>*{flex:1}
+ .toolbar>*{width:100%;min-width:0}
+ .toolbar select{width:100%}
+}
+
+@media(max-width:700px){.page-header:has(.add-actions){display:grid;grid-template-columns:minmax(0,1fr);gap:15px}.add-actions .primary-button{width:auto}}
+.add-actions a {text-decoration:none;color:var(--ink)}

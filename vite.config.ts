@@ -25,14 +25,16 @@ export default defineConfig({
       workbox: {
         navigateFallback: "index.html",
         importScripts: ["./audio-range.js"],
-        globPatterns: ["**/*.{js,css,html,svg,json,mp3,ogg,wav,bin}"],
+        globIgnores: ["**/engine/ort*", "**/audio/us/**", "**/audio/uk/**"],
+        globPatterns: ["**/*.{js,mjs,css,html,svg,json,mp3,ogg,wav,bin,gz,wasm}"],
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
         runtimeCaching: [
+          {urlPattern:({url})=>url.pathname.includes("/engine/ort"),handler:"CacheFirst",options:{cacheName:"ort-v121"}},
           {
             urlPattern: ({ url }) => url.pathname.includes("/audio/"),
             handler: "CacheFirst",
             options: {
-              cacheName: "dictation-audio-v1",
+              cacheName: "dictation-audio-v11",
               expiration: { maxEntries: 500, maxAgeSeconds: 60 * 60 * 24 * 365 }
             }
           },
@@ -51,6 +53,7 @@ export default defineConfig({
   ],
   test: {
     environment: "jsdom",
+    exclude:["**/node_modules/**","tmp/qa/**","dist/**","sites/**"],
     setupFiles: ["./src/test/setup.ts"],
     coverage: { reporter: ["text", "json", "html"] }
   }

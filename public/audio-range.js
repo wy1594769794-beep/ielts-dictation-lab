@@ -5,7 +5,7 @@ self.addEventListener("fetch", event => {
   const url = new URL(req.url);
   const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get("range") || "");
   if (!range || req.method !== "GET" || url.origin !== self.location.origin ||
-      !/\/audio\/(us|uk)\/core-\d+\.(mp3|wav)$/.test(url.pathname)) return;
+      !/\/audio\/(us|uk|au|v11)\/[\w-]+\.(mp3|wav)$/.test(url.pathname)) return;
   event.stopImmediatePropagation();
   event.respondWith((async () => {
     const name = (await caches.keys()).find(key => key.includes("precache") && key.endsWith(self.registration.scope));

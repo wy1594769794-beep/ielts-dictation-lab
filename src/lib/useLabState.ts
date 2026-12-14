@@ -1,3 +1,5 @@
+import {identity,combine,coreByKey,unique,variants,referenceTerms} from "./identity";
+import {makeVoice,voiceFor} from "./voice";
 import { completeWord, personalEntry } from "./personal";
 import { liveQuery } from "dexie";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -17,7 +19,7 @@ import {
   createUuid,
   db,
   getOrCreateDailyPlan,
-  ownerKeyFor, normalizeTerm,
+  ownerKeyFor,
   putSetting,
   recordAttempt,
   selectCanonicalAttempts,
@@ -128,6 +130,7 @@ export function useLabState() {
   const [snapshot, setSnapshot] = useState<LabSnapshot>(EMPTY_SNAPSHOT);
   const [sync, setSync] = useState<SyncSnapshot>(() => syncEngine.getSnapshot());
   const [ready, setReady] = useState(false);
+  const [dbError, setDbError] = useState(false);
   const userIdRef = useRef<string | null>(null);
   userIdRef.current = userId;
 
@@ -149,33 +152,83 @@ export function useLabState() {
         db.personalWords.where("ownerKey").equals(ownerKey).toArray(),
         db.settings.where("ownerKey").equals(ownerKey).toArray(),
       ]);
-      return { plans, attempts: selectCanonicalAttempts(attempts), masteryStates, personalWords, settings };
+      const aliases=new Map<string,string>();
+      for(const w of personalWords){
+        const id=coreByKey.get(identity(w.term))?.id??w.id;
+        for(const alias of [w.id,...w.aliases??[]])aliases.set(alias,id);
+      }
+      const resolve=(id:string)=>aliases.get(id)??id;
+      const invalid=new Set(settings.filter(s=>s.key.startsWith("invalid:")).map(s=>s.key.slice(8)));
+      const scoring=attempts.filter(a=>!invalid.has(a.id)).map(a=>({
+        ...a,wordId:resolve(a.wordId),
+        canonicalSlot:a.canonicalSlot ? [a.trainingDate,resolve(a.wordId),"daily"].join("|"):null
+      }));
+      const states=masteryStates.sort((a,b)=>a.updatedAt.localeCompare(b.updatedAt));
+      const mapped=settings.map(s=>s.key.startsWith("issue:") && s.value && typeof s.value==="object" && "wordId" in s.value?{...s,value:{...s.value,wordId:resolve(String(s.value.wordId))}}:s).sort((a,b)=>a.updatedAt.localeCompare(b.updatedAt)).map(s=>({...s,key:s.key.replace(/^(favorite:|unfamiliar:)(.+)$/u,(_,prefix,id)=>prefix+resolve(id))}));
+      return { plans:plans.map(p=>({...p,wordOrder:unique(p.wordOrder.map(resolve))})),
+        attempts:selectCanonicalAttempts(scoring), masteryStates:[...new Map(states.map(m=>[resolve(m.wordId),{...m,wordId:resolve(m.wordId)}])).values()],
+        personalWords, settings:[...new Map(mapped.map(s=>[s.key,s])).values()] };
     });
     const subscription = observable.subscribe({
       next: (value) => {
         setSnapshot(value);
         setReady(true);
       },
-      error: () => setReady(true),
+      error: () => {setReady(false);setDbError(true)},
     });
     return () => subscription.unsubscribe();
   }, [ownerKey]);
 
   const trainingDate = localDateKey(timeZone);
   const personalWords = useMemo(() => {
-    const seen = new Set(builtIn.map(word=>word.term.toLowerCase()));
+    const seen = new Set(coreByKey.keys());
     return snapshot.personalWords.filter(word => {
       if (word.deletedAt || seen.has(word.normalizedTerm)) return false;
       seen.add(word.normalizedTerm);
       return true;
     });
   }, [snapshot.personalWords]);
-  const coreVocabulary = useMemo(() => [...builtIn,...personalWords.filter(w=>w.ipa && w.chineseDefinition).map(personalEntry)], [personalWords]);
+  const [audioVersion,refreshAudio]=useState(0);
+  const [onlineVersion,retryAudio]=useState(0);
+  const personalEntries=useMemo(()=>personalWords.map(personalEntry),[personalWords,audioVersion]);
+  const coreVocabulary = useMemo(() => [...builtIn,...personalEntries.filter(w=>w.audioStatus==="packaged")], [personalEntries]);
+  const pendingEntries=personalEntries.filter(w=>w.audioStatus==="missing");
+  const audioIssues=snapshot.settings.filter(s=>s.key.startsWith("issue:")).map(s=>s.value as {wordId:string;accent:string;kind:string;note:string;invalid?:boolean;date:string}).filter(v=>v?.wordId);
+  const notesFor=(id:string)=>snapshot.settings.filter(s=>s.key.startsWith("note:"+id+":")).map(s=>String(s.value)).join("\n");
+  const reportIssue=async(wordId:string,accent:string,kind:string,note:string,attemptId?:string)=>{
+    const date=new Date().toISOString();
+    await db.transaction("rw",[db.settings,db.outbox],async()=>{
+      if(attemptId)await putSetting("invalid:"+attemptId,true,userId);
+      await putSetting("issue:"+createUuid(),{wordId,accent,kind,note,date,invalid:!!attemptId,attemptId,version:11},userId);
+    });
+    if(userId)void syncEngine.synchronize(userId);
+  };
+  useEffect(()=>{
+    const online=()=>retryAudio(v=>v+1);
+    window.addEventListener("online",online);
+    return ()=>window.removeEventListener("online",online);
+  },[]);
+  const processing=useRef(new Set<string>());
+  useEffect(()=>{
+    if(!ready)return;
+    for(const word of personalWords){
+      if(processing.current.has(word.id)||voiceFor(word.term).assets["en-GB"])continue;
+      processing.current.add(word.id);
+      void makeVoice(word.term).then(async()=>{
+        refreshAudio(n=>n+1);
+        const latest=await db.personalWords.get(word.id);
+        if(latest&&!latest.deletedAt && latest.ownerKey===ownerKey && !latest.audioKey && latest.term===word.term)
+          await upsertPersonalWord({...latest,audioKey:"kokoro-v11/"+identity(word.term),updatedAt:new Date().toISOString()});
+        await makeVoice(word.term,1);refreshAudio(n=>n+1);
+      }).catch(()=>{}).finally(()=>processing.current.delete(word.id));
+    }
+  },[personalWords,onlineVersion,ready,ownerKey]);
   const attempts = useMemo(() => {
     const corrections = new Set(snapshot.settings.filter(s=>s.key.startsWith("mistake:") && s.value).map(s=>s.key.slice(8)));
     return snapshot.attempts.map(a=>a.uncertain || corrections.has(a.id) ? {...a,outcome:"incorrect" as const,acceptedVariant:null} : a);
   },[snapshot.attempts,snapshot.settings]);
-  const pendingWordId = localStorage.getItem(`ielts-dictation-pending:${userId ?? "local"}:${trainingDate}`);
+  const pendingKey = localStorage.getItem(`ielts-dictation-pending:${userId ?? "local"}:${trainingDate}`);
+  const pendingWordId=coreVocabulary.some(w=>w.id===pendingKey) && attempts.some(a=>a.trainingDate===trainingDate && a.wordId===pendingKey && a.phase==="daily") ? pendingKey : null;
   const masteredIds = useMemo(
     () => new Set(snapshot.masteryStates.filter((state) => state.isMastered).map((state) => state.wordId)),
     [snapshot.masteryStates],
@@ -238,6 +291,19 @@ export function useLabState() {
       return order.filter(id=>!masteredIds.has(id) || done.has(id));
     }, [todayPlan, masteredIds, coreVocabulary, attempts, trainingDate],
   );
+  useEffect(()=>{
+    if(!todayPlan || !ready || todayPlan.ownerKey!==ownerKey)return;
+    const additions=activeWordOrder.filter(id=>!todayPlan.wordOrder.includes(id));
+    if(!additions.length)return;
+    void db.transaction("rw",[db.dailyPlans,db.outbox],async()=>{
+      const plan=await db.dailyPlans.get(todayPlan.id);
+      if(!plan)return;
+      const now=new Date().toISOString();
+      const next={...plan,wordOrder:unique([...plan.wordOrder,...additions]),updatedAt:now};
+      await db.dailyPlans.put(next);
+      if(userId)await db.outbox.put({id:"daily_plan:"+next.id,ownerKey,entity:"daily_plan",payload:next,recordId:next.id,createdAt:now,attemptCount:0,nextAttemptAt:now,lastError:null});
+    });
+  },[todayPlan,activeWordOrder,userId,ownerKey,ready]);
   const domainAttempts = useMemo(() => attempts.map(toDomainAttempt), [attempts]);
   const todayMetrics: DailyMetrics = useMemo(
     () => calculateDailyMetrics({ trainingDate, plannedWordIds: activeWordOrder, attempts: domainAttempts }),
@@ -282,7 +348,7 @@ export function useLabState() {
 
   const dayNumber = Math.max(1, new Set(snapshot.plans.map((plan) => plan.trainingDate)).size);
   const referenceCount = useMemo(
-    () => new Set(coreVocabulary.flatMap((word) => word.references.parsed.map((term) => term.toLocaleLowerCase("en")))).size,
+    () => referenceTerms.size,
     [],
   );
 
@@ -325,32 +391,48 @@ export function useLabState() {
     if (userId) void syncEngine.synchronize(userId);
   }, [snapshot.masteryStates, userId]);
 
-  const addPersonalWord = useCallback(async (term:string, fields:Partial<PersonalWord> = {}) => {
-    const key = normalizeTerm(term);
-    if (!key || builtIn.some(w=>w.term.toLowerCase()===key)) return;
-    const prior = await db.personalWords.where("[ownerKey+normalizedTerm]").equals([ownerKey,key]).first();
-    if (prior?.ipa && prior.chineseDefinition && !prior.deletedAt) return;
-    const details = await completeWord(term.trim(), {...prior,...fields});
-    await upsertPersonalWord({...details,id:prior?.id,userId,deletedAt:null,updatedAt: new Date().toISOString()});
-    if (userId) void syncEngine.synchronize(userId);
-  }, [userId, ownerKey]);
-
-  const importPersonalWords = useCallback(async (rows: PersonalWordImportRow[]) => {
-    for (const row of rows) await addPersonalWord(row.term,row);
-  }, [addPersonalWord]);
-
-  useEffect(() => {
-    if (!ready) return;
-    let cancelled = false;
-    void (async () => {
-      for (const word of personalWords) {
-        if (cancelled) break;
-        if ((!word.ipa || !word.chineseDefinition) && word.ownerKey === ownerKey)
-          await addPersonalWord(word.term).catch(()=>undefined);
-      }
-    })();
-    return () => {cancelled=true;};
-  }, [personalWords, ownerKey, ready, addPersonalWord]);
+  const addPersonalWord = async (term:string,fields:Partial<PersonalWord>={},editing=false) => {
+    term=term.trim().replace(/\s+/g," ");
+    const key=identity(term);
+    if(!key||key.length>110)throw Error("请检查单词或短语长度");
+    const core=coreByKey.get(key);
+    const prior=await db.personalWords.where("[ownerKey+canonical]").equals([ownerKey,key]).first();
+    if(editing && (core || prior && fields.id!==prior.id))throw Error("词库中已有该词，不能覆盖。");
+    const supplement=combine(fields.notes,fields.raw && fields.raw!==term?fields.raw:null,fields.related?.join(" · "),fields.partOfSpeech,fields.chineseDefinition,fields.englishDefinition);
+    if(core){
+      if(!supplement)return {id:core.id,status:"skipped",ready:false};
+      const k="note:"+core.id+":"+Array.from(supplement).reduce((n,c)=>Math.imul(n^c.charCodeAt(0),16777619)>>>0,2166136261);
+      if(snapshot.settings.some(s=>s.key===k))return {id:core.id,status:"skipped",ready:false};
+      await putSetting(k,supplement,userId);
+      return {id:core.id,status:"updated",ready:false};
+    }
+    const changedTerm=editing&&fields.id&&!prior;
+    const info=await completeWord(editing?term:prior?.term??term,editing?fields:{
+      ...prior,ipa:prior?.ipa||fields.ipa,notes:combine(prior?.notes,fields.notes),
+      raw:combine(prior?.raw,fields.raw)??undefined,related:unique([...(prior?.related??[]),...(fields.related??[])]),
+      source:combine(prior?.source,fields.source)??undefined,partOfSpeech:combine(prior?.partOfSpeech,fields.partOfSpeech),
+      chineseDefinition:combine(prior?.chineseDefinition,fields.chineseDefinition),
+      englishDefinition:combine(prior?.englishDefinition,fields.englishDefinition),
+      acceptedVariants:unique([...variants(key),...prior?.acceptedVariants??[],...fields.acceptedVariants??[]])
+    });
+    const available=!!voiceFor(info.term).assets["en-US"];
+    if(!editing && prior&&!prior.deletedAt && ["notes","raw","related","source","partOfSpeech","chineseDefinition","englishDefinition","ipa","acceptedVariants"].every(k=>JSON.stringify(prior[k as keyof PersonalWord]??null)===JSON.stringify(info[k as keyof PersonalWord]??null)))return {id:prior.id,status:"skipped",ready:false};
+    const word=await upsertPersonalWord({...info,id:editing?fields.id:prior?.id,userId,deletedAt:null,
+      audioKey:available?"kokoro-v11/"+key:changedTerm?"":prior?.audioKey,updatedAt:new Date().toISOString()});
+    return {id:word.id,status:prior?"updated":"added",ready:available&&(!prior||!!prior.deletedAt)&&!masteredIds.has(word.id)};
+  };
+  const removePersonal=async(word:PersonalWord)=>{
+    const now=new Date().toISOString();
+    await upsertPersonalWord({...word,deletedAt:now,updatedAt:now});
+    if(userId)void syncEngine.synchronize(userId);
+  };
+  const importPersonalWords=async(rows:PersonalWordImportRow[])=>{
+    for(const row of rows)await addPersonalWord(row.term,row);
+    if(userId)void syncEngine.synchronize(userId);
+  };
+  const coreMastered=builtIn.filter(w=>masteredIds.has(w.id)).length;
+  const personalMastered=personalWords.filter(w=>masteredIds.has(w.id)).length;
+  const personalTested=personalWords.filter(w=>attempts.some(a=>a.wordId===w.id&&a.phase==="daily")).length;
 
   const changeTimeZone = useCallback((value: string) => {
     localStorage.setItem("ielts-timezone", value);
@@ -388,7 +470,8 @@ export function useLabState() {
   }, [userId]);
 
   return {
-    vocabularyDocument,
+    dbError,vocabularyDocument,coreMastered,personalMastered,personalTested,personalEntries,pendingEntries,
+    removePersonal,reportIssue,audioIssues,notesFor,retryAudio:()=>retryAudio(v=>v+1),
     coreVocabulary,
     ready,
     userId,

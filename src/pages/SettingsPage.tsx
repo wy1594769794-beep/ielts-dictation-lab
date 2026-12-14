@@ -116,7 +116,7 @@ export function SettingsPage({ lab, theme, onToggleTheme }: SettingsPageProps) {
 
         <section className="settings-section card">
           <div className="card-title-row"><div><h2 className="card-title">Audio integrity</h2><span className="card-kicker">Real files, explicit fallback</span></div></div>
-          <div className="notice">179 个核心词已配备本地美音和英音。默认使用合成美音，播放失败时自动切换至本地英音。个人词使用设备英文语音。</div>
+          <div className="notice">179 个核心词已配备本地美音和英音。自动播放优先美音，失败后会提示切换到英音。手选口音只播放所选版本。个人词优先使用预制音频，其余在本机合成。</div>
         </section>
       </div>
 

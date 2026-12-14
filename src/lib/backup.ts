@@ -12,7 +12,7 @@ import {
   type MasteryAction,
   DictationDatabase,
   db,
-  normalizeTerm,
+  normalizeTerm, mergePersonal,
   rebuildMasteryStatesFromEvents,
 } from "./db";
 
@@ -247,7 +247,7 @@ export async function restoreBackup(
 
       for (const id of await mergeImmutableRecords(
         database.dailyPlans,
-        document.data.dailyPlans,
+        document.data.dailyPlans.map(plan=>({...plan,wordOrder:[...new Set(plan.wordOrder)]})),
         report,
         "daily plan",
       )) conflictedOutboxIds.add(`daily_plan:${id}`);
@@ -269,10 +269,10 @@ export async function restoreBackup(
       for (const word of document.data.personalWords) {
         const existing = await database.personalWords.get(word.id);
         if (!existing) {
-          await database.personalWords.add(word);
+          await mergePersonal(word,database);
           report.inserted += 1;
         } else if (word.updatedAt > existing.updatedAt) {
-          await database.personalWords.put(word);
+          await mergePersonal(word,database);
           report.updated += 1;
         } else {
           report.skipped += 1;
@@ -402,9 +402,11 @@ export interface PersonalWordImportRow {
 export function parsePersonalWordImport(
   input: string,
   format: "json" | "csv",
+  keepDuplicates=false,
 ): PersonalWordImportRow[] {
   const rawRows: unknown[] =
     format === "json" ? parsePersonalJson(input) : parsePersonalCsv(input);
+  if(keepDuplicates)return rawRows.map(personalRowFromUnknown);
   const unique = new Map<string, PersonalWordImportRow>();
 
   rawRows.forEach((raw, index) => {
