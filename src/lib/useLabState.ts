@@ -31,7 +31,7 @@ import {
   type UserSetting,
 } from "./db";
 import type { SyncSnapshot } from "./sync";
-import { pairSync, pairedDevice } from "./pairSync";
+import { pairSync, pairedDevice, deviceEvent, studyKey } from "./pairSync";
 import type { PersonalWordImportRow } from "./backup";
 
 const vocabularyDocument = vocabularyJson as VocabularyDocument;
@@ -131,8 +131,6 @@ export function useLabState() {
   const [sync, setSync] = useState<SyncSnapshot>(() => syncEngine.getSnapshot());
   const [ready, setReady] = useState(false);
   const [dbError, setDbError] = useState(false);
-  const userIdRef = useRef<string | null>(null);
-  userIdRef.current = userId;
 
   useEffect(() => syncEngine.subscribe(setSync), []);
 
@@ -142,6 +140,26 @@ export function useLabState() {
   }, []);
 
   const ownerKey = ownerKeyFor(userId);
+  const writing = useRef(new Map<string, symbol>());
+  const saveStudy = useCallback((key: string, value: string | null) => {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key,value);
+    if (!userId && key.startsWith("ielts-dictation-")) return;
+    const token = Symbol();
+    writing.current.set(key,token);
+    void putSetting(studyKey(key,ownerKey),value,userId).catch(() => setDbError(true)).finally(() => {
+      if (writing.current.get(key) === token) writing.current.delete(key);
+    });
+  },[ownerKey,userId]);
+  useEffect(() => {
+    const refresh = () => setUserId(pairedDevice()?.groupId ?? null);
+    window.addEventListener(deviceEvent,refresh);
+    window.addEventListener("storage",refresh);
+    return () => {
+      window.removeEventListener(deviceEvent,refresh);
+      window.removeEventListener("storage",refresh);
+    };
+  },[]);
   useEffect(() => {
     setReady(false);
     const observable = liveQuery(async () => {
@@ -171,6 +189,21 @@ export function useLabState() {
     });
     const subscription = observable.subscribe({
       next: (value) => {
+        for (const setting of value.settings) {
+          if (!userId && setting.key.startsWith("ielts-dictation-")) continue;
+          const key = setting.key.replace(":@:", ":" + ownerKey + ":");
+          if (!/^ielts-dictation-(review|pending|previous):@:\d{4}-\d{2}-\d{2}$/.test(setting.key)
+              && !["ielts-timezone","ielts-review-mistakes","ielts-theme"].includes(key)) continue;
+          if (writing.current.has(key)) continue;
+          const data = setting.value;
+          if (typeof data === "string") {
+            if (key === "ielts-timezone") {
+              try { localDateKey(data); } catch { continue; }
+              setTimeZone(data);
+            }
+            if (localStorage.getItem(key) !== data) localStorage.setItem(key,data);
+          } else if (data === null) localStorage.removeItem(key);
+        }
         setSnapshot(value);
         setReady(true);
       },
@@ -243,7 +276,7 @@ export function useLabState() {
   ), [snapshot.settings]);
 
   useEffect(() => {
-    if (!ready || snapshot.plans.some(plan=>plan.trainingDate===trainingDate && plan.ownerKey===ownerKey)) return;
+    if (userId !== (pairedDevice()?.groupId ?? null) || !ready || snapshot.plans.some(plan=>plan.trainingDate===trainingDate && plan.ownerKey===ownerKey)) return;
     const generated = createDailyPlan({
       trainingDate,
       timeZone,
@@ -263,19 +296,37 @@ export function useLabState() {
       seed: generated.id,
       wordOrder: [...generated.wordIds],
     }).then(() => {
-      if (userId) void syncEngine.synchronize(userId);
+      if (userId && pairedDevice()?.groupId === userId) void syncEngine.synchronize(userId);
     });
   }, [masteredIds, ready, timeZone, trainingDate, userId, coreVocabulary, snapshot.plans, ownerKey]);
 
   useEffect(() => {
+    if (!userId) return;
     const online = () => {
-      if (userIdRef.current) void syncEngine.synchronize(userIdRef.current);
+      if (userId === pairedDevice()?.groupId && document.visibilityState !== "hidden") void syncEngine.synchronize(userId);
     };
-    const timer = window.setInterval(online, 30_000);
-    window.addEventListener("focus", online);
-    window.addEventListener("online", online);
-    return () => { window.clearInterval(timer); window.removeEventListener("focus", online); window.removeEventListener("online", online); };
-  }, []);
+    const timer = window.setInterval(online, 10_000);
+    const onHide = () => {
+      if (document.hidden && pairedDevice()?.groupId === userId) void syncEngine.synchronize(userId);
+      else online();
+    };
+    const events = ["focus","online","offline","pageshow"];
+    events.forEach(name => window.addEventListener(name,online));
+    document.addEventListener("visibilitychange",onHide);
+    // Covers bulk imports and plan edits as well as interactive changes.
+    let wake: number | undefined;
+    const subscription = liveQuery(() => db.outbox.where("ownerKey").equals(userId).count()).subscribe(count => {
+      window.clearTimeout(wake);
+      if (count && syncEngine.getSnapshot().status !== "syncing") wake = window.setTimeout(online,150);
+    });
+    return () => {
+      subscription.unsubscribe();
+      window.clearTimeout(wake);
+      window.clearInterval(timer);
+      events.forEach(name => window.removeEventListener(name,online));
+      document.removeEventListener("visibilitychange",onHide);
+    };
+  }, [userId]);
 
   const todayPlan = snapshot.plans.find((plan) => plan.trainingDate === trainingDate) ?? null;
   const activeWordOrder = useMemo(
@@ -375,7 +426,7 @@ export function useLabState() {
     if (result.masteryEvent && unfamiliarIds.has(input.word.id)) {
       await putSetting("unfamiliar:"+input.word.id,false,userId);
     }
-    if (userId) void syncEngine.synchronize(userId);
+    // The outbox observer coalesces the answer with its retry and review state.
     return result;
   }, [todayPlan, trainingDate, userId, unfamiliarIds]);
 
@@ -435,9 +486,9 @@ export function useLabState() {
   const personalTested=personalWords.filter(w=>attempts.some(a=>a.wordId===w.id&&a.phase==="daily")).length;
 
   const changeTimeZone = useCallback((value: string) => {
-    localStorage.setItem("ielts-timezone", value);
+    saveStudy("ielts-timezone", value);
     setTimeZone(value);
-  }, []);
+  }, [saveStudy]);
 
   const todayReviewWords = coreVocabulary.filter(w=>!masteredIds.has(w.id) && (
     attempts.some(a=>a.wordId===w.id && a.trainingDate===trainingDate && a.outcome!=="correct")));
@@ -453,7 +504,7 @@ export function useLabState() {
   }, [userId,snapshot.attempts,trainingDate,masteredIds,restoreWord]);
 
   const canMasterPrevious = (word: CoreVocabularyEntry) => {
-    const latest = [...attempts].reverse().find(a => a.trainingDate === trainingDate && a.wordId === word.id && a.deviceId === getDeviceId());
+    const latest = [...attempts].reverse().find(a => a.trainingDate === trainingDate && a.wordId === word.id);
     return !!latest && correctlySpelled(word,latest);
   };
   const masterPrevious = async (word:CoreVocabularyEntry) => {
@@ -484,7 +535,8 @@ export function useLabState() {
       try { await syncEngine.joinCode(code); }
       finally { setUserId(pairedDevice()?.groupId ?? null); }
     },
-    sync,
+    sync, saveStudy,
+    reconcile: () => userId ? syncEngine.reconcile(userId) : Promise.resolve(null),
     synchronize: () => userId ? syncEngine.synchronize(userId) : Promise.resolve(null),
     timeZone,
     changeTimeZone,

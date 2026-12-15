@@ -53,7 +53,7 @@ export function ProgressPage({ lab }: { lab: LabState }) {
   });
 
   return (
-    <div className="page">
+    <div className="page progress-page">
       <header className="page-header"><div><p className="eyebrow">Progress Dashboard</p><h1 className="page-title">Evidence, not estimates.</h1><p className="page-subtitle">Every chart is calculated from saved first attempts. Review answers never inflate your daily accuracy.</p></div></header>
 
       <section className="stats-grid" style={{ marginTop: 0 }}>
@@ -87,7 +87,7 @@ export function ProgressPage({ lab }: { lab: LabState }) {
       <section className="dashboard-grid">
         <article className="card card-pad">
           <div className="card-title-row"><div><h2 className="card-title">Recent training days</h2><span className="card-kicker">Errors, uncertainty, and active time</span></div></div>
-          <div className="table-wrap"><table className="data-table" style={{ minWidth: 620 }}><thead><tr><th>Date</th><th>Coverage</th><th>Accuracy</th><th>Errors</th><th>Unknown</th><th>Uncertain</th><th>Time</th></tr></thead><tbody>{[...days].reverse().slice(0, 10).map((day) => <tr key={day.date}><td>{day.date}</td><td>{day.completed}/{day.planned}</td><td>{percent(day.accuracy)}</td><td>{day.errors}</td><td>{day.unknown}</td><td>{day.uncertain}</td><td>{Math.round(day.elapsedMs / 60_000)}m</td></tr>)}</tbody></table>{!days.length && <div className="empty-state"><p>No saved training days yet.</p></div>}</div>
+          <div className="table-wrap"><table className="data-table" ><thead><tr><th>Date</th><th>Coverage</th><th>Accuracy</th><th>Errors</th><th>Unknown</th><th>Uncertain</th><th>Time</th></tr></thead><tbody>{[...days].reverse().slice(0, 10).map((day) => <tr key={day.date}><td className="date">{day.date}</td><td data-label="Coverage">{day.completed}/{day.planned}</td><td data-label="Accuracy">{percent(day.accuracy)}</td><td data-label="Errors">{day.errors}</td><td data-label="Unknown">{day.unknown}</td><td data-label="Uncertain">{day.uncertain}</td><td data-label="Time">{Math.round(day.elapsedMs / 60_000)}m</td></tr>)}</tbody></table>{!days.length && <div className="empty-state"><p>No saved training days yet.</p></div>}</div>
         </article>
 
         <article className="card card-pad">

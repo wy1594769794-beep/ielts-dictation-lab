@@ -74,8 +74,10 @@ export function DictationPage({
   const draftKey = "ielts-dictation-draft:" + (lab.userId ?? "local") + ":" + lab.trainingDate + ":" + (reviewTitle || "daily");
   const previousKey = `ielts-dictation-previous:${lab.userId ?? "local"}:${lab.trainingDate}`;
   const [reviewIndex, setReviewIndex] = useState(initialIndex);
+  useEffect(() => { setReviewIndex(initialIndex); }, [initialIndex]);
   const [retryWord, setRetryWord] = useState<CoreVocabularyEntry | null>(() => reviewMode ? null : lab.coreVocabulary.find((word) => word.id === lab.pendingWordId) ?? null);
-  const [previousWord, setPreviousWord] = useState<CoreVocabularyEntry | null>(() => lab.coreVocabulary.find((word) => word.id === localStorage.getItem(previousKey)) ?? null);
+  const previousId = localStorage.getItem(previousKey);
+  const [previousWord, setPreviousWord] = useState<CoreVocabularyEntry | null>(() => lab.coreVocabulary.find((word) => word.id === previousId) ?? null);
   const [previousMessage,setPreviousMessage] = useState("");
   const [showPrevious, setShowPrevious] = useState(false);
   const sourceWord = (retryWord&& (reviewMode||lab.pendingWordId) ? retryWord : null) ?? (reviewMode ? reviewWords[reviewIndex] ?? null : lab.nextWord);
@@ -96,10 +98,9 @@ export function DictationPage({
   const controller = useMemo(() => new AudioController({ onStatus: setAudioStatus }), []);
 
   useEffect(() => {
-    if (reviewMode) return;
-    setRetryWord(lab.coreVocabulary.find((word) => word.id === lab.pendingWordId) ?? null);
-    setPreviousWord(lab.coreVocabulary.find((word) => word.id === localStorage.getItem(previousKey)) ?? null);
-  }, [lab.coreVocabulary, previousKey, progressKey, reviewMode,lab.pendingWordId]);
+    if (!reviewMode) setRetryWord(lab.coreVocabulary.find((word) => word.id === lab.pendingWordId) ?? null);
+    if (!showPrevious) setPreviousWord(lab.coreVocabulary.find((word) => word.id === previousId) ?? null);
+  }, [lab.coreVocabulary, previousId, showPrevious, reviewMode,lab.pendingWordId]);
 
   const resetForWord = useCallback((word: CoreVocabularyEntry | null) => {
     played.current="";
@@ -192,15 +193,15 @@ export function DictationPage({
     localStorage.removeItem(draftKey);
     controller.stop();
     setPreviousWord(currentWord);
-    localStorage.setItem(previousKey, currentWord.id);
+    lab.saveStudy(previousKey, currentWord.id);
     if (outcome === "correct" && !uncertain) {
-      if (!reviewMode) localStorage.removeItem(progressKey);
+      if (!reviewMode) lab.saveStudy(progressKey,null);
       setRetryWord(null);
       setAudioMessage(mastered ? "Correct · moved to Mastered" : "Correct");
       if (reviewMode) moveReviewForward();
       return;
     }
-    if (!reviewMode) localStorage.setItem(progressKey, currentWord.id);
+    if (!reviewMode) lab.saveStudy(progressKey, currentWord.id);
     setRetryWord(currentWord);
     setFeedback({attemptId,
       word: currentWord,
@@ -352,7 +353,7 @@ export function DictationPage({
             {feedback.word.correctionNotes.map(note=><p className="notice" key={note}>{note}</p>)}
             {lab.notesFor(feedback.word.id)&&<p className="notice">{lab.notesFor(feedback.word.id)}</p>}
             <IssueButton lab={lab} word={feedback.word} initial={accent} attemptId={feedback.attemptId} onInvalid={()=>{
-              if(!reviewMode)localStorage.removeItem(progressKey);
+              if(!reviewMode)lab.saveStudy(progressKey,null);
               setRetryWord(null);setFeedback(null);resetForWord(feedback.word);
             }}/>
             <div className="notice" style={{ marginBottom: 10 }}>已自动记录为错词，可在首页错词区查看。点右上角黄色星标可另外收藏。</div>

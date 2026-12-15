@@ -9,7 +9,7 @@ function cors(origin) {
   const local = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin || '');
   return origin && (ORIGINS.has(origin) || local)
     ? { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Headers': 'Authorization, Content-Type',
-        'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', Vary: 'Origin' }
+        'Access-Control-Max-Age': '600', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', Vary: 'Origin' }
     : {};
 }
 
@@ -123,16 +123,24 @@ async function handle(request, env) {
           !item.payload || item.payload.ownerKey !== device.groupId || item.payload.id !== item.recordId) {
         return reply({ error: 'Invalid change.' }, 400, origin);
       }
-      const idKey = await changeKey(device.groupId, item);
+      accepted.push(item.id);
+    }
+    // Keep the old event namespace and wire format. One immutable object
+    // per batch keeps storage operations bounded even on a full import.
+    if (accepted.length) {
+      const idKey = await changeKey(device.groupId, input.items.length === 1
+        ? input.items[0] : { id: 'batch', payload: input.items.map(i => [i.id, i.payload]) });
       if (!(await bucket.head(idKey))) {
         const serverCreatedAt = new Date().toISOString();
-        const payload = { ...item.payload, serverCreatedAt: ['attempt', 'mastery'].includes(item.entity) ? serverCreatedAt : item.payload.serverCreatedAt };
-        const event = { eventId: item.id, entity: item.entity, payload, serverCreatedAt };
+        const items = input.items.map(({ id, entity, payload }) => ({
+          eventId: id, entity, serverCreatedAt,
+          payload: ['attempt', 'mastery'].includes(entity)
+            ? { ...payload, serverCreatedAt: payload.serverCreatedAt || serverCreatedAt } : payload,
+        }));
         const eventKey = `groups/${device.groupId}/events/${serverCreatedAt}/${crypto.randomUUID()}.json`;
-        await bucket.put(eventKey, JSON.stringify(event));
+        await bucket.put(eventKey, JSON.stringify({ items }));
         await bucket.put(idKey, JSON.stringify({ eventKey }));
       }
-      accepted.push(item.id);
     }
     return reply({ accepted }, 200, origin);
   }
@@ -140,13 +148,27 @@ async function handle(request, env) {
     const prefix = `groups/${device.groupId}/events/`;
     const after = url.searchParams.get('after');
     if (after && (!after.startsWith(prefix) || after.length > 240)) return reply({ error: 'Invalid cursor.' }, 400, origin);
-    const listed = await bucket.list({ prefix, startAfter: after || undefined, limit: 100 });
+    // Replay only the recent write window, including equal-millisecond
+    // commits. Move the lower bound forward even when the group is idle.
+    const watermark = prefix + new Date(Date.now() - 20_000).toISOString();
+    const listed = await bucket.list({ prefix, startAfter: after || undefined, limit: 48 });
     const items = [];
-    for (const object of listed.objects) {
-      const stored = await bucket.get(object.key);
-      if (stored) items.push(await stored.json());
+    let bytes = 0, offset = 0, nextCursor = after || null;
+    while (offset < listed.objects.length && bytes < 1_500_000 && items.length < 500) {
+      const chunk = listed.objects.slice(offset, offset + 6);
+      const records = await Promise.all(chunk.map(async ({ key }) => {
+        const stored = await bucket.get(key);
+        if (!stored) throw new Error('Incomplete sync page. Please retry.');
+        return stored.json();
+      }));
+      for (const record of records) items.push(...(record.items ?? [record]));
+      bytes += chunk.reduce((sum, obj) => sum + (obj.size || 0), 0);
+      nextCursor = chunk.at(-1).key;
+      offset += chunk.length;
     }
-    return reply({ items, nextCursor: listed.objects.at(-1)?.key ?? after ?? null, hasMore: listed.truncated }, 200, origin);
+    const hasMore = listed.truncated || offset < listed.objects.length;
+    if (!hasMore && url.searchParams.get('v') === '2') nextCursor = watermark;
+    return reply({ items, nextCursor, hasMore }, 200, origin);
   }
   return reply({ error: 'Not found.' }, 404, origin);
 }

@@ -45,3 +45,31 @@ assert.equal((await call("/sync", "GET", undefined, joined.data.token)).data.ite
 assert.equal((await call("/sync", "POST", { items: [{ ...item, ownerKey: "other" }] }, joined.data.token)).status, 400);
 assert.equal((await call("/pair/invite", "POST", {}, joined.data.token)).status, 201);
 console.log("Pair, one-time code, cross-device sync, cursor, idempotency, and ownership passed.");
+
+const thirdInvite = await call("/pair/invite","POST",{},joined.data.token);
+const third = await call("/pair/join","POST",{code:thirdInvite.data.code});
+assert.equal(third.data.groupId, started.data.groupId);
+const many = Array.from({length:100}, (_,i) => ({
+  ...item, id:"attempt:bulk"+i, recordId:"bulk"+i, payload:{...item.payload,id:"bulk"+i}
+}));
+for (const device of [third,started]) {
+  const batch = await call("/sync","POST",{items:many},device.data.token);
+  assert.equal(batch.data.accepted.length,100);
+}
+const prefix = "groups/"+third.data.groupId+"/events/";
+assert.equal([...objects.keys()].filter(key=>key.startsWith(prefix)).length,3);
+for(let i=0;i<65;i++) {
+  objects.set(prefix+"2025-01-01T00:00:00.000Z/"+i+".json",JSON.stringify({entity:"setting",payload:{id:"legacy"+i}}));
+}
+for(const device of [started,joined,third]) {
+  let cursor = "", total = 0;
+  for(let page=0;page<4;page++) {
+    const result = await call("/sync?v=2&after="+encodeURIComponent(cursor),"GET",undefined,device.data.token);
+    total += result.data.items.length;
+    assert.notEqual(result.data.nextCursor,cursor);
+    cursor=result.data.nextCursor;
+    if(!result.data.hasMore)break;
+  }
+  assert.equal(total,167);
+}
+console.log("Three memberships, old pages, batch retries and full recovery passed.");

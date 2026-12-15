@@ -36,7 +36,7 @@ export function RiskPage({ lab, onStartReview }: { lab: LabState; onStartReview:
   const mistakes = lab.wordProgress.filter((item) => (item.incorrect + item.unknown + item.uncertain > 0 || item.unfamiliar) && item.risk.level !== "mastered").map((item) => item.word);
 
   return (
-    <div className="page">
+    <div className="page risk-page">
       <header className="page-header">
         <div><p className="eyebrow">Vocabulary Risk Monitor</p><h1 className="page-title">Know exactly what is fragile.</h1><p className="page-subtitle">Risk comes from recent daily first attempts. Old mistakes remain visible without trapping a recovered word forever.</p></div>
         <div className="header-actions">
@@ -69,10 +69,10 @@ export function RiskPage({ lab, onStartReview }: { lab: LabState; onStartReview:
               <tr key={item.word.id}>
                 <td><button className="word-button" onClick={() => setSelected(item)}>{item.word.term}</button><div className="subline">#{item.word.originalNumber} · {item.word.chineseRaw}</div></td>
                 <td><span className={`badge badge-${item.risk.level === "high" ? "high" : item.risk.level}`}>{levelLabel(item.risk.level)}</span></td>
-                <td className="mini-metric">{item.tests}</td>
-                <td className="mini-metric">{item.incorrect + item.unknown}</td>
-                <td className="mini-metric">{item.uncertain}</td>
-                <td className="mini-metric">{item.accuracy === null ? "—" : `${Math.round(item.accuracy * 100)}%`}</td>
+                <td data-label="Tests" className="mini-metric">{item.tests}</td>
+                <td data-label="Missed" className="mini-metric">{item.incorrect + item.unknown}</td>
+                <td data-label="Uncertain" className="mini-metric">{item.uncertain}</td>
+                <td data-label="Accuracy" className="mini-metric">{item.accuracy === null ? "—" : `${Math.round(item.accuracy * 100)}%`}</td>
                 <td><div className="risk-history">{[...item.recent].reverse().map((attempt) => <span key={attempt.id} title={`${attempt.trainingDate}: ${attempt.result}${attempt.uncertain ? " uncertain" : ""}`} className={`history-dot ${attempt.result === "correct" ? attempt.uncertain ? "uncertain" : "correct" : "incorrect"}`} />)}</div></td>
                 <td>{item.risk.level === "mastered" && <button className="ghost-button" onClick={() => void lab.restoreWord(item.word.id)}><RotateCcw size={14} /> Restore</button>}</td>
               </tr>

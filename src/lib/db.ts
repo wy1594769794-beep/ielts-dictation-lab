@@ -250,7 +250,7 @@ function canonicalSlotFor(input: {
   return `${input.ownerKey}|${input.planId}|${input.wordId}|daily-first`;
 }
 
-function outboxItem(
+export function outboxItem(
   ownerKey: string,
   entity: OutboxEntity,
   recordId: string,

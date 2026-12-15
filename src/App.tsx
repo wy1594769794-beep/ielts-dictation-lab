@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useMemo, useEffect, useState } from "react";
 import { Shell } from "./components/Shell";
 import { useLabState } from "./lib/useLabState";
 import { DictationPage } from "./pages/DictationPage";
@@ -29,11 +29,16 @@ export default function App() {
   const [inReview, setInReview] = useState(() => window.location.hash === "#review");
   const [revision, refreshReview] = useState(0);
   const saved = localStorage.getItem(reviewKey);
-  const session: {ids:string[]; title:string; index:number} | null = saved ? JSON.parse(saved) : null;
+  const session = useMemo((): {ids:string[]; title:string; index:number} | null => {
+    try {
+      const data = saved ? JSON.parse(saved) : null;
+      return Array.isArray(data?.ids) && typeof data.title === "string" && Number.isInteger(data.index) && data.index >= 0 ? data : null;
+    } catch { return null; }
+  }, [saved]);
   const reviewWords = session?.ids.flatMap(id => lab.coreVocabulary.filter(w => w.id === id)) ?? [];
   const reviewing = inReview && !!session && reviewWords.length > session.index;
   const finishReview = () => {
-    localStorage.removeItem(reviewKey);
+    lab.saveStudy(reviewKey,null);
     setInReview(false);
     refreshReview(revision + 1);
   };
@@ -50,6 +55,11 @@ export default function App() {
     localStorage.setItem("ielts-theme", theme);
   }, [theme]);
 
+  const sharedTheme = localStorage.getItem("ielts-theme");
+  useEffect(() => {
+    if (sharedTheme === "dark" || sharedTheme === "light") setTheme(sharedTheme);
+  }, [sharedTheme]);
+
   const navigate = (target: AppRoute) => {
     setInReview(false);
     setRoute(target);
@@ -61,7 +71,7 @@ export default function App() {
     if (!words.length) return;
     if (session?.title !== title) {
       if (session && !window.confirm("开始另一组练习将替换当前复习进度，是否继续？")) return;
-      localStorage.setItem(reviewKey, JSON.stringify({ids:words.map(w => w.id), title, index:0}));
+      lab.saveStudy(reviewKey, JSON.stringify({ids:words.map(w => w.id), title, index:0}));
     }
     setInReview(true);
     setRoute("dictation");
@@ -75,16 +85,24 @@ export default function App() {
       route={route}
       onNavigate={navigate}
       theme={theme}
-      onToggleTheme={() => setTheme((value) => value === "dark" ? "light" : "dark")}
+      onToggleTheme={() => {
+        const next = theme === "dark" ? "light" : "dark";
+        lab.saveStudy("ielts-theme",next);
+        setTheme(next);
+      }}
       sync={lab.sync}
       signedIn={Boolean(lab.userId)}
     >
       {route === "home" && <HomePage lab={lab} onNavigate={navigate} onStartReview={startReview} resumeReview={session && reviewWords.length > session.index ? {title:session.title, index:session.index,total:reviewWords.length, resume:()=>startReview(reviewWords, session.title)} : undefined} />}
-      {route === "dictation" && <DictationPage key={reviewing ? reviewKey : "daily"} lab={lab} onNavigate={navigate} reviewWords={reviewing ? reviewWords : []} reviewTitle={reviewing ? session.title : undefined} initialIndex={reviewing ? session.index : 0} saveIndex={index => localStorage.setItem(reviewKey, JSON.stringify({...session,index}))} onReviewFinished={finishReview} onStartReview={startReview} />}
+      {route === "dictation" && <DictationPage key={reviewing ? reviewKey : "daily"} lab={lab} onNavigate={navigate} reviewWords={reviewing ? reviewWords : []} reviewTitle={reviewing ? session.title : undefined} initialIndex={reviewing ? session.index : 0} saveIndex={index => lab.saveStudy(reviewKey, JSON.stringify({...session,index}))} onReviewFinished={finishReview} onStartReview={startReview} />}
       {route === "risk" && <RiskPage lab={lab} onStartReview={startReview} />}
       {route === "vocabulary" && <VocabularyPage lab={lab} />}
       {route === "progress" && <ProgressPage lab={lab} />}
-      {route === "settings" && <SettingsPage lab={lab} theme={theme} onToggleTheme={() => setTheme((value) => value === "dark" ? "light" : "dark")} />}
+      {route === "settings" && <SettingsPage lab={lab} theme={theme} onToggleTheme={() => {
+        const next = theme === "dark" ? "light" : "dark";
+        lab.saveStudy("ielts-theme",next);
+        setTheme(next);
+      }} />}
     </Shell>
   );
 }
