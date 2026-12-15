@@ -4,7 +4,7 @@ import {
   BookOpen,
   Headphones,
   Home,
-  Languages,
+
   Moon,
   Settings,
   ShieldAlert,
@@ -64,7 +64,7 @@ export function Shell({
     <div className="app-shell">
       <aside className="sidebar" aria-label="Main navigation">
         <div className="brand">
-          <div className="brand-mark" aria-hidden="true"><Languages size={22} strokeWidth={2.3} /></div>
+          <div className="brand-mark" aria-hidden="true"><img src={import.meta.env.BASE_URL+"naiwa-180.png"} alt="" style={{width:"100%",height:"100%",borderRadius:"inherit"}}/></div>
           <div className="brand-copy">
             <strong>Dictation Lab</strong>
             <span>IELTS listening practice</span>
@@ -98,7 +98,7 @@ export function Shell({
       <main className="main">
         <div className="mobile-topbar">
           <div className="mobile-brand">
-            <div className="brand-mark"><Languages size={18} /></div>
+            <div className="brand-mark"><img src={import.meta.env.BASE_URL+"naiwa-180.png"} alt="" style={{width:"100%",height:"100%",borderRadius:"inherit"}}/></div>
             Dictation Lab
           </div>
           <button className="icon-button" onClick={onToggleTheme} aria-label={`Use ${theme === "dark" ? "light" : "dark"} theme`}>

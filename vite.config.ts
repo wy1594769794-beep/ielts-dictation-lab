@@ -16,7 +16,7 @@ export default defineConfig({
     },
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["app-icon.svg", "maskable-icon.svg"],
+      includeAssets: ["naiwa-64.png","naiwa-180.png"],
       manifest: {
         name: "IELTS Dictation Lab",
         short_name: "Dictation Lab",
@@ -26,15 +26,15 @@ export default defineConfig({
         display: "standalone",
         start_url: "./",
         icons: [
-          { src: "app-icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
-          { src: "maskable-icon.svg", sizes: "any", type: "image/svg+xml", purpose: "maskable" }
+          { src: "naiwa-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: "naiwa-512.png", sizes: "512x512", type: "image/png", purpose: "any" }
         ]
       },
       workbox: {
         navigateFallback: "index.html",
         importScripts: ["./audio-range.js?v=13"],
         globIgnores: ["**/engine/ort*", "**/audio/v11/*.mp3", "**/audio/us/**", "**/audio/uk/**"],
-        globPatterns: ["**/*.{js,mjs,css,html,svg,json,mp3,ogg,wav,bin,gz,wasm}"],
+        globPatterns: ["**/*.{png,js,mjs,css,html,svg,json,mp3,ogg,wav,bin,gz,wasm}"],
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
         runtimeCaching: [
           {urlPattern:({url})=>url.pathname.includes("/engine/ort"),handler:"CacheFirst",options:{cacheName:"ort-v121"}},
